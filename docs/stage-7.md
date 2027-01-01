@@ -30,3 +30,4 @@
 | [`heatmap`](../site/HeatmapPage.tsx) | `Heatmap` | 4 / 0 | 1 | 核对本地日期、跨周边界、计数归一与受控选中。 |
 | [`stats`](../site/StatsPage.tsx) | `Stats` | 5 / 0 | 1 | 核对数值动画、按项格式化、缺失值与混合内容。 |
 | [`image-viewer`](../site/ImageViewerPage.tsx) | `ImageViewer` | 10 / 3 | 1 | 区分缩略图预览、内嵌受控模式与拖动开关，核对失败重试。 |
+| [`image-uploader`](../site/ImageUploaderPage.tsx) | `ImageUploader` | 13 / 3 | 1 | 核对受控文件、外部操作、取消信号、失败重试与本地模拟。 |
