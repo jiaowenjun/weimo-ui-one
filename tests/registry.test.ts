@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { buildRegistry } from '../scripts/build-registry.ts'
+import { checkOutput, readRegistry } from '../scripts/registry.ts'
+import { makeFixture, put } from './consumer/fixture.ts'
+
+test('正式清单只允许成品，不暴露测试条目或私有入口', () => {
+  const catalog = readRegistry(process.cwd())
+  for (const { name } of catalog.items) {
+    assert(!['row', 'tree-state', 'tag-actions', 'theme', 'delivery-probe', 'retired'].includes(name))
+  }
+})
+
+test('私有条目不能通过独立安装名发布', (t) => {
+  const { root, probe, publish } = makeFixture(t)
+  publish({ ...probe, type: 'registry:internal' })
+  assert.throws(() => readRegistry(root), /只能发布成品/)
+  publish({ ...probe, name: 'row' })
+  assert.throws(() => readRegistry(root), /私有名称/)
+})
+
+test('拒绝把站点或测试文件打进组件', (t) => {
+  const { root, prepend } = makeFixture(t)
+  prepend('delivery-probe.tsx', 'import "../../site/main"')
+  assert.throws(() => readRegistry(root), /越界引用/)
+})
+
+test('引用遗漏的私有文件', (t) => {
+  const { root, probe, publish } = makeFixture(t)
+  probe.files = probe.files.filter((file) => !file.path.endsWith('next.ts'))
+  publish(probe)
+  assert.throws(() => readRegistry(root), /缺少本地文件.*next/)
+})
+
+test('未声明的 npm 依赖', (t) => {
+  const { root, probe, publish } = makeFixture(t)
+  probe.dependencies = []
+  publish(probe)
+  assert.throws(() => readRegistry(root), /未声明依赖 clsx/)
+})
+
+for (const [source, error] of [
+  ['import type { Model } from "./missing"', /缺少本地文件/],
+  ['export { action } from "./actions"', /缺少本地文件/],
+  ['const lazy = () => import("./menu")', /缺少本地文件/],
+  ['const lazy = () => import(variable)', /字面量/],
+  ['import { helper } from "@/lib/utils"', /未声明依赖/],
+  ['import { menu } from "@radix-ui/react-menu"', /未声明依赖 @radix-ui\/react-menu/],
+] as const) {
+  test('拒绝不完整的导入 ' + source, (t) => {
+    const { root, prepend } = makeFixture(t)
+    prepend('delivery-probe.tsx', source)
+    assert.throws(() => readRegistry(root), error)
+  })
+}
+
+test('CSS 资源必须随组件交付', (t) => {
+  const { root, prepend } = makeFixture(t)
+  prepend('delivery-probe.module.css', '.icon { background: url("./missing.svg") }')
+  assert.throws(() => readRegistry(root), /缺少本地文件.*svg/)
+})
+
+test('私有实现不能反向引用入口', (t) => {
+  const { root, prepend } = makeFixture(t)
+  prepend('_internal/next.ts', 'import "../delivery-probe"')
+  assert.throws(() => readRegistry(root), /循环引用/)
+})
+
+test('拒绝两个来源写入同一目标', (t) => {
+  const { root, probe, retired, publish } = makeFixture(t)
+  retired.files[0]!.target = probe.files[0]!.target
+  publish(probe, retired)
+  assert.throws(() => readRegistry(root), /目标冲突/)
+})
+
+test('拒绝改写宿主 UI 目录或样式', (t) => {
+  const { root, probe, publish } = makeFixture(t)
+  probe.files[0]!.target = '@ui/button.tsx'
+  publish(probe)
+  assert.throws(() => readRegistry(root), /安装目标错误/)
+  put(root, 'registry.json', {
+    name: 'weimo',
+    homepage: 'https://example.invalid',
+    items: [{ ...probe, css: { body: {} } }],
+  })
+  assert.throws(() => readRegistry(root), /不支持的清单字段 css/)
+})
+
+test('检测残留和内容漂移，重新构建移除旧条目', async (t) => {
+  const { root, probe, retired, publish } = makeFixture(t)
+  publish(probe, retired)
+  const output = await buildRegistry(root)
+  const stale = readFileSync(join(output, 'retired.json'), 'utf8')
+  publish(probe)
+  await buildRegistry(root)
+  checkOutput(root, output)
+  put(output, 'retired.json', stale)
+  assert.throws(() => checkOutput(root, output), /产物文件集合/)
+  await buildRegistry(root)
+  put(output, 'delivery-probe.json', '{}')
+  assert.throws(() => checkOutput(root, output), /条目与源码不符/)
+})

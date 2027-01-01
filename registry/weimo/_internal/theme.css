@@ -1,0 +1,74 @@
+/* Shared by registry items. Keep this layer free of resets and host selectors. */
+@layer weimo.theme {
+  :where([data-wm-mode="auto"]) { color-scheme: light dark; }
+  /* A compiled light-dark() needs a concrete scheme even without a theme wrapper. */
+  :where([data-wm-mode="light"], [data-wm-ui]:not([data-wm-mode], [data-wm-mode] *)) {
+    color-scheme: light;
+  }
+  :where([data-wm-mode="dark"]) { color-scheme: dark; }
+
+  :where([data-wm-brand], [data-wm-ui]) {
+    --wm-orange: #ff7926;
+    --wm-blue: #3264ed;
+  }
+
+  :where([data-wm-brand]) {
+    --wm-brand: var(--wm-orange);
+    --wm-accent: var(--wm-brand);
+  }
+  :where([data-wm-brand="blue"]) { --wm-brand: var(--wm-blue); }
+  :where([data-wm-brand="orange-blue"]) { --wm-accent: var(--wm-blue); }
+
+  /* Rebind aliases at each component root so nested scopes can change the inputs. */
+  :where([data-wm-ui]) {
+    --wm-key: var(--wm-brand, var(--wm-orange));
+    --wm-support: var(--wm-accent, var(--wm-key));
+
+    --wm-canvas: light-dark(#f6f7f9, #111318);
+    --wm-surface: light-dark(#ffffff, #1b1e25);
+    --wm-subtle: light-dark(#f0f2f6, #272b34);
+    --wm-line: light-dark(#e1e4eb, #373c47);
+    --wm-control: light-dark(#777f90, #919aaf);
+    --wm-text: light-dark(#181c26, #f3f5fa);
+    --wm-muted: light-dark(#596173, #b0b8c9);
+    --wm-on-action: light-dark(#ffffff, #11151c);
+    --wm-success: light-dark(#09704d, #6cdeb0);
+    --wm-warning: light-dark(#865500, #ffcf72);
+    --wm-danger: light-dark(#b3243b, #ff98a6);
+    --wm-info: light-dark(#2853a0, #9cbffa);
+
+    /* Fixed lightness keeps a vivid logo color separate from accessible control surfaces. */
+    --wm-action: light-dark(oklch(from var(--wm-key) .545 min(c, .166) h), oklch(from var(--wm-key) .78 min(c, .16) h));
+    --wm-action-hover: color-mix(in oklab, var(--wm-action) 92%, var(--wm-text));
+    --wm-action-pressed: color-mix(in oklab, var(--wm-action) 83%, var(--wm-text));
+    --wm-action-ink: light-dark(oklch(from var(--wm-key) .47 min(c, .14) h), oklch(from var(--wm-key) .84 min(c, .14) h));
+    --wm-selected: light-dark(color-mix(in oklab, var(--wm-support) 11%, var(--wm-surface)), color-mix(in oklab, var(--wm-support) 18%, var(--wm-surface)));
+    --wm-selected-ink: light-dark(oklch(from var(--wm-support) .44 min(c, .138) h), oklch(from var(--wm-support) .86 min(c, .12) h));
+    --wm-support-strong: light-dark(oklch(from var(--wm-support) .54 min(c, .18) h), oklch(from var(--wm-support) .78 min(c, .15) h));
+
+    --wm-focus: var(--wm-support-strong);
+    --wm-data: var(--wm-support-strong);
+
+    --wm-radius-sm: .5rem;
+    --wm-radius-md: .75rem;
+    --wm-radius-lg: 1.125rem;
+    --wm-control-height: 2.5rem;
+    --wm-gap: .5rem;
+    --wm-fast: 120ms;
+    --wm-motion: 190ms;
+    --wm-ease: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-wm-ui]) { --wm-fast: 0ms; --wm-motion: 0ms; }
+  }
+
+  @media (forced-colors: active) {
+    :where([data-wm-ui]) {
+      --wm-selected: Highlight;
+      --wm-selected-ink: HighlightText;
+      --wm-focus: Highlight;
+      --wm-control: ButtonText;
+    }
+  }
+}

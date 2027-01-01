@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-wm-mode="light" data-wm-brand="orange-blue" data-wm-ui>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>品牌主题 · Weimo UI One</title>
+  <link rel="stylesheet" href="../registry/weimo/_internal/theme.css">
+  <link rel="stylesheet" href="theme-preview.css">
+  <script src="theme-preview.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13a9 9 0 0 1-10-10A9 9 0 1 0 20.8 13Z"/></symbol>
+  <symbol id="system" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M9 21h6m-3-3v3"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 3v18m3-13h5"/></symbol>
+  <symbol id="hash" viewBox="0 0 24 24"><path d="M10 3 6 21M18 3l-4 18M4 9h17M3 15h17"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M9 6V3h6v3m-5 4v7m4 0v-7"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1Zm10-10 4 4"/></symbol>
+</svg>
+<header>
+  <div class="frame bar">
+    <a class="wordmark" href="../index.html" style="color:inherit;text-decoration:none">
+      <svg viewBox="0 0 36 30" aria-hidden="true"><path d="m4 6 7 18 7-18" stroke="var(--wm-key)"/><path d="m18 6 7 18 7-18" stroke="var(--wm-support)"/></svg>
+      Weimo UI <span>One</span>
+    </a>
+    <div class="segments" role="group" aria-label="外观" id="modes">
+      <button data-mode="light" aria-pressed="true"><svg><use href="#sun"/></svg>浅色</button>
+      <button data-mode="dark" aria-pressed="false"><svg><use href="#moon"/></svg>深色</button>
+      <button data-mode="auto" aria-pressed="false"><svg><use href="#system"/></svg>系统</button>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <div class="titlebar">
+    <h1>品牌主题</h1>
+    <button id="copyTheme" class="outline"><svg><use href="#copy"/></svg>复制主题 CSS</button>
+  </div>
+  <div class="layout">
+    <aside class="panel settings" aria-label="主题设置">
+      <svg viewBox="0 0 360 158" class="art" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="var(--wm-key)" stop-opacity=".18"/><stop offset="1" stop-color="var(--wm-key)" stop-opacity=".03"/>
+          </linearGradient>
+          <linearGradient id="water" x2="0.8" y2=".7">
+            <stop stop-color="var(--wm-support)"/><stop offset="1" stop-color="var(--wm-selected-ink)"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="158" fill="var(--wm-surface)"/><rect width="360" height="158" fill="url(#sky)"/>
+        <circle cx="238" cy="75" r="49" fill="var(--wm-key)"/>
+        <path d="M118 106 Q153 95 184 91T258 78Q305 52 360 46V158H118Z" fill="var(--wm-support)" opacity=".27"/>
+        <path d="M0 63C78 45 120 124 207 102S309 72 360 77V158H0Z" fill="var(--wm-support)" opacity=".6"/>
+        <path d="M0 81Q57 70 137 107C228 146 260 65 360 95V158H0Z" fill="var(--wm-support)"/>
+        <path d="M0 143C84 116 165 145 238 129S310 102 360 112V158H0Z" fill="url(#water)"/>
+        <path d="M0 98C84 65 119 161 260 137S314 123 370 130" stroke="var(--wm-surface)" opacity=".5" fill="none"/>
+        <g fill="none" stroke="var(--wm-text)" stroke-width="1.7" stroke-linecap="round">
+          <path d="M83 40q8-1 12 5 2-8 10-10M115 57q6-1 9 3 2-6 8-7M133 26q4-1 6 2 2-4 6-5"/>
+        </g>
+      </svg>
+      <div class="pad">
+        <h2>品牌配色</h2>
+        <div class="presets" id="presets" role="group" aria-label="品牌配色">
+          <button data-brand="orange-blue" aria-pressed="true"><i class="dot dual"></i>橙蓝</button>
+          <button data-brand="orange" aria-pressed="false"><i class="dot orange"></i>橙色</button>
+          <button data-brand="blue" aria-pressed="false"><i class="dot blue"></i>蓝色</button>
+        </div>
+        <label class="picker">主色<span><input type="color" id="brand" aria-label="自定义主色"><code></code><svg><use href="#pen"/></svg></span></label>
+        <label class="picker">辅助色<span><input type="color" id="accent" aria-label="自定义辅助色"><code></code><svg><use href="#pen"/></svg></span></label>
+        <div class="split"><h2>文字对比度</h2><span id="grade" role="status"></span></div>
+        <div class="checks"><span>主按钮 <b id="actionRatio"></b></span><span>选中项 <b id="selectedRatio"></b></span></div>
+      </div>
+    </aside>
+    <section class="panel sample" aria-label="笔记组件预览">
+      <div class="toolbar">
+        <h2><svg><use href="#book"/></svg>我的笔记</h2>
+        <span class="sync" aria-label="预览状态"><svg><use href="#check"/></svg>预览中</span>
+        <button class="primary" id="add"><svg><use href="#plus"/></svg>新建笔记</button>
+      </div>
+      <div class="workspace">
+        <nav aria-label="笔记标签">
+          <h3>标签</h3>
+          <div class="branch">
+            <button class="tag" data-tag="写作"><svg><use href="#hash"/></svg>写作 <small></small></button>
+            <button id="fold" aria-label="收起写作" aria-expanded="true" aria-controls="children"><svg><use href="#arrow"/></svg></button>
+          </div>
+          <div id="children">
+            <button class="tag" data-tag="写作/日记" aria-current="true"><svg><use href="#hash"/></svg>日记 <small></small></button>
+            <button class="tag" data-tag="写作/灵感"><svg><use href="#hash"/></svg>灵感 <small></small></button>
+          </div>
+          <button class="tag" data-tag="阅读"><svg><use href="#hash"/></svg>阅读 <small></small></button>
+          <button class="tag" data-tag="旅行"><svg><use href="#hash"/></svg>旅行 <small></small></button>
+        </nav>
+        <div class="notes">
+          <div class="crumb"><button id="back">写作</button><svg><use href="#arrow"/></svg><strong id="current">日记</strong></div>
+          <article>
+            <div class="split"><h2 id="noteTitle"></h2><span id="date"></span></div>
+            <p id="content"></p>
+            <div class="actions">
+              <button id="edit"><svg><use href="#pen"/></svg>编辑</button>
+              <button id="remove"><svg><use href="#trash"/></svg>删除</button>
+            </div>
+          </article>
+          <div class="activity">
+            <div class="split"><h2>写作活跃度</h2><span>近 18 周</span></div>
+            <div id="heatmap" role="img" aria-label="近 18 周的写作活跃度示例"></div>
+            <div class="legend">少<i></i><i></i><i></i><i></i><i></i>多</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="roles">
+    <div class="split"><h2>语义色</h2><span>点击色块复制色值</span></div>
+    <div id="palette"></div>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="heading">
+  <form id="form">
+    <h2 id="heading"></h2>
+    <p id="confirm" hidden>仅删除当前预览中的示例笔记。</p>
+    <fieldset>
+      <input id="subject" aria-label="笔记标题" placeholder="标题" maxlength="28" required>
+      <textarea id="body" aria-label="笔记内容" placeholder="写下此刻的想法…" maxlength="120" rows="4"></textarea>
+    </fieldset>
+    <div class="buttons"><button type="button" class="outline" id="cancel">取消</button><button class="primary" id="save">保存</button></div>
+  </form>
+</dialog>
+<dialog id="manual" aria-label="复制内容"><h2>复制内容</h2><textarea readonly rows="6" aria-label="待复制内容"></textarea><button class="outline">关闭</button></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+.env*.local
+
+# Local research artifacts. The report and the reproduction notes are versioned.
+docs/research/*.json
+docs/research/check-boundaries.py
+docs/research/inventory.cjs

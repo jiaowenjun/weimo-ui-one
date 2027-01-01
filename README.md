@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 项目处于设计和原型验证阶段，尚无正式发布的组件。首批计划提供 `button` 和标签导航 `tree`。发布后用户只选择能独立完成任务的成品，内部实现和主题随组件安装。
+**仅通过 shadcn Registry 按需分发。** 文档站与安装验证流程已可在本地运行。正式清单暂为空，首批计划提供 `button` 和标签导航 `tree`。发布后用户只选择能独立完成任务的成品，内部实现和主题随组件安装。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -50,6 +50,24 @@ export function NoteTags() {
 `tree` 提供的是 `weimo-ui-tagtree` 的标签导航体验。选中「日记」后会自动展开「写作」，应用收到完整标签 `写作/日记`。默认用于导航，提供 `onMenuAction` 后可对标签执行重命名和删除。行、折叠箭头、菜单和样式随组件安装。
 
 按钮单装不新增运行包。`tree` 将安装菜单依赖，纯导航场景计划按需加载菜单代码。需要展示当前标签路径时，后续可独立选择 `breadcrumb`，两者通过完整标签值联动。
+
+## 本地预览与验收
+
+在本仓库使用 Node.js 24.14 及以上版本、npm 和 pnpm 12.26.0。以下命令用于维护文档站和 Registry。组件使用者无需克隆仓库。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+打开终端显示的本地地址可浏览接入指南和主题预览。要查看生产构建，先运行 `pnpm build`，再运行 `pnpm preview`。此时 `/r/registry.json` 提供正式清单。当前没有可安装的正式条目。
+
+```sh
+pnpm exec playwright install chromium webkit
+pnpm check
+```
+
+`pnpm test` 执行类型检查、生产构建、清单与产物比对、浏览器测试，以及无 Tailwind 的 Vite 应用实装。`pnpm check` 还会检查格式，并通过官方 CLI 初始化 Base UI 和 Radix 两种预设再实装。独立应用均建在仓库外的临时目录中，实装需要访问 npm，预设初始化还需要访问 shadcn 官方服务。测试组件只在临时目录生成。
 
 ## 项目文档
 
