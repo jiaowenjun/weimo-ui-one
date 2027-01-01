@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree` 和 `breadcrumb`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb` 和 `slider`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -83,7 +83,7 @@ pnpm check
 
 `pnpm test` 执行类型检查、生产构建、清单与产物比对、浏览器测试，以及无 Tailwind 的 Vite 应用实装。`pnpm check` 还会检查格式，并通过官方 CLI 初始化 Base UI 和 Radix 两种预设再实装。独立应用均建在仓库外的临时目录中，实装需要访问 npm，预设初始化还需要访问 shadcn 官方服务。测试组件只在临时目录生成。
 
-`pnpm check` 还会执行跨版本升级、[版本化预览与回退](./docs/registry-delivery.md#6-版本快照与首次发布演练)以及 `pnpm test:migration`。单独运行迁移测试前先执行 `pnpm build`。测试读取审核过的旧版截图和事件，滑块只在仓库外试装。原仓库仅用于主动复采。
+`pnpm check` 还会执行跨版本升级、[版本化预览与回退](./docs/registry-delivery.md#6-版本快照与首次发布演练)以及 `pnpm test:migration`。单独运行迁移测试前先执行 `pnpm build`。测试读取审核过的旧版截图和事件，滑块从正式 Registry 在仓库外试装。原仓库仅用于主动复采。
 
 ## 项目文档
 

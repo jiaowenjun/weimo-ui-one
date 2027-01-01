@@ -1,6 +1,7 @@
-import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { Ellipsis, Menu, Share } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
+import { Slider } from '../registry/weimo/slider'
 import { Examples } from './Examples'
 import { SaveButton } from './examples/save'
 import save from './examples/save.tsx?raw'
@@ -57,16 +58,15 @@ function Preview({ title, hint, glass, toggle, children }: PreviewProps) {
         {children(checked)}
       </div>
       {glass && (
-        <input
-          className="shade"
-          type="range"
-          aria-label={title + '背景灰度'}
-          min={12}
-          max={100}
-          value={level}
-          style={{ '--fill': (level - 12) / 88 } as CSSProperties}
-          onChange={(e) => setGray(e.target.valueAsNumber)}
-        />
+        <div className="shade">
+          <Slider
+            ariaLabel={title + '背景灰度'}
+            min={12}
+            max={100}
+            value={level}
+            onValueChange={setGray}
+          />
+        </div>
       )}
     </section>
   )

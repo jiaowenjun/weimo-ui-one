@@ -58,7 +58,7 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 
 ### 滑块试迁
 
-[试验入口](../tests/migration/slider/slider.tsx)和[局部样式](../tests/migration/slider/slider.module.css)从 Core 0.4.0 的 `src/components/controls/slider` 迁入。保留原生 range、受控回调、轨道几何及原有明暗值，改成 CSS Modules、局部变量、明确的盒模型和 One 焦点色，支持减少动态效果。只在[隔离测试](../tests/migration/slider.test.ts)中构建候选，不提供公开安装地址。正式滑块的步长、禁用、零区间、触摸与动画中断在阶段 4 验证。
+[试验入口](https://github.com/jiaowenjun/weimo-ui-one/blob/50cb37a/tests/migration/slider/slider.tsx)和[局部样式](https://github.com/jiaowenjun/weimo-ui-one/blob/50cb37a/tests/migration/slider/slider.module.css)从 Core 0.4.0 的 `src/components/controls/slider` 迁入。保留原生 range、受控回调、轨道几何及原有明暗值，改成 CSS Modules、局部变量、明确的盒模型和 One 焦点色，支持减少动态效果。只在[隔离测试](../tests/migration/slider.test.ts)中构建候选，不提供公开安装地址。正式滑块的步长、禁用、零区间、触摸与动画中断已在[阶段 4](./stage-4.md)验证。
 
 试装发现 shadcn 4.24.1 会去掉本例首个 `import` 前的注释。把来源和完整 MIT 许可放在导入之后，再核对安装结果与源码字节。重复安装后必须内容一致，宿主包清单和锁文件不变。最小宿主复验截图，若底层 PNG 编码或边缘抗锯齿不同，按像素复核并报告差异。单通道变化大于 6 的像素不能超过 12 个，尺寸与事件独立精确断言。
 

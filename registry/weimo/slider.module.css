@@ -7,10 +7,15 @@
   --wm-slider-center: calc(7px + (100% - 14px) * var(--wm-slider-fill));
   position: relative;
   width: 140px;
+  max-width: 100%;
+  min-width: 14px;
   height: 20px;
 }
 
 .input {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -72,5 +77,29 @@
   .indicator,
   .thumb {
     transition: none;
+  }
+}
+
+.thumb:dir(rtl) {
+  translate: 50% -50%;
+}
+.input:disabled {
+  cursor: not-allowed;
+}
+.input:disabled ~ * {
+  opacity: 0.55;
+}
+@media (pointer: coarse) {
+  .slider {
+    height: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .input {
+    opacity: 1;
+    appearance: auto;
+  }
+  .input ~ * {
+    display: none;
   }
 }

@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path'
 import { test } from 'node:test'
 import pkg from '../package.json' with { type: 'json' }
 import { buildRegistry } from '../scripts/build-registry.ts'
-import { checkOutput } from '../scripts/registry.ts'
+import { checkOutput, readRegistry } from '../scripts/registry.ts'
 import { inventory, sha256, snapshotPath, verifySnapshot } from '../scripts/snapshot.ts'
 import { openBrowser, serve } from './browser.ts'
 import { makeFixture, previousSource, put, temporaryDirectory } from './consumer/fixture.ts'
@@ -49,15 +49,15 @@ test('同一浏览器缓存下撤销测试条目，旧归档仍可读取', async
 
 const first = '0.1.0-preview.1'
 const second = '0.1.0-preview.2'
-const names = ['button', 'tree', 'breadcrumb']
 const prefix = (id: string) => '/r/' + id + '/'
 
 test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }, async (t) => {
   const archive = process.env.WEIMO_ARCHIVE ? resolve(process.env.WEIMO_ARCHIVE) : temporaryDirectory(t)
   const previous = previousSource(t)
-  // Use the same packaging tools for both previews. Only the component sources differ.
+  // The previous catalog may predate a page or one of its component imports.
+  const previousSite = process.env.WEIMO_PREVIOUS ? join(process.env.WEIMO_PREVIOUS, 'site') : 'site'
+  cpSync(previousSite, join(previous, 'site'), { recursive: true })
   for (const file of [
-    'site',
     'vite.config.ts',
     'tsconfig.json',
     'package.json',
@@ -71,6 +71,8 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
   }
   symlinkSync(resolve('node_modules'), join(previous, 'node_modules'), 'dir')
   const source = (id: string) => (id === first ? previous : process.cwd())
+  const itemsFor = (id: string) => readRegistry(source(id)).items
+  const publicNames = (id: string) => itemsFor(id).map((item) => item.name)
   const pack = (id: string) =>
     run(source(id), process.execPath, resolve('scripts/snapshot.ts'), id, archive)
   assert.throws(() => snapshotPath(archive, '../1.0.0'))
@@ -79,7 +81,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
   const browser = await openBrowser(t)
   const docs = await browser.newPage()
   async function recommendation(origin: string, id: string) {
-    for (const name of names) {
+    for (const name of publicNames(id)) {
       await docs.goto(origin + '/components/' + name + '/')
       assert.equal(
         await docs.locator('.command').textContent(),
@@ -99,7 +101,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const original = sourceSnapshot(host)
     if (deployed && id === second) {
       const originalPackages = packageSnapshot(host)
-      for (const name of ['row', 'retired', 'slider']) {
+      for (const name of ['row', 'retired', 'slider-probe']) {
         await assert.rejects(shadcn(host, 'add', '@weimo/' + name, '-y'), (error: Error) => {
           const cause = error.cause
           assert(cause instanceof Error && 'stdout' in cause && 'stderr' in cause)
@@ -112,13 +114,15 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
       assert.deepEqual(sourceSnapshot(host), original)
       assert.deepEqual(packageSnapshot(host), originalPackages)
     }
+    const names = publicNames(id)
     const items = names.map((name) =>
       deployed ? '@weimo/' + name : origin + prefix(id) + name + '.json',
     )
     await shadcn(host, 'add', ...items, '-y')
     checkInstallation(host, source(id), parts, original, ...names)
     const installed = sourceSnapshot(host)
-    assert.equal(installed.size - original.size, 9)
+    const targets = new Set(itemsFor(id).flatMap((item) => item.files!.map((file) => file.target)))
+    assert.equal(installed.size - original.size, targets.size)
     const locks = packageSnapshot(host)
     await shadcn(host, 'add', ...items, '-y')
     assert.deepEqual(sourceSnapshot(host), installed)
@@ -126,12 +130,22 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const sample = (name: string) =>
       readFileSync('site/examples/' + name + '.tsx', 'utf8').replaceAll('../../registry/', '@/parts/')
     put(host, 'src/save.tsx', sample('save'))
+    const controls = ['slider'].filter((name) => names.includes(name))
+    for (const name of controls) put(host, 'src/' + name + '.tsx', sample(name))
+    const imports = controls
+      .map((name, i) => 'import { Example as Control' + i + ' } from "./' + name + '"')
+      .join('\n')
+    const demos = controls.map((_, i) => '<Control' + i + '/>').join('')
     await bundle(
       host,
       parts,
-      'import { SaveButton } from "./save"\n' +
+      imports +
+        '\n' +
+        'import { SaveButton } from "./save"\n' +
         sample('linked').replace('function Example()', 'function Linked()') +
-        '\nfunction Example(){ return <><SaveButton/><Linked/></> }',
+        '\nfunction Example(){ return <><SaveButton/><Linked/>' +
+        demos +
+        '</> }',
     )
     const page = await browser.newPage()
     await page.goto(await serve(t, host))
@@ -140,6 +154,11 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     await page.locator('[data-tag="写作/日记"]').click()
     await page.locator('nav').getByRole('button', { name: '写作', exact: true }).click()
     assert.equal(await page.locator('[data-tag="写作"]').getAttribute('aria-current'), 'true')
+    if (controls.includes('slider')) {
+      const slider = page.getByRole('slider', { name: '播放速度' })
+      await slider.press('ArrowRight')
+      assert.equal(await slider.inputValue(), '1.25')
+    }
     await page.close()
   }
 
@@ -168,13 +187,23 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     mkdirSync(join(live, 'r'), { recursive: true })
     mkdirSync(output)
     cpSync(join(dist(id), 'r', id), output, { recursive: true })
-    for (const name of [...names, 'registry']) {
+    for (const name of [...publicNames(id), 'registry']) {
       const route = prefix(id) + name + '.json'
       const response = await fetch(origin + route)
       assert.equal(response.status, 200)
       assert.equal(sha256(new Uint8Array(await response.arrayBuffer())), files[route.slice(1)])
     }
-    for (const name of ['row', 'tag-actions', 'tree-state', 'theme', 'retired', 'slider', 'unknown']) {
+    const absent = publicNames(second).filter((name) => !publicNames(id).includes(name))
+    for (const name of [
+      ...absent,
+      'row',
+      'tag-actions',
+      'tree-state',
+      'theme',
+      'retired',
+      'slider-probe',
+      'unknown',
+    ]) {
       assert.equal((await fetch(origin + prefix(id) + name + '.json')).status, 404, name)
     }
   }

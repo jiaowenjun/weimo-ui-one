@@ -367,56 +367,20 @@ h2 {
   min-height: 60px;
   gap: 16px;
 }
-.shade:focus-visible {
-  outline: none;
-}
-.shade:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid var(--wm-focus);
-  outline-offset: 2px;
-}
-.shade:focus-visible::-moz-range-thumb {
-  outline: 2px solid var(--wm-focus);
-  outline-offset: 2px;
-}
 .shade {
-  --track: linear-gradient(
-    to right,
-    var(--slider) calc(7px + (100% - 14px) * var(--fill)),
-    var(--stroke) 0
-  );
-  appearance: none;
-  margin: 0 auto;
-  padding: 0;
-  width: 140px;
-  height: 24px;
-  background: transparent;
-  cursor: pointer;
+  justify-self: center;
 }
-.shade::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 99px;
-  background: var(--track);
+.slider-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+  max-width: 100%;
 }
-.shade::-moz-range-track {
-  height: 4px;
-  border-radius: 99px;
-  background: var(--track);
-}
-.shade::-webkit-slider-thumb {
-  appearance: none;
-  margin-top: -5px;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--card);
-  border-radius: 50%;
-  background: var(--slider);
-}
-.shade::-moz-range-thumb {
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--card);
-  border-radius: 50%;
-  background: var(--slider);
+.slider-demo output {
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
 }
 .example-switcher,
 .choices {
@@ -465,11 +429,7 @@ h2 {
   }
 }
 @media (forced-colors: active) {
-  .shade:focus-visible {
-    outline: 2px solid Highlight;
-  }
-  .toggle input,
-  .shade {
+  .toggle input {
     appearance: auto;
   }
   .surface,

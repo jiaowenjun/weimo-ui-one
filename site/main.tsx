@@ -10,6 +10,8 @@ const ButtonPage = lazy(() => import('./ButtonPage'))
 const TreePage = lazy(() => import('./TreePage'))
 const BreadcrumbPage = lazy(() => import('./BreadcrumbPage'))
 
+const SliderPage = lazy(() => import('./SliderPage'))
+
 const modes = {
   auto: { next: 'light', label: '切换到浅色主题', Icon: Monitor },
   light: { next: 'dark', label: '切换到深色主题', Icon: Sun },
@@ -161,6 +163,7 @@ function App() {
               {selected.name === 'button' && <ButtonPage dark={dark} />}
               {selected.name === 'tree' && <TreePage />}
               {selected.name === 'breadcrumb' && <BreadcrumbPage />}
+              {selected.name === 'slider' && <SliderPage />}
             </Suspense>
           </>
         ) : (

@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { test, type TestContext } from 'node:test'
+import { test } from 'node:test'
 import { chromium, webkit, type Page } from 'playwright'
-import { buildRegistry } from '../../scripts/build-registry.ts'
 import { serve } from '../browser.ts'
 import { put, temporaryDirectory } from '../consumer/fixture.ts'
 import {
@@ -14,31 +13,6 @@ import {
   sourceSnapshot,
 } from '../consumer/host.ts'
 import observed from './golden/observed.json' with { type: 'json' }
-
-async function trial(t: TestContext) {
-  const root = temporaryDirectory(t)
-  const paths = ['slider.tsx', 'slider.module.css', '_internal/theme.css']
-  for (const path of paths) {
-    const file = path.startsWith('_') ? 'registry/weimo/' + path : 'tests/migration/slider/' + path
-    put(
-      root,
-      'registry/weimo/' + path,
-      readFileSync(file, 'utf8').replace('../../../registry/weimo/', './'),
-    )
-  }
-  const files = paths.map((path, i) => ({
-    type: i ? 'registry:file' : 'registry:component',
-    path: 'registry/weimo/' + path,
-    target: '@components/weimo/' + path,
-  }))
-  put(root, 'registry.json', {
-    name: 'weimo-test',
-    homepage: 'https://example.invalid',
-    items: [{ name: 'slider', type: 'registry:component', files }],
-  })
-  await buildRegistry(root)
-  return { root, url: await serve(t, root) }
-}
 
 function example(components: string) {
   return `import {Slider} from "@/${components}/weimo/slider"
@@ -64,8 +38,9 @@ async function checkEntry(page: Page) {
 }
 
 for (const profile of ['minimal', 'base', 'radix'] as const) {
-  test('滑块试迁 · ' + profile, { timeout: 240000 }, async (t) => {
-    const { root, url } = await trial(t)
+  test('正式滑块与 Core 基准 · ' + profile, { timeout: 240000 }, async (t) => {
+    const root = process.cwd()
+    const url = await serve(t, root)
     const host = temporaryDirectory(t)
     const components = await createHost(host, profile, url)
     const original = sourceSnapshot(host),

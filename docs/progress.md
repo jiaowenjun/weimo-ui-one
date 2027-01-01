@@ -33,7 +33,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 | `tree` | [TagTree](../registry/weimo/tree.tsx) · [状态计算](../registry/weimo/_internal/tree-state.ts) · [分面](../site/examples/facets.tsx) | 按 `children` 定层级。受控展开等待宿主回传，选中项的祖先保持可见。纯导航不请求行菜单 |
 | `breadcrumb` | [TagBreadcrumb](../registry/weimo/breadcrumb.tsx) · [联动](../site/examples/linked.tsx) | 上级返回完整路径，省略菜单保留中间层级，非路径层级使用 `items` |
 
-仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、菜单和共享主题随需要它们的组件交付。滑块仍是迁移测试样例。Agent、OCR 及下载的调研项目源码均不在交付范围。
+仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、菜单和共享主题随需要它们的组件交付。滑块已在[阶段 4](./stage-4.md)进入正式清单。Agent、OCR 及下载的调研项目源码均不在交付范围。
 
 **视觉复核**　在深浅主题下选择「研究 / 论文 / 已发表」，移开指针。三级行缩进 42px，圆角 8px，只有一层中性底色，左侧无亮条。点击面包屑「研究」可返回上级。窗口宽度低于 700px 时检查侧栏与遮罩同步进退。站点沿用 Core 的简洁预览卡，说明和源码默认收起。
 
@@ -67,13 +67,13 @@ pnpm --filter weimo-ui-core-site... --filter weimo-ui-tagtree-site... build
 
 ## 复验升级、部署和回退
 
-在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。要复验本次两个真实版本，使用包含 `3cd7d33` 的完整 Git 历史。
+在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。要对照阶段 3 与当前版本，使用包含 `3cd7d33` 的完整 Git 历史。
 
 ```sh
 pnpm build
 previous="$(mktemp -d)"
 archive="$(mktemp -d)"
-git archive 3cd7d33 registry registry.json | tar -xf - -C "$previous"
+git archive 50cb37a site registry registry.json | tar -xf - -C "$previous"
 WEIMO_PREVIOUS="$previous" pnpm test:upgrade
 WEIMO_PREVIOUS="$previous" WEIMO_ARCHIVE="$archive" pnpm test:release
 pnpm snapshot 0.1.0-preview.1 "$archive" --check

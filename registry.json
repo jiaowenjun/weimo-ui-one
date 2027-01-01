@@ -87,6 +87,29 @@
           "target": "@components/weimo/_internal/theme.css"
         }
       ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:component",
+      "title": "滑块",
+      "description": "拖动滑块或按方向键，在给定范围内调整数值。",
+      "files": [
+        {
+          "path": "registry/weimo/slider.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/slider.tsx"
+        },
+        {
+          "path": "registry/weimo/slider.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/slider.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
     }
   ]
 }

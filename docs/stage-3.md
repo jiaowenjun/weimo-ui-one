@@ -78,6 +78,8 @@ node scripts/trials/biji.ts "$BIJI_AFTER" test-results/stage-3/biji-new-report -
 pnpm build
 previous="$(mktemp -d)"
 git archive 3cd7d33 registry registry.json | tar -xf - -C "$previous"
+# 在新版本中复演阶段 3 的 A 快照时，搭配具有版本路径的历史站点。
+git archive 50cb37a site | tar -xf - -C "$previous"
 WEIMO_PREVIOUS="$previous" pnpm test:upgrade
 ```
 

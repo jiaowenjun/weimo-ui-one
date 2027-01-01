@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react'
 
-import '../../../registry/weimo/_internal/theme.css'
+import './_internal/theme.css'
 import styles from './slider.module.css'
 
-/* Adapted from weimo-ui-core 0.4.0 · controls/slider. Trial only.
+/* Adapted from weimo-ui-core 0.4.0 · controls/slider.
 MIT License
 
 Copyright (c) 2025 jiaowenjun
@@ -26,32 +26,56 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
+export type SliderProps = {
+  ariaLabel: string
+  min: number
+  max: number
+  step?: number
+  value: number
+  onValueChange: (value: number) => void
+  disabled?: boolean
+  name?: string
+  form?: string
+}
+
 export function Slider({
   ariaLabel,
-  max,
   min,
-  onValueChange,
+  max,
+  step = 1,
   value,
-}: {
-  ariaLabel: string
-  max: number
-  min: number
-  onValueChange: (value: number) => void
-  value: number
-}) {
-  const fill = (value - min) / (max - min)
+  onValueChange,
+  disabled,
+  name,
+  form,
+}: SliderProps) {
+  const start = Number.isFinite(min) ? min : 0
+  const end = Number.isFinite(max) && max > start ? max : start
+  const increment = Number.isFinite(step) && step > 0 ? step : 1
+  const span = end - start
+  const bounded = Number.isFinite(value) ? Math.min(end, Math.max(start, value)) : start
+  // The step grid starts at min. Keep the last stop inside a non-divisible range.
+  const stops = span / increment
+  const last = Math.floor(stops + Number.EPSILON * stops)
+  const offset = (bounded - start) / increment
+  const index = Math.min(last, Math.round(offset + Number.EPSILON * offset))
+  const current = Number((start + index * increment).toPrecision(15))
+  const fill = span ? (current - start) / span : 0
 
   return (
     <div data-wm-ui="" className={styles.slider} style={{ '--wm-slider-fill': fill } as CSSProperties}>
       <input
         aria-label={ariaLabel}
         className={styles.input}
-        max={max}
-        min={min}
-        onChange={(event) => onValueChange(Number(event.target.value))}
-        step={1}
         type="range"
-        value={value}
+        name={name}
+        form={form}
+        disabled={disabled || !span}
+        min={start}
+        max={end}
+        step={increment}
+        value={current}
+        onChange={(event) => onValueChange(event.currentTarget.valueAsNumber)}
       />
       <div aria-hidden="true" className={styles.track}>
         <div className={styles.indicator} />

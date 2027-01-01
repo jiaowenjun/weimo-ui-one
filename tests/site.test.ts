@@ -14,7 +14,7 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
     'tree-state',
     'tag-actions',
     'delivery-probe',
-    'slider',
+    'slider-probe',
     'retired',
     'theme',
     'missing',
