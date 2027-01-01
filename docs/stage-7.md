@@ -21,3 +21,4 @@
 | [`menu`](../site/MenuPage.tsx) | `Menu` | 3 / 1 | 1 | 核对七类菜单项、复选与单选的关闭规则、嵌套弹层。 |
 | [`dialog`](../site/DialogPage.tsx) | `Dialog` | 3 / 1 | 1 | 核对弹层命名、表单提交、保存失败与防重复操作。 |
 | [`card`](../site/CardPage.tsx) | `Card` | 3 / 0 | 1 | 核对可选插槽、元信息折叠与受控状态。 |
+| [`glass-label`](../site/GlassLabelPage.tsx) | `GlassLabel` | 5 / 0 | 1 | 核对两种尺寸、底色识别和原生属性边界。 |
