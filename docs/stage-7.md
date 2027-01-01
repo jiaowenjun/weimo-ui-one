@@ -29,3 +29,4 @@
 | [`mini-site`](../site/SitePage.tsx) | `MiniSite` | 8 / 1 | 1 | 核对无侧栏单页、可选标题区、主题与文档标题。 |
 | [`heatmap`](../site/HeatmapPage.tsx) | `Heatmap` | 4 / 0 | 1 | 核对本地日期、跨周边界、计数归一与受控选中。 |
 | [`stats`](../site/StatsPage.tsx) | `Stats` | 5 / 0 | 1 | 核对数值动画、按项格式化、缺失值与混合内容。 |
+| [`image-viewer`](../site/ImageViewerPage.tsx) | `ImageViewer` | 10 / 3 | 1 | 区分缩略图预览、内嵌受控模式与拖动开关，核对失败重试。 |
