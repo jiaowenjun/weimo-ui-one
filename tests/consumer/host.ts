@@ -48,7 +48,7 @@ export function shadcn(root: string, ...args: string[]) {
   return run(root, process.execPath, cli, ...args)
 }
 
-export async function createHost(root: string, profile: Profile, url: string) {
+export async function createHost(root: string, profile: Profile, url: string, prefix = '/r/') {
   const preset = profile !== 'minimal'
   const components = preset ? 'components' : 'parts'
   put(root, 'package.json', {
@@ -115,7 +115,7 @@ export async function createHost(root: string, profile: Profile, url: string) {
     )
   }
   const config = JSON.parse(readFileSync(join(root, 'components.json'), 'utf8'))
-  config.registries = { ...config.registries, '@weimo': url + '/r/{name}.json' }
+  config.registries = { ...config.registries, '@weimo': url + prefix + '{name}.json' }
   put(root, 'components.json', config)
   return components
 }

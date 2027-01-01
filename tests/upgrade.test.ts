@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
-import { appendFileSync, cpSync, readFileSync } from 'node:fs'
+import { appendFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { buildRegistry } from '../scripts/build-registry.ts'
 import { openBrowser, serve } from './browser.ts'
-import { put, temporaryDirectory } from './consumer/fixture.ts'
+import { previousSource, put, temporaryDirectory } from './consumer/fixture.ts'
 import {
   bundle,
   checkInstallation,
@@ -28,18 +28,9 @@ function Example() {
     : '\nconst Example = SaveButton')
 
 test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_000 }, async (t) => {
-  const previous = temporaryDirectory(t)
-  const source = process.env.WEIMO_PREVIOUS
-  for (const path of ['registry', 'registry.json']) {
-    cpSync(join(source ?? '.', path), join(previous, path), { recursive: true })
-  }
-  // A shallow checkout can still exercise a distinct, compatible earlier implementation.
-  if (!source) {
-    appendFileSync(join(previous, 'registry/weimo/tree.module.css'), '\n/* previous preview */\n')
-    appendFileSync(join(previous, 'registry/weimo/button.tsx'), '\n// previous preview\n')
-  }
-  const old = await serve(t, previous)
+  const previous = previousSource(t)
   await buildRegistry(previous)
+  const old = await serve(t, previous)
   const current = await serve(t, process.cwd())
   const browser = await openBrowser(t)
   for (const first of ['button', 'tree']) {

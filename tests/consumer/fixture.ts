@@ -1,4 +1,12 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  appendFileSync,
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import type { TestContext } from 'node:test'
@@ -62,4 +70,18 @@ export function DeliveryProbe() {
   }
   publish(probe)
   return { root, probe, retired, publish, prepend }
+}
+
+export function previousSource(t: TestContext) {
+  const previous = temporaryDirectory(t)
+  const source = process.env.WEIMO_PREVIOUS
+  for (const path of ['registry', 'registry.json']) {
+    cpSync(join(source ?? '.', path), join(previous, path), { recursive: true })
+  }
+  // A shallow checkout can still exercise a distinct, compatible earlier implementation.
+  if (!source) {
+    appendFileSync(join(previous, 'registry/weimo/tree.module.css'), '\n/* previous preview */\n')
+    appendFileSync(join(previous, 'registry/weimo/button.tsx'), '\n// previous preview\n')
+  }
+  return previous
 }

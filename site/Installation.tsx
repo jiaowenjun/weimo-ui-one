@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { devDependencies } from '../package.json'
 
+const registry = location.origin + (import.meta.env.WEIMO_REGISTRY_PATH ?? '/r/')
+
 function Copy({ text, label }: { text: string; label: string }) {
   const [message, setMessage] = useState('')
   async function copy() {
@@ -34,8 +36,7 @@ export function Code({ label, source }: { label: string; source: string }) {
 }
 
 export function Install({ name }: { name: string }) {
-  const command =
-    'npx shadcn@' + devDependencies.shadcn + ' add ' + location.origin + '/r/' + name + '.json'
+  const command = 'npx shadcn@' + devDependencies.shadcn + ' add ' + registry + name + '.json'
   return (
     <details className="surface install">
       <summary>
@@ -70,7 +71,7 @@ export function Guide() {
     tsx: true,
     tailwind: { config: '', css: 'src/index.css', baseColor: 'neutral', cssVariables: true },
     aliases: { components: '@/components', utils: '@/lib/utils' },
-    registries: { '@weimo': location.origin + '/r/{name}.json' },
+    registries: { '@weimo': registry + '{name}.json' },
   }
   return (
     <>
