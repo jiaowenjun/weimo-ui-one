@@ -19,3 +19,4 @@
 | [`switch`](../site/SwitchPage.tsx) | `Switch` | 3 / 0 | 2 | 核对受控切换、状态文案、原生校验与重置。 |
 | [`toolbar`](../site/ToolbarPage.tsx) | `Toolbar` | 3 / 0 | 1 | 区分单装示例和按钮、磨砂标签组合，核对焦点循环。 |
 | [`menu`](../site/MenuPage.tsx) | `Menu` | 3 / 1 | 1 | 核对七类菜单项、复选与单选的关闭规则、嵌套弹层。 |
+| [`dialog`](../site/DialogPage.tsx) | `Dialog` | 3 / 1 | 1 | 核对弹层命名、表单提交、保存失败与防重复操作。 |
