@@ -195,6 +195,9 @@ for (const engine of [chromium, webkit]) {
     assert.equal(await notes.locator('output').innerText(), '未选择')
     await page.waitForFunction(() => document.activeElement?.getAttribute('data-tag') === '阅读')
     await checkPage('breadcrumb')
+    for (const name of ['标签路径', '图书分类路径', '当前笔记路径']) {
+      assert.equal(await page.getByRole('navigation', { name, exact: true }).count(), 1, name)
+    }
     const levels = region('自定义层级')
     assert.equal(await levels.locator('output').innerText(), 'book/year/2020/fiction')
     assert.equal(await levels.locator('li').count(), 2)

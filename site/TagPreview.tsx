@@ -13,7 +13,9 @@ export function TagPreview() {
         initialNodes={nodes}
         initialTag={initialTag}
         initialExpanded={[initialTag]}
-        renderPath={(tag, select) => <TagBreadcrumb tag={tag} prefix={<Hash />} onSelect={select} />}
+        renderPath={(tag, select) => (
+          <TagBreadcrumb label="当前笔记路径" tag={tag} prefix={<Hash />} onSelect={select} />
+        )}
       />
     </section>
   )

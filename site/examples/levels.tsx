@@ -11,7 +11,13 @@ export function Example() {
   const end = items.findIndex((item) => item.tag === tag)
   return (
     <div>
-      <TagBreadcrumb items={items.slice(0, end + 1)} prefix={null} separator="›" onSelect={setTag} />
+      <TagBreadcrumb
+        label="图书分类路径"
+        items={items.slice(0, end + 1)}
+        prefix={null}
+        separator="›"
+        onSelect={setTag}
+      />
       <p>
         分类值　<output>{tag}</output>
       </p>
