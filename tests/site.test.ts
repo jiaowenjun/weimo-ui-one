@@ -22,6 +22,8 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
     'sidebar-drawer',
     'site-bar',
     'site-navigation',
+    'heat-color',
+    'heatmap-cell',
     'tree-state',
     'tag-actions',
     'delivery-probe',

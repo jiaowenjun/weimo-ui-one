@@ -22,6 +22,10 @@ test('正式清单只允许成品，不暴露测试条目或私有入口', () =>
         'notice-ring',
         'sidebar-panel',
         'sidebar-drawer',
+        'site-bar',
+        'site-navigation',
+        'heat-color',
+        'heatmap-cell',
         'tree-state',
         'tag-actions',
         'theme',
@@ -248,4 +252,24 @@ test('轻量页面只组合按钮和共享页面逻辑，单装不带侧栏、�
       ].map((path) => 'registry/weimo/' + path),
     ].sort(),
   )
+})
+
+test('热力图独立安装，只公开成品与数据类型，日期模型和色阶保持私有', () => {
+  const item = readRegistry(process.cwd()).items.find(({ name }) => name === 'heatmap')!
+  assert.deepEqual(item.dependencies ?? [], [])
+  assert.deepEqual(item.files!.map((file) => file.path).sort(), [
+    'registry/weimo/_internal/heatmap.ts',
+    'registry/weimo/_internal/theme.css',
+    'registry/weimo/heatmap.module.css',
+    'registry/weimo/heatmap.tsx',
+  ])
+  const source = new Project({ skipAddingFilesFromTsConfig: true }).addSourceFileAtPath(
+    'registry/weimo/heatmap.tsx',
+  )
+  assert.deepEqual([...source.getExportedDeclarations().keys()].sort(), [
+    'Heatmap',
+    'HeatmapCell',
+    'HeatmapDailyCount',
+    'HeatmapProps',
+  ])
 })

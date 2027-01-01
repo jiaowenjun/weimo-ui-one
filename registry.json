@@ -475,6 +475,34 @@
           "target": "@components/weimo/_internal/glass.ts"
         }
       ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:component",
+      "title": "日期热力图",
+      "description": "查看最近十三周的每日活动，支持按天选择和记录提示。",
+      "files": [
+        {
+          "path": "registry/weimo/heatmap.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/heatmap.tsx"
+        },
+        {
+          "path": "registry/weimo/heatmap.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/heatmap.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        },
+        {
+          "path": "registry/weimo/_internal/heatmap.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/heatmap.ts"
+        }
+      ]
     }
   ]
 }

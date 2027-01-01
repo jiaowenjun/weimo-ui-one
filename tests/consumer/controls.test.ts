@@ -5,6 +5,7 @@ import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
 import { checkMiniSite } from '../components/mini-site.checks.ts'
+import { checkHeatmap } from '../components/heatmap.checks.ts'
 import { checkSiteShell } from '../components/site-shell.checks.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
@@ -42,10 +43,12 @@ const checks = {
   card: checkCard,
 }
 const business = {
+  heatmap: checkHeatmap,
   'mini-site': checkMiniSite,
   'site-shell': checkSiteShell,
 }
 const fileCounts: Record<string, number> = {
+  heatmap: 4,
   'mini-site': 8,
   'glass-label': 5,
   notice: 5,

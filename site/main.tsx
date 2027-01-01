@@ -29,6 +29,7 @@ const AnimatedNumberPage = lazy(() => import('./AnimatedNumberPage'))
 
 const NoticePage = lazy(() => import('./NoticePage'))
 
+const HeatmapPage = lazy(() => import('./HeatmapPage'))
 const SitePage = lazy(() => import('./SitePage'))
 const SidebarPage = lazy(() => import('./SidebarPage'))
 
@@ -175,6 +176,7 @@ function App() {
               {selected.name === 'animated-number' && <AnimatedNumberPage />}
               {selected.name === 'notice' && <NoticePage dark={dark} />}
               {selected.name === 'site-shell' && <SitePage />}
+              {selected.name === 'heatmap' && <HeatmapPage />}
               {selected.name === 'mini-site' && <SitePage mini />}
               {selected.name === 'sidebar' && <SidebarPage />}
             </Suspense>

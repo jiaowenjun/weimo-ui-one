@@ -114,6 +114,8 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
         'sidebar-drawer',
         'site-bar',
         'site-navigation',
+        'heat-color',
+        'heatmap-cell',
         'retired',
         'slider-probe',
       ]) {
@@ -162,6 +164,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     }
     put(host, 'src/save.tsx', sample('save'))
     const controls = [
+      'heatmap',
       'sidebar',
       'notice',
       'animated-number',
@@ -278,6 +281,11 @@ function NestedDrawer(){
       await page.getByRole('button', { name: '展开元信息' }).click()
       await page.getByText('更新于今天 14:06').waitFor()
     }
+    if (controls.includes('heatmap')) {
+      const today = page.locator('[aria-current=date]')
+      await today.click()
+      assert.equal(await today.getAttribute('aria-pressed'), 'true')
+    }
     if (controls.includes('slider')) {
       const slider = page.getByRole('slider', { name: '播放速度' })
       await slider.press('ArrowRight')
@@ -371,6 +379,8 @@ function NestedDrawer(){
       'sidebar-drawer',
       'site-bar',
       'site-navigation',
+      'heat-color',
+      'heatmap-cell',
       'tag-actions',
       'tree-state',
       'theme',

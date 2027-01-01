@@ -42,6 +42,8 @@ export function readRegistry(cwd: string): Registry {
         'sidebar-panel',
         'sidebar-drawer',
         'site-navigation',
+        'heat-color',
+        'heatmap-cell',
         'site-bar',
         'tree-state',
         'tag-actions',

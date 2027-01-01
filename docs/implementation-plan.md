@@ -106,7 +106,7 @@
 
 ### 阶段 5 · 业务包
 
-[逐项验收](./stage-5.md)已完成 `site-shell`、`mini-site`。
+[逐项验收](./stage-5.md)已完成 `site-shell`、`mini-site`、`heatmap`。
 
 - `site-shell`、`mini-site`、`heatmap`、`stats` 验证页面状态、单页不带抽屉、日期边界和缺失值。
 - `image-viewer`、`image-uploader`、`image-cutout` 验证缩放、取消、资源释放、晚到响应和跨域失败。
