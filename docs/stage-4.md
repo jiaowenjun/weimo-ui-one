@@ -162,3 +162,28 @@
 | Radix | 1,889 | 2,521 |
 
 本机开发页在 1100px 与 320px 分别操作打开、关闭与回焦，Chromium 和 WebKit 均通过。开发服务返回的 `sidebar.json` 与生产构建一致。触摸使用浏览器模拟，未覆盖实体移动设备或读屏器。
+
+## 阶段 4 整体验收
+
+2027-01-01 在 macOS 上从阶段 3 基线 `50cb37a` 核对到布局提交 `a04d3dd`。使用 Node 26.11.1、pnpm 12.26.0、官方 shadcn CLI 4.24.1 和 Playwright 的 Chromium、WebKit。
+
+| 分组 | 逐项提交 |
+| --- | --- |
+| 控件 | `slider` · `f8f2e82`、`switch` · `b518191`、`toolbar` · `dfa2bbe` |
+| 弹层 | `menu` · `53162cd`、`dialog` · `92d843e` |
+| 展示 | `card` · `dbbf4b0`、`glass-label` · `83b0431`、`animated-number` · `9d2078e`、`notice` · `b65b353` |
+| 布局 | `sidebar` · `a04d3dd` |
+
+另有工具栏触摸滚动与键盘焦点修复 `6e9e38b`、交付任务拆分 `25e9502`。按 [CI 任务](../.github/workflows/verify.yml) 分组执行完整本地检查，共 110 项通过，失败与跳过均为 0。最终补充文字渲染、关闭按钮与嵌套菜单位置断言后，重新执行格式、严格类型、生产构建、Registry 校验、39 项站点检查、三类侧栏实装和版本回退。独立目录只取 Git 中的文件并冻结安装，最终生产目录与工作区逐文件一致。
+
+| 检查 | 通过 | 范围 |
+| --- | ---: | --- |
+| `pnpm check:main` | 78 | 19 项 Registry、39 项站点与组件、17 项精简宿主、1 项升级、2 项发布回退 |
+| `pnpm test:presets:core` | 8 | Base UI、Radix 预设中的按钮、标签树、面包屑与交付探针 |
+| `pnpm test:presets:controls` | 18 | 除滑块外九个阶段 4 成品在两种预设中的独立安装与操作 |
+| `pnpm test:migration` | 6 | 包括三种宿主的滑块截图基准，保留原图和断言阈值 |
+
+- Registry 共 13 个成品。阶段 4 十项合装去重后为 23 份文件，全量合装为 31 份。只有菜单和对话框使用额外的 Radix 运行分包。私有部件、共享主题及测试探针不能单独安装。
+- 除默认兼容样例外，用 `3cd7d33` 的真实差异复验新旧双向混装。给十个新增入口分别加本地标记，再用 `--dry-run`、`--diff` 和逐文件差异检查确认未覆盖，回退宿主 Git 版本与锁文件后复装、构建并操作。
+- 分别从 `50cb37a` 的 3 项、`25e9502` 的 12 项切换至 13 项。两次均在本地发布到独立静态目录，通过 HTTP 复装、切换文档推荐并回退，校验两版快照和私有路径 404。额外历史复验不重复计入 110 项。复验命令见[换机指南](./progress.md#复验升级部署和回退)。
+- [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml) 以本轮推送的提交为准。未发布生产 Registry，未改动 Douban 和 Biji 主线，尚未开始阶段 5。
