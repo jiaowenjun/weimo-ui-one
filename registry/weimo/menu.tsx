@@ -1,5 +1,7 @@
 import {
+  createContext,
   useCallback,
+  useContext,
   useRef,
   useState,
   type CSSProperties,
@@ -186,6 +188,8 @@ function row(item: Action) {
   }
 }
 
+const DismissParent = createContext<(() => boolean) | null>(null)
+
 function Submenu({
   item,
   children,
@@ -197,6 +201,15 @@ function Submenu({
 }) {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLDivElement>(null)
+  const dismissParent = useContext(DismissParent)
+  function dismiss(): boolean {
+    // Radix still sends Escape to the top layer during its exit animation.
+    // Skip closing panels and let Radix close the root when none remain.
+    if (!open) return dismissParent?.() ?? false
+    setOpen(false)
+    trigger.current?.focus()
+    return true
+  }
   const [offset, setOffset] = useState({ align: -5, side: 0 })
   const popup = useCallback((panel: HTMLDivElement | null) => {
     const anchor = trigger.current
@@ -238,14 +251,11 @@ function Submenu({
           collisionPadding={12}
           loop
           onEscapeKeyDown={(event) => {
-            // Core backs out one level at a time.
             event.stopPropagation()
-            event.preventDefault()
-            setOpen(false)
-            trigger.current?.focus()
+            if (dismiss()) event.preventDefault()
           }}
         >
-          {children}
+          <DismissParent.Provider value={dismiss}>{children}</DismissParent.Provider>
         </Dropdown.SubContent>
       </Dropdown.Portal>
     </Dropdown.Sub>
