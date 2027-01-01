@@ -2,7 +2,7 @@
 
 2027-01-01。Biji 本地分支 `migration/one-stage6` 已完成 12 个成品入口迁移，普通版和独立 WDF 测试版都已[升级到 preview.7](#biji-升级到-preview7)。当前提交为 `46bb978`，撤回升级用 `3e6efc1`，回到迁移前用 `d262f61`。One 和应用可分别构建。未推送 Biji，未部署生产站点，未公开发布 Registry。
 
-[换机步骤](#回退演练和换机)使用升级后的备份。下文先记录首次迁移至 `preview.5` 的过程。
+[preview.7 整体复验](./stage-6-acceptance.md#preview7-整体复验)和[换机步骤](#回退演练和换机)使用升级后的备份。下文先记录首次迁移至 `preview.5` 的过程。
 
 ## 起点与交付边界
 
@@ -114,7 +114,7 @@ git -C ../weimo-biji worktree add ../weimo-biji-one migration/one-stage6
 git -C ../weimo-biji-one rev-parse HEAD
 ```
 
-预期为 `46bb97801525138eb77a29746d799b21c2e9c066`。应用可直接在此工作树运行，不需要启动 One。以下脚本从 One 根目录另建两个工作树以重复验收，先按[换机说明](./progress.md#阶段-6-交接)核对 `05101fb` 的回归脚本，并安装 One 依赖及 Playwright 浏览器。
+预期为 `46bb97801525138eb77a29746d799b21c2e9c066`。应用可直接在此工作树运行，不需要启动 One。以下脚本从 One 根目录另建两个工作树以重复验收，先按[换机说明](./progress.md#阶段-6-交接)检出包含回归脚本的 One `554977a`，安装 One 依赖及 Playwright 浏览器。
 
 ```sh
 review="$(mktemp -d)"

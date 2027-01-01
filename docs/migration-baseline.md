@@ -214,7 +214,16 @@ React 和 React DOM 仍为 19.3.1，WDF 仍为 0.1.0。原应用主线、独立�
 
 ## 阶段 6 联合复验基准
 
-以 One `3b9173f` 和两条本地 `migration/one-stage6` 分支为准。[整体验收记录](./stage-6-acceptance.md)区分交接版本与临时升级结果。以下快照均为本地演练版本，换机时用对应提交重建。
+[最新复验](./stage-6-acceptance.md#preview7-整体复验)使用 One `554977a`，Douban `8570ab9` 与 Biji `46bb978` 都锁定 `a835ab5` 的 `0.1.0-preview.7`。23 个成品及索引与当前构建一致，两个应用合计用到 16 个成品、53 个去重文件，复装后无变化。两套 Biji 生产路径分别验收，共用同一组组件。
+
+| 应用 | 生效的锁文件 | SHA-256 |
+| --- | --- | --- |
+| Douban | `frontend/web/pnpm-lock.yaml` | `1f2d56404b87d21dcefde79aed8d35e3c6e7bd15d41af794b3006ffe150b9925` |
+| Biji | `pnpm-lock.yaml` | `2122d12b2e466879652fe85017f23ea84c2be4af0290f8059aea4860ec432dbd` |
+
+### 首次验收的快照对照
+
+首次验收使用 One `3b9173f` 和两条本地 `migration/one-stage6` 分支。[整体验收记录](./stage-6-acceptance.md)区分交接版本与临时升级结果。以下快照均为本地演练版本，换机时用对应提交重建。
 
 | 应用交接点 | 已安装来源 | 对照 `3b9173f` 的 `0.1.0-preview.6` |
 | --- | --- | --- |
@@ -229,4 +238,4 @@ React 和 React DOM 仍为 19.3.1，WDF 仍为 0.1.0。原应用主线、独立�
 
 ## Biji 升级基准
 
-[升级验收](./stage-6-biji.md#biji-升级到-preview7)对应应用 `46bb978` 和 One `a835ab5` 的 `0.1.0-preview.7`。与 `3e6efc1` 的 `preview.5` 比较，12 个入口的 47 个文件仅 `button.tsx` 变化。普通版和 WDF 版共用该文件，均恢复抽屉关闭后的焦点。CSS、业务调用、配置和依赖不变，根锁文件 SHA-256 仍为 `2122d12b2e466879652fe85017f23ea84c2be4af0290f8059aea4860ec432dbd`。撤回本次升级使用 `3e6efc1`，完全回退使用 `d262f61`。
+[升级验收](./stage-6-biji.md#biji-升级到-preview7)对应应用 `46bb978` 和 One `a835ab5` 的 `0.1.0-preview.7`。与 `3e6efc1` 的 `preview.5` 比较，12 个入口的 47 个文件仅 `button.tsx` 变化。普通版和 WDF 版共用该文件，均恢复抽屉关闭后的焦点。CSS、业务调用、配置和依赖不变，根锁文件摘要见[联合复验基准](#阶段-6-联合复验基准)。撤回本次升级使用 `3e6efc1`，完全回退使用 `d262f61`。

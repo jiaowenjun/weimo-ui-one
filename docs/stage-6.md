@@ -1,8 +1,8 @@
 # 阶段 6 · Douban Web 退出旧 UI 依赖
 
-[最新升级与回退](#douban-升级到-preview7) · [阶段 6 整体验收](./stage-6-acceptance.md) · [Biji Web 的双路径验收和回退](./stage-6-biji.md)
+[最新升级与回退](#douban-升级到-preview7) · [preview.7 整体复验](./stage-6-acceptance.md#preview7-整体复验) · [Biji Web 的双路径验收和回退](./stage-6-biji.md)
 
-2027-01-01。One 的 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53121814595) 在 `5c6bac5` 五项全过后，从 Douban 的 `5a68873` 新建同级工作树 `../weimo-douban-one`。迁移限于 `frontend/web`。本地分支 `migration/one-stage6` 的应用代码为 `22b7a55`，交接说明为 `aca3274`。原应用主线、阶段 3 的 `trial/one-stage3` 和生产环境保留。
+2027-01-01。One 的 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53121814595) 在 `5c6bac5` 五项全过后，从 Douban 的 `5a68873` 新建同级工作树 `../weimo-douban-one`。迁移限于 `frontend/web`。本地分支 `migration/one-stage6` 首次迁移的代码为 `22b7a55`，交接说明为 `aca3274`。当前为 `8570ab9`。原应用主线、阶段 3 的 `trial/one-stage3` 和生产环境保留。
 
 ## 逐项验收与提交
 

@@ -2,7 +2,7 @@
 
 2027-01-01 · `main` · [阶段 6 整体验收](./stage-6-acceptance.md) · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 5](./stage-5.md#阶段-5-整体验收) 的 23 个入口和[阶段 6](./stage-6-acceptance.md) 已通过验收。One `main` 的 `86e99be` 通过 [GitHub Actions 五项任务、181 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53139852489)。[Douban](./stage-6.md#douban-升级到-preview7) 和 [Biji 普通版及 WDF 版](./stage-6-biji.md#biji-升级到-preview7) 的本地迁移分支均已升级到 `0.1.0-preview.7`。** 换机时按[交接步骤](#阶段-6-交接)单独转移应用备份。One 可独立构建、安装、升级与回退。两个应用主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**[阶段 5](./stage-5.md#阶段-5-整体验收) 的 23 个入口和[阶段 6](./stage-6-acceptance.md#preview7-整体复验) 已通过整体复验。One `main` 的 `554977a` 通过 [GitHub Actions 五项任务、181 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53145129457)。[Douban](./stage-6.md#douban-升级到-preview7) 和 [Biji 普通版及 WDF 版](./stage-6-biji.md#biji-升级到-preview7) 的本地迁移分支均已升级到 `0.1.0-preview.7`。** 换机时按[交接步骤](#阶段-6-交接)单独转移应用备份。One 可独立构建、安装、升级与回退。两个应用主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
@@ -139,23 +139,14 @@ Douban 使用同级工作树 `../weimo-douban-one`，本地分支 `migration/one
 
 Biji 使用同级工作树 `../weimo-biji-one`，本地分支 `migration/one-stage6` 已升级至 `46bb978`。换机转移 `test-results/stage-6/biji-preview7.bundle`，前置为 `c829820`，包含主线未推送的 4 个提交和 17 个迁移提交。退回上次 One 版本用 `3e6efc1`，退出整个迁移用 `d262f61`。旧 `biji.bundle` 只到 `3e6efc1`。原工作树中未提交的 Skyline 私有配置不在备份内，勿覆盖。见[双版本复验与恢复步骤](./stage-6-biji.md#biji-升级到-preview7)。
 
-One 的 `5fe3b4c` 记录 Douban 迁移，`78cbd26` 修复 document-card 延迟首帧和几何过渡，`d0ad7e8` 至 `3b9173f` 记录 Biji 迁移，`09014ea` 记录整体验收。随后按钮引用修复 `a835ab5` 和 Douban 升级记录 `86e99be` 均已推送。新克隆可直接用 `a835ab5` [重建快照](./stage-6.md#安装与验收)，旧 `one-preview7.bundle` 仅作历史备份。
+One 的 `5fe3b4c` 记录 Douban 迁移，`78cbd26` 修复 document-card 延迟首帧和几何过渡，`d0ad7e8` 至 `3b9173f` 记录 Biji 迁移，`09014ea` 记录整体验收。按钮引用修复 `a835ab5`、Douban 升级记录 `86e99be`、Biji 回焦脚本 `05101fb` 和双版本验收记录 `554977a` 均已推送。新克隆可直接用 `a835ab5` [重建快照](./stage-6.md#安装与验收)，用 `554977a` [复验两款应用](./stage-6-acceptance.md#preview7-整体复验)。旧 `one-preview7.bundle` 和 `one-biji-preview7.bundle` 仅作历史备份。
 
 **恢复顺序**　先核对 One 源码和两份应用备份，再按各自的验收记录导入应用仓库。使用独立工作树复验，保留原主线、试接分支和未提交文件。
 
 ```sh
-git show -s --oneline 5c6bac5 d0ad7e8 e1eaac4 3b9173f 09014ea a835ab5 86e99be
+git show -s --oneline 5c6bac5 d0ad7e8 e1eaac4 3b9173f 09014ea a835ab5 86e99be 05101fb 554977a
 git -C ../weimo-douban bundle verify "$PWD/test-results/stage-6/douban-preview7.bundle"
 git -C ../weimo-biji bundle verify "$PWD/test-results/stage-6/biji-preview7.bundle"
-```
-
-若新克隆还没有 `05101fb` 的 Biji 抽屉回归脚本，另行转移 `test-results/stage-6/one-biji-preview7.bundle`。该增量包从 `86e99be` 起保存脚本与本轮验收文档。只复原组件快照时无需导入。在未创建同名恢复分支的 One 克隆中执行以下命令，保留当前工作树。
-
-```sh
-file="$PWD/test-results/stage-6/one-biji-preview7.bundle"
-git bundle verify "$file"
-git fetch "$file" refs/heads/main:refs/heads/recovery/biji-preview7
-git worktree add ../weimo-ui-one-review recovery/biji-preview7
 ```
 
 两份应用备份都不随 One 克隆下载。Biji 的 `c829820` 是导入前置提交，回退时使用 `d262f61`。应用合并、推送、生产部署和正式发布 Registry 均需另行确认。
