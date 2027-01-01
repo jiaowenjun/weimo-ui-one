@@ -6,6 +6,8 @@
 
 ## 在另一台 Mac 启动
 
+**日常开发、构建和完整验收只需克隆 `weimo-ui-one`。** 对照原版组件时再克隆旧仓库 `weimo-ui`，其中已包含 Core、TagTree 等子项目。阶段 3 的真实应用试接另需 Douban 和 Biji，见文末。
+
 准备 Git、Node.js（含 npm）和 pnpm。以 [package.json](../package.json) 的版本声明为准。此次复验使用 Apple Silicon、Node.js 26.14.0、npm 11.21.3 和 pnpm 12.26.0。若未安装 pnpm，可用 `npm install --global pnpm@12.26.0`。
 
 ```sh
@@ -42,7 +44,26 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 - Linux WebKit 冷启动时可能在第一次悬停前等待稳定帧超时。`test:site` 逐文件执行，首个文本按钮悬停最多等待 15 秒。Chromium 磨砂回归分别模拟「降低透明度」开启和关闭，核对不透明底色和正常磨砂前景。
 - CI 在 Linux 执行 `pnpm check:delivery`（50 项），在 macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
 - [验收记录](./migration-baseline.md#阶段-2-的标签导航验收)包含安装增量、行为差异与回退方式。[交付契约](./registry-delivery.md)说明如何核对实际落盘文件。CLI 退出成功后仍需确认文件和导入路径。
-- 仓库已包含[复验基准](../tests/migration/golden/)。原机的 `.backups/`、下载源码及应用构建未上传，正常开发和测试无需这些目录。只有重放旧站或[重新采集](./migration-baseline.md#重放与复采)时才需要另行准备。旧 `weimo-ui` 本地提交 `4ddb134` 增加了 Core Registry，交接时其公开仓库的 `3cc04bd` 尚无这份改动，不可直接用来复采全部素材。
+- 仓库已包含[复验基准](../tests/migration/golden/)。原机的 `.backups/`、调研项目源码及应用构建未上传。
+
+## 对照原版 Core 和 TagTree（可选）
+
+旧仓库的 [`4ddb134`](https://github.com/jiaowenjun/weimo-ui/commit/4ddb1349c09f126546eab33dc0ffc31cd4d46c37) 已推送到 GitHub 的 `main`，包含 Core 的 shadcn Registry 构建与校验脚本。为复现阶段 0 基准，请固定到这次提交。以下命令在 One 根目录的另一个终端执行，适用于尚无同级 `weimo-ui` 目录的机器。
+
+```sh
+git clone https://github.com/jiaowenjun/weimo-ui.git ../weimo-ui
+cd ../weimo-ui
+git switch --detach 4ddb1349c09f126546eab33dc0ffc31cd4d46c37
+pnpm install --frozen-lockfile
+pnpm --filter weimo-ui-core test:registry
+pnpm --filter weimo-ui-core-site... --filter weimo-ui-tagtree-site... build
+```
+
+旧仓库使用 pnpm 12.15.0。若已有旧仓库且有本地改动，可在 One 根目录执行 `git -C ../weimo-ui fetch origin main` 和 `git -C ../weimo-ui worktree add --detach ../weimo-ui-4ddb134 4ddb1349c09f126546eab33dc0ffc31cd4d46c37`，进入 `../weimo-ui-4ddb134` 后从安装依赖这一步继续。
+
+在两个终端中进入旧仓库根目录，分别运行 `pnpm --filter weimo-ui-core-site dev` 和 `pnpm --filter weimo-ui-tagtree-site dev`，即可打开 [Core 原站](http://localhost:4176/weimo-ui/core/) 和 [TagTree 原站](http://localhost:4177/weimo-ui/tagtree/)。Core 的 29 个条目位于 `packages/weimo-ui-core/site/public/r/`。One 的安装清单独立维护，见 [registry.json](../registry.json)。
+
+从公开仓库重新克隆后，已验证两个原站均可构建，Core 的 29 个条目通过校验，Core 与 TagTree 的 6 个文件摘要均与 [versions.json](../tests/migration/golden/versions.json) 中的 `sources` 一致。若要[完整复采](./migration-baseline.md#重放与复采)，还需按采集脚本约定准备同级 `weimo-ui`、`weimo-douban`、`weimo-biji`、`weimo` 及其构建产物。
 
 ## 阶段 3 从哪里接手
 
