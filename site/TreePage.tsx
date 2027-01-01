@@ -1,3 +1,5 @@
+import type { TagTreeProps } from '../registry/weimo/tree'
+import { Api } from './Api'
 import { Examples } from './Examples'
 import { TagCard, TagPreview } from './TagPreview'
 import Facets from './examples/facets'
@@ -36,6 +38,35 @@ export default function TreePage() {
           时，以应用回传的值为准。
         </p>
       </Examples>
+      <Api<TagTreeProps>
+        name="TagTree"
+        types={['TagTreeProps', 'TagNode']}
+        rows={[
+          [
+            ['label', 'nodes'],
+            '必填导航名称和 TagNode 数组。每个节点用全树唯一的 tag 标识，用 children 表达层级。可单独指定 label 和 icon。',
+          ],
+          [['emptyLabel', 'defaultIcon'], '空树默认显示“暂无标签”。可替换空态和节点的默认图标。'],
+          [
+            ['selectedTag', 'defaultSelectedTag'],
+            '受控选中传完整 tag，传 null 清空。省略时由组件管理，初值取 defaultSelectedTag。',
+          ],
+          [['onSelect'], '选择时收到 (tag, node)。受控时由宿主更新选中值。'],
+          [
+            ['expandedTags', 'defaultExpandedTags'],
+            '受控展开传 tag 数组。非受控时可指定初始展开项。当前选中项的祖先保持展开。',
+          ],
+          [
+            ['onExpandedTagsChange', 'accordion'],
+            '回调收到建议的展开列表，受控时等宿主回写。默认启用手风琴，传 false 允许多个同级分支展开。',
+          ],
+          [
+            ['onMenuAction', 'extraActions'],
+            '内置回调收到 (rename 或 delete, tag)。可按节点返回带 key、label、onAction(tag) 的额外操作。节点 menuEnabled 为 false 时不提供菜单。',
+          ],
+          [['portalContainer'], '可指定菜单挂载元素，便于继承局部主题。'],
+        ]}
+      />
     </>
   )
 }
