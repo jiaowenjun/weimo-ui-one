@@ -27,9 +27,6 @@ p,
 pre {
   margin: 0;
 }
-body:has(dialog[open]) {
-  overflow: hidden;
-}
 a {
   color: inherit;
 }
@@ -82,13 +79,11 @@ pre {
   border: 1px solid light-dark(transparent, var(--stroke));
   color: var(--ink);
 }
-aside {
-  position: sticky;
-  top: 16px;
-  height: calc(100dvh - 32px);
-  overflow: auto;
+.site-sidebar[data-sidebar-variant='drawer'] .identity {
+  min-height: 44px;
+  padding-right: 48px;
 }
-:is(aside, .drawer) > nav {
+.site-sidebar > nav {
   padding: 16px;
   display: grid;
   gap: 20px;
@@ -162,6 +157,7 @@ main > header {
   background: var(--hover);
 }
 main {
+  grid-column: 2;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -197,46 +193,6 @@ main > header {
 }
 .mode {
   margin-left: auto;
-}
-.drawer {
-  inset: var(--gutter) auto var(--gutter) var(--gutter);
-  padding: 0;
-  margin: 0;
-  width: min(290px, calc(100% - 2 * var(--gutter)));
-  max-width: none;
-  max-height: none;
-  height: calc(100dvh - 2 * var(--gutter));
-}
-.drawer::backdrop {
-  background: hsl(214.3 33.3% 4.1% / 0.32);
-  backdrop-filter: blur(4px);
-}
-@media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
-  .drawer {
-    --slide-out: translateX(calc(-100% - var(--gutter)));
-    transition: transform 300ms ease-out;
-  }
-  .drawer::backdrop {
-    transition:
-      opacity 300ms ease-out,
-      backdrop-filter 300ms ease-out;
-  }
-  @starting-style {
-    .drawer[open] {
-      transform: var(--slide-out);
-    }
-    .drawer[open]::backdrop {
-      opacity: 0;
-      backdrop-filter: blur(0);
-    }
-  }
-  .drawer[data-closing] {
-    transform: var(--slide-out);
-  }
-  .drawer[data-closing]::backdrop {
-    opacity: 0;
-    backdrop-filter: blur(0);
-  }
 }
 .install,
 .preview,
@@ -374,9 +330,6 @@ h2 {
   .layout {
     display: block;
     padding: 12px;
-  }
-  aside {
-    display: none;
   }
   .opener {
     display: flex;
@@ -592,6 +545,47 @@ h2 {
 @container (max-width: 276px) {
   .notice-preview > button,
   .notice-preview > div:first-child {
+    display: none;
+  }
+}
+
+.sidebar-blank {
+  width: 188px;
+  max-width: 100%;
+  height: 232px;
+  position: relative;
+}
+.sidebar-blank strong,
+.sidebar-trigger > span,
+.sidebar-heading {
+  font:
+    560 13px/1.55 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  color: light-dark(#171717, #fafafa);
+}
+.sidebar-blank strong {
+  position: absolute;
+  top: 24px;
+  left: 16px;
+}
+.sidebar-heading {
+  display: block;
+  padding: 24px 56px 0 16px;
+}
+.sidebar-trigger {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.canvas:has(> .sidebar-trigger) {
+  container-type: inline-size;
+}
+@container (max-width:344px) {
+  .sidebar-trigger > span {
     display: none;
   }
 }

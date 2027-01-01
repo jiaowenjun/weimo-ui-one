@@ -325,6 +325,29 @@
           "target": "@components/weimo/_internal/glass.module.css"
         }
       ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:component",
+      "title": "侧边栏",
+      "description": "宽屏常驻，窄屏以抽屉展开。支持向左滑动关闭、焦点恢复和保留内容状态。",
+      "files": [
+        {
+          "path": "registry/weimo/sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/sidebar.tsx"
+        },
+        {
+          "path": "registry/weimo/sidebar.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/sidebar.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
     }
   ]
 }

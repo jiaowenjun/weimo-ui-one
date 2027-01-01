@@ -119,8 +119,8 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       assert(dependencies(host)[dialog])
       assert.deepEqual(dependencies(host), { ...deps, [dialog]: dependencies(host)[dialog] })
       const installed = packageSnapshot(host)
-      const display = ['card', 'glass-label', 'animated-number', 'notice']
-      for (const name of display) {
+      const standalone = ['card', 'glass-label', 'animated-number', 'notice', 'sidebar']
+      for (const name of standalone) {
         const previous = sourceSnapshot(host)
         await add(name)
         checkInstallation(host, process.cwd(), parts, previous, name)
@@ -128,7 +128,7 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
         assert.equal(sourceSnapshot(host).size - previous.size, added)
         assert.deepEqual(packageSnapshot(host), installed)
       }
-      const entries = [...display, ...controls, 'menu', 'dialog']
+      const entries = [...standalone, ...controls, 'menu', 'dialog']
       for (const name of entries) {
         appendFileSync(join(host, 'src', parts, 'weimo', name + '.tsx'), '\n// custom-' + name + '\n')
       }

@@ -154,3 +154,13 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 | `components/bar/` | `components/notice/` | 依次触发短消息和常驻加载，对比保存通知和已完成的进度环。另测时长、重启、状态语义和退场清理 |
 
 28 组中 25 组逐像素一致。Chromium 的深色卡片展开态与短通知明暗两态共 27 个圆角边缘像素相差 1 级 RGB。详见[逐项记录](./stage-4.md#46--内容卡片)。[站点测试](../tests/components/display.test.ts)校验实际布局和动画参数，[安装测试](../tests/consumer/controls.test.ts)按入口运行真实宿主。截图和对照站点只保留在本机。
+
+## 阶段 4 的侧边栏基准
+
+用 Core `4ddb134` 的 [SideBar](https://github.com/jiaowenjun/weimo-ui/blob/4ddb134/packages/weimo-ui-core/src/components/layout/sidebar/sidebar.tsx) 与 One 的 [Sidebar](../registry/weimo/sidebar.tsx) 分别生产构建。macOS、Chromium 与 WebKit、DPR 1，浅色与深色各跑一次。只在隔离目录构建旧站，两份组件使用各自的样式文件。
+
+1. 两站均访问 `components/sidebar/`，视口 1100 × 850。对齐预览元素的像素起点，分别截取空白常驻预览、抽屉触发区和带自定义操作的抽屉。校验 188 × 232px、44px 图标按钮、13px / 560 标题与 15px 抽屉留白。
+2. 在独立 React 宿主传入同一段「组件目录」和 `showCloseButton`，正文使用相同字体、浅色 #f6f5f3 或深色 #121212 背衬。视口高 780px，宽度取 1100、701、700、699、390、320px。窄屏点击打开，移开指针，面板四周多取 10px 检查边框和阴影。入场后等待字体就绪和图层稳定，间隔 240ms 再截一次，确认每个抽屉静止帧稳定。
+3. 在 390px 宽度复核默认关闭按钮。依次悬停、按下、移到右侧遮罩后松开，等过渡完成再比较。配合[站点](../tests/components/sidebar.test.ts)、[过渡帧](../tests/site.test.ts)和[真实安装](../tests/components/sidebar.checks.ts)核对尺寸、色值、焦点、滑动和滚动。
+
+48 组的具体差异与定位见[侧边栏验收](./stage-4.md#410--侧边栏)。原站、截图和本地对照页均不进入 Git 或安装产物。

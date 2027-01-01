@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChevronLeft, Menu, Monitor, Moon, Sun, X } from 'lucide-react'
 import catalog from '../registry.json'
+import { Sidebar } from '../registry/weimo/sidebar'
 import { Guide, Install } from './Installation'
 import '../registry/weimo/_internal/theme.css'
 import './site.css'
@@ -28,6 +29,8 @@ const AnimatedNumberPage = lazy(() => import('./AnimatedNumberPage'))
 
 const NoticePage = lazy(() => import('./NoticePage'))
 
+const SidebarPage = lazy(() => import('./SidebarPage'))
+
 const modes = {
   auto: { next: 'light', label: '切换到浅色主题', Icon: Monitor },
   light: { next: 'dark', label: '切换到深色主题', Icon: Sun },
@@ -51,39 +54,20 @@ const title = selected?.title ?? '接入指南'
 document.title = title + ' - weimo-ui-one'
 
 function App() {
-  const drawer = useRef<HTMLDialogElement>(null)
+  const opener = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<keyof typeof modes>('auto')
   const [brand, setBrand] = useState('orange-blue')
   const systemDark = useSyncExternalStore(subscribe, () => system.matches)
   const dark = mode === 'auto' ? systemDark : mode === 'dark'
   const { next, label, Icon } = modes[mode]
   const preview = '/docs/theme-preview.html?brand=' + brand + '&mode=' + mode
-  useEffect(() => {
-    const desktop = matchMedia('(min-width: 700px)')
-    const close = () => drawer.current?.close()
-    desktop.addEventListener('change', close)
-    return () => desktop.removeEventListener('change', close)
-  }, [])
-  async function closeDrawer() {
-    const panel = drawer.current
-    if (!panel?.open || panel.hasAttribute('data-closing')) return
-    // close() 会立即移除原生遮罩。退出期间保留模态焦点，过渡取消时也要完成关闭。
-    panel.dataset.closing = ''
-    const motion = panel.getAnimations()
-    if (motion.length) await Promise.allSettled(motion.map((animation) => animation.finished))
-    panel.close()
-    delete panel.dataset.closing
-  }
-  function navigation(mobile = false) {
+  const closeDrawer = () => setOpen(false)
+  function navigation() {
     return (
       <nav aria-label="文档目录">
         <div className="identity">
           <strong>weimo-ui-one</strong>
-          {mobile && (
-            <button className="tool" aria-label="关闭侧边栏" onClick={closeDrawer}>
-              <X />
-            </button>
-          )}
         </div>
         <div className="links">
           <p>组件</p>
@@ -128,28 +112,29 @@ function App() {
   }
   return (
     <div className="layout">
-      <aside className="surface">{navigation()}</aside>
-      <dialog
-        className="surface drawer"
-        ref={drawer}
-        aria-label="侧边栏"
-        onCancel={(e) => {
-          e.preventDefault()
-          closeDrawer()
-        }}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) closeDrawer()
-        }}
+      <Sidebar
+        open={open}
+        onClose={closeDrawer}
+        returnFocusRef={opener}
+        className="site-sidebar"
+        drawerAction={
+          <button className="tool" aria-label="关闭侧边栏" onClick={closeDrawer}>
+            <X />
+          </button>
+        }
       >
-        {navigation(true)}
-      </dialog>
+        {navigation()}
+      </Sidebar>
       <main>
         <h1 className="sr-only">{title}</h1>
         <header aria-label="顶部工具栏">
           <button
             className="tool opener"
             aria-label="打开侧边栏"
-            onClick={() => drawer.current?.showModal()}
+            ref={opener}
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
           >
             <Menu />
           </button>
@@ -188,6 +173,7 @@ function App() {
               {selected.name === 'glass-label' && <GlassLabelPage dark={dark} />}
               {selected.name === 'animated-number' && <AnimatedNumberPage />}
               {selected.name === 'notice' && <NoticePage dark={dark} />}
+              {selected.name === 'sidebar' && <SidebarPage />}
             </Suspense>
           </>
         ) : (

@@ -4,7 +4,9 @@
 
 依据[迁移试验](./core-migration-assessment.md)，One 保持独立仓库和分发边界，逐项吸收成熟实现。先在相同宿主、状态和操作序列下核对原版，再做局部重构。替换原语需要同时核对交互、可访问性、首屏和操作成本。参考实现只出现在采集或对比环境里。
 
-[阶段 4 弹层实测](./stage-4.md)采用 `@radix-ui/react-dropdown-menu@2.3.3` 和 `@radix-ui/react-dialog@1.3.8`。菜单复用树和面包屑的依赖。两个入口各自交付完整组件，宿主无需安装 Base UI、图标包或额外 Weimo 入口。菜单逐级退出和窄屏子菜单位置、对话框布局与提交结果保留在各自实现中。组合回归验证了键盘焦点按层交接。此结论不涵盖侧栏手势。
+[阶段 4 弹层实测](./stage-4.md)采用 `@radix-ui/react-dropdown-menu@2.3.3` 和 `@radix-ui/react-dialog@1.3.8`。菜单复用树和面包屑的依赖。两个入口各自交付完整组件，宿主无需安装 Base UI、图标包或额外 Weimo 入口。菜单逐级退出和窄屏子菜单位置、对话框布局与提交结果保留在各自实现中。组合回归验证了键盘焦点按层交接。
+
+[侧边栏](../registry/weimo/sidebar.tsx)沿用 Core 的宽屏布局和向左滑动关闭。Core 使用 Base UI Drawer。One 复用了文档站验证过的原生 `dialog.showModal()`、遮罩与过渡，通过 Pointer Events 识别方向、距离和速度。面板纵向滚动保留给浏览器，原生滑块和指定的交互区域不参与关闭手势。三种宿主都无需新增依赖。抽屉进入浏览器顶层后，嵌套菜单要挂在抽屉内。[组合测试](../tests/release.test.ts)验证两次 Esc 逐层返回菜单触发器与抽屉触发器。
 
 ## 调研后的决策
 
@@ -41,13 +43,14 @@
 | --- | --- | --- |
 | 标签树与面包屑 | React 状态、纯函数、语义化 HTML 和 CSS Modules | 维护完整标签、同级互斥和祖先保护即可。层级、计数、键盘操作与动效可分别测试 |
 | 标签行操作、长路径折叠、通用菜单 | [Radix Dropdown Menu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu) | 将菜单定位、方向键、Esc 关闭和焦点恢复交给同一套原语。菜单项结构及事件在内部转换 |
-| 对话框和侧栏 | [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) 与局部 CSS | 对话框和窄屏侧栏共用焦点管理，侧栏从侧边滑入。滑动手势独立评估 |
+| 对话框 | [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) 与局部 CSS | 处理模态焦点和嵌套，业务提交由宿主决定 |
+| 侧边栏 | 原生 dialog、媒体查询和 Pointer Events | 常驻与抽屉保持同一份内容，处理手势、滚动和焦点恢复 |
 | 滑块 | 原生 range 和局部绘制 | [阶段 4](./stage-4.md)验证小数步长、禁用、触摸、表单、动画中断和边界值，保留原版拖动行为 |
 | 开关 | 原生 checkbox 与 switch 语义 | 直接使用浏览器的表单、约束与空格行为，补齐原站回车操作，保留受控回传和轨道动画 |
 | 浮动工具栏 | 三个 React 插槽与原生按钮、链接 | 保留 Core 的组合方式，方向键能跨已有按钮组移动。无需给宿主的每个操作加一层包装或单独安装子项 |
 | 按钮、卡片、统计和静态内容 | 原生 HTML、React 和 CSS | 无需为静态内容或简单按钮加载交互库。具体功能需要弹层时再按项声明 |
 
-[Base UI Menu](https://base-ui.com/react/components/menu) 也能覆盖标签行操作，[Drawer](https://base-ui.com/react/components/drawer) 支持滑动手势。旧侧栏已有向左滑动关闭功能。Radix 是候选，必须同时验证手势、焦点与断点切换后方可替换。下表的体积实验不包含抽屉。Weimo 自身仅使用一套交互原语。
+[Base UI Menu](https://base-ui.com/react/components/menu) 也能覆盖标签行操作，[Drawer](https://base-ui.com/react/components/drawer) 支持滑动手势。早期曾考虑让侧栏和对话框共用 Radix。下表的体积实验不包含抽屉。实际选择和验证见[阶段 4 布局验收](./stage-4.md#410--侧边栏)。
 
 **为什么没有跟随 shadcn 的默认底层。** [shadcn 新项目默认使用 Base UI](https://github.com/shadcn-ui/ui/blob/00d00f6a6c64c5854dcfa5be1351d9f00c57383c/apps/v4/content/docs/changelog/2026-07-base-ui-default.mdx)。在已有 Base UI 的应用里继续使用它有复用机会，但包清单中存在某个包并不能证明同一页面已经加载了菜单代码。先以同一功能原型选 Radix，接入真实应用时再测移除旧组件前后的路由增量、重复依赖、焦点和触摸行为。如果 Base UI 方案可稳定减少真实成本且行为用例全部通过，可以替换私有实现，安装名和公开类型保持不变。
 

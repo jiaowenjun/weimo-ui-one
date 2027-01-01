@@ -110,6 +110,8 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
         'glass',
         'card-header',
         'notice-ring',
+        'sidebar-panel',
+        'sidebar-drawer',
         'retired',
         'slider-probe',
       ]) {
@@ -142,6 +144,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
       readFileSync('site/examples/' + name + '.tsx', 'utf8').replaceAll('../../registry/', '@/parts/')
     put(host, 'src/save.tsx', sample('save'))
     const controls = [
+      'sidebar',
       'notice',
       'animated-number',
       'glass-label',
@@ -168,11 +171,27 @@ function Nested() {
 }
 `
       : ''
+    const withDrawer = both && controls.includes('sidebar')
+    const drawerDemo = withDrawer
+      ? `
+import { Sidebar } from '@/parts/weimo/sidebar'
+function NestedDrawer(){
+ const [open,setOpen]=useState(false)
+ const [portal,setPortal]=useState<HTMLDivElement|null>(null)
+ return <><button onClick={()=>setOpen(true)}>打开资料</button>
+   <Sidebar ariaLabel="资料" open={open} drawerOnly showCloseButton portalRef={setPortal} onClose={()=>setOpen(false)}>
+     <Menu ariaLabel="资料操作" portalContainer={portal} items={[{key:'pin',label:'置顶资料'}]}/>
+   </Sidebar>
+ </>
+}
+`
+      : ''
     const demos = controls.map((_, i) => '<Control' + i + '/>').join('')
     await bundle(
       host,
       parts,
       nested +
+        drawerDemo +
         imports +
         '\n' +
         'import { SaveButton } from "./save"\n' +
@@ -180,6 +199,7 @@ function Nested() {
         '\nfunction Example(){ return <><SaveButton/><Linked/>' +
         demos +
         (both ? '<Nested/>' : '') +
+        (withDrawer ? '<NestedDrawer/>' : '') +
         '</> }',
     )
     const page = await browser.newPage()
@@ -189,6 +209,42 @@ function Nested() {
     await page.locator('[data-tag="写作/日记"]').click()
     await page.locator('nav').getByRole('button', { name: '写作', exact: true }).click()
     assert.equal(await page.locator('[data-tag="写作"]').getAttribute('aria-current'), 'true')
+    if (controls.includes('sidebar')) {
+      const notes = page.getByRole('button', { name: '打开笔记目录' })
+      await notes.press('Enter')
+      const drawer = page.getByRole('dialog', { name: '笔记目录' })
+      await drawer.getByRole('button', { name: '关闭侧边栏' }).and(page.locator(':focus')).waitFor()
+      await page.keyboard.press('Escape')
+      await drawer.waitFor({ state: 'hidden' })
+      await notes.and(page.locator(':focus')).waitFor()
+    }
+    if (withDrawer) {
+      const trigger = page.getByRole('button', { name: '打开资料' })
+      await trigger.press('Enter')
+      const drawer = page.getByRole('dialog', { name: '资料' })
+      const menu = drawer.getByRole('button', { name: '资料操作' })
+      await drawer.evaluate(async (el) => {
+        await Promise.all(el.getAnimations().map((a) => a.finished))
+      })
+      await menu.press('ArrowDown')
+      await drawer.getByRole('menuitem', { name: '置顶资料' }).and(page.locator(':focus')).waitFor()
+      const popup = drawer.getByRole('menu')
+      await popup.evaluate(async (el) => {
+        await Promise.all(el.getAnimations().map((a) => a.finished))
+      })
+      const bounds = await popup.boundingBox()
+      const anchor = await menu.boundingBox()
+      assert(
+        bounds && anchor && bounds.x < anchor.x + anchor.width && anchor.x < bounds.x + bounds.width,
+      )
+      await page.keyboard.press('Escape')
+      await drawer.getByRole('menu').waitFor({ state: 'detached' })
+      await menu.and(page.locator(':focus')).waitFor()
+      assert(await drawer.isVisible())
+      await page.keyboard.press('Escape')
+      await drawer.waitFor({ state: 'hidden' })
+      await trigger.and(page.locator(':focus')).waitFor()
+    }
     if (controls.includes('notice')) {
       await page.getByRole('button', { name: '显示失败通知' }).click()
       await page.getByRole('alert').filter({ hasText: '同步失败，请重试' }).waitFor()
@@ -293,6 +349,8 @@ function Nested() {
       'glass',
       'card-header',
       'notice-ring',
+      'sidebar-panel',
+      'sidebar-drawer',
       'tag-actions',
       'tree-state',
       'theme',

@@ -30,6 +30,8 @@ weimo-ui-one/
     animated-number.module.css
     notice.tsx
     notice.module.css
+    sidebar.tsx
+    sidebar.module.css
     tree.tsx
     tree.module.css
     breadcrumb.tsx
@@ -54,7 +56,7 @@ weimo-ui-one/
 
 | 位置 | 负责什么 | 不应依赖什么 |
 | --- | --- | --- |
-| `button.tsx`、`tree.tsx`、`breadcrumb.tsx`、`slider.tsx`、`switch.tsx`、`toolbar.tsx`、`menu.tsx`、`dialog.tsx`、`card.tsx`、`glass-label.tsx`、`animated-number.tsx`、`notice.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
+| `button.tsx`、`tree.tsx`、`breadcrumb.tsx`、`slider.tsx`、`switch.tsx`、`toolbar.tsx`、`menu.tsx`、`dialog.tsx`、`card.tsx`、`glass-label.tsx`、`animated-number.tsx`、`notice.tsx`、`sidebar.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
 | `_internal/tree-state.ts` | 索引、祖先、展开决策及选择意图的纯计算 | React 运行时、DOM、菜单库、网络 |
 | `_internal/tag-actions.tsx` | 菜单原语、动作展示、焦点恢复、Portal 目标 | 树组件本身、业务权限、路由、存储 |
 | `_internal/glass.ts` | 合并采样、判断底图明暗、释放媒体监听 | 任一成品的状态和布局 |
@@ -258,7 +260,36 @@ export type TagTreeProps = {
 
 [Notice](../registry/weimo/notice.tsx) 保留由宿主提供内容的用法。将组件常驻在顶栏中，`children` 置空后保留旧内容播放 260ms 退场。传 `duration` 时由 `onDismissed` 清空内容。省略时维持显示，如[常驻错误](../site/examples/notice.tsx)。默认使用 `role="status"` 和原子播报，紧急错误可以改用 `role="alert"`。传入 `progress` 后在文字后面附加私有进度环，数值范围为 0 到 100。默认满环后显示对勾，任务需要额外确认时可先传 `done={false}`。进度环对读屏隐藏，请在内容中提供加载与完成文案。
 
-## 8. 后续成品沿用的边界
+## 8. 侧边栏
+
+[Sidebar](../registry/weimo/sidebar.tsx) 与 `SidebarProps` 是仅有的导出。Core 的 `SideBar` 改名为 `Sidebar`。宽度达到 700px 后渲染常驻的 `aside`，左边距为 `max(30px, (100% - 1014px) / 2)`。宿主安排正文和窄屏入口，见[文档站](../site/main.tsx)。`drawerOnly` 适合任何宽度都临时打开的辅助面板。
+
+- `open` 默认为 false。关闭按钮、点遮罩、Esc、左滑或带着打开状态进入宽屏都会请求 `onClose`，宿主可以拒绝。宽屏只对同一次请求通知一次。传 `showCloseButton` 启用内置按钮，`closeButtonLabel` 指定其名称，`drawerAction` 优先。标题与业务导航由宿主提供。
+- 断点切换时，移动同一个挂载节点，保留子组件状态、未受控输入和面板滚动位置。打开抽屉时记录焦点，退场结束才解除模态。触发器消失或点按没有取得焦点时可用 `returnFocusRef` 指定后备目标。输入控件、滑块、选区与 `data-wm-no-swipe` 区域不触发左滑关闭。
+- 菜单浮层挂到 `portalRef` 指向的节点，避开面板的滚动裁切。以下片段取自[组合安装回归](../tests/release.test.ts)，在已安装 `menu` 的组件中使用。
+
+```tsx
+import { useState } from "react"
+import { Menu } from "@/components/weimo/menu"
+import { Sidebar } from "@/components/weimo/sidebar"
+
+export function Library() {
+  const [open, setOpen] = useState(false)
+  const [portal, setPortal] = useState<HTMLDivElement | null>(null)
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>打开资料</button>
+      <Sidebar ariaLabel="资料" open={open} onClose={() => setOpen(false)}
+        drawerOnly showCloseButton portalRef={setPortal}>
+        <Menu ariaLabel="资料操作" portalContainer={portal}
+          items={[{ key: "pin", label: "置顶资料" }]} />
+      </Sidebar>
+    </>
+  )
+}
+```
+
+## 9. 后续成品沿用的边界
 
 | 场景 | 留在组件内 | 留给应用 | 必须先验证的风险 |
 | --- | --- | --- | --- |

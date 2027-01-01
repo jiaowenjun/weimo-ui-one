@@ -39,6 +39,8 @@ export function readRegistry(cwd: string): Registry {
         'glass',
         'card-header',
         'notice-ring',
+        'sidebar-panel',
+        'sidebar-drawer',
         'tree-state',
         'tag-actions',
         'theme',

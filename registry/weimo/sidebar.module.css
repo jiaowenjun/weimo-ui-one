@@ -1,0 +1,158 @@
+.frame {
+  position: fixed;
+  top: 16px;
+  left: max(30px, calc((100% - 1014px) / 2));
+  z-index: 20;
+  width: 290px;
+  height: calc(100svh - 32px);
+}
+.mount {
+  display: contents;
+}
+.panel {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  border: 1px solid light-dark(transparent, #333);
+  border-radius: 16px;
+  color: light-dark(#171717, #fafafa);
+  background: light-dark(white, hsl(0 0% 12%));
+  box-shadow:
+    0 1px 2px light-dark(rgb(0 0 0 / 4%), transparent),
+    0 2px 8px light-dark(rgb(0 0 0 / 6%), transparent);
+}
+.panel::-webkit-scrollbar {
+  display: none;
+}
+.panel[data-sidebar-variant='drawer'] {
+  border-color: light-dark(#e6e6e6, #333);
+  box-shadow: none;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+/* Only a modal from this module locks the page. Preserve the host's inline styles. */
+html:has(.drawer[open]),
+body:has(.drawer[open]) {
+  overflow: hidden;
+}
+.drawer {
+  --wm-sidebar-inset: 12px;
+  position: fixed;
+  box-sizing: border-box;
+  inset: var(--wm-sidebar-inset) auto auto var(--wm-sidebar-inset);
+  width: min(290px, calc(100vw - var(--wm-sidebar-inset) * 2));
+  height: calc(100dvh - var(--wm-sidebar-inset) * 2);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  outline: none;
+  margin: 0;
+  background: transparent;
+  overflow: visible;
+  color: inherit;
+  font: inherit;
+  touch-action: pan-y;
+}
+@media (min-width: 700px) {
+  .drawer {
+    --wm-sidebar-inset: 15px;
+  }
+}
+.drawer::backdrop {
+  cursor: pointer;
+  background: hsl(214.3 33.3% 4.1% / 0.32);
+  backdrop-filter: blur(4px);
+}
+.drawer[data-dragging] {
+  transform: translateX(var(--wm-sidebar-drag, 0px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer:not([data-dragging]) {
+    transition: transform 300ms ease-out;
+  }
+  .drawer::backdrop {
+    transition:
+      opacity 300ms ease-out,
+      backdrop-filter 300ms ease-out;
+  }
+  @starting-style {
+    .drawer[open] {
+      transform: translateX(calc(-100% - var(--wm-sidebar-inset)));
+    }
+    .drawer[open]::backdrop {
+      opacity: 0;
+      backdrop-filter: blur(0);
+    }
+  }
+  .drawer[data-closing] {
+    transform: translateX(calc(-100% - var(--wm-sidebar-inset)));
+  }
+  .drawer[data-closing]::backdrop {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+}
+.action {
+  position: absolute;
+  inset-block-start: var(--wm-sidebar-inset);
+  inset-inline-end: var(--wm-sidebar-inset);
+  z-index: 1;
+}
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border-radius: 999px;
+  box-shadow:
+    0 1px 2px transparent,
+    0 2px 8px transparent;
+  backdrop-filter: blur(14px);
+  transition:
+    transform 150ms ease,
+    background-color 180ms ease;
+}
+.close span {
+  font-size: 18px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+.close:focus-visible {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    transform: scale(0.94);
+    background: light-dark(hsl(40 12% 90%), hsl(0 0% 21%));
+  }
+}
+.close:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .close {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .panel,
+  .close {
+    border-color: CanvasText;
+  }
+}

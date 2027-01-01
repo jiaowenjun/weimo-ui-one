@@ -18,6 +18,8 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
     'glass',
     'card-header',
     'notice-ring',
+    'sidebar-panel',
+    'sidebar-drawer',
     'tree-state',
     'tag-actions',
     'delivery-probe',
@@ -88,6 +90,9 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
 
   for (const width of [320, 390, 699, 700, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 })
+    await page
+      .locator(width >= 700 ? '[data-sidebar-variant=normal]' : '[data-sidebar-variant=drawer]')
+      .waitFor({ state: 'attached' })
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
     assert.equal(await page.locator('aside').isVisible(), width >= 700)
     assert.equal(await button('打开侧边栏').isVisible(), width < 700)
@@ -135,8 +140,10 @@ for (const engine of [chromium, webkit]) {
     const close = page.getByRole('button', { name: '关闭侧边栏' })
     // 采样同一帧的面板和遮罩，不依赖机器跑帧速度。
     for (const trigger of [open, close]) {
-      const sample = await trigger.evaluate((button) => {
+      const sample = await trigger.evaluate(async (button) => {
         ;(button as HTMLButtonElement).click()
+        // React commits the controlled open state on the next microtask, before paint.
+        await Promise.resolve()
         const dialog = document.querySelector('dialog')!
         const motion = dialog.getAnimations({ subtree: true })
         const frame = (ms: number) => {

@@ -2,11 +2,11 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number` 和 `notice`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice` 和 `sidebar`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
-**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3 和[阶段 4 控件、弹层与展示组件](./docs/stage-4.md)已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
+**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3 和[阶段 4 控件、弹层、展示与布局](./docs/stage-4.md)已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
 
 ## 品牌主题
 
@@ -111,6 +111,38 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/card.json
 | [`glass-label`](./site/examples/glass-label.tsx) | 按底图切换前景，sm 用于工具栏，lg 用于页面标题。 |
 | [`animated-number`](./site/examples/animated-number.tsx) | 实时更新、中断续滚、负数与小数格式。 |
 | [`notice`](./site/examples/notice.tsx) | 短消息定时收起、进度确认与常驻错误。 |
+
+## 安装侧边栏
+
+```sh
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/sidebar.json
+```
+
+从 `@/components/weimo/sidebar` 导入 `Sidebar`。视口宽度达到 700px 时，侧栏固定在左侧，正文需自行留出 290px 的栏宽及间距。窄屏下用 `open` 控制抽屉，在 `onClose` 中决定是否收起。选择 `drawerOnly` 可以在所有宽度使用抽屉，见[笔记目录示例](./site/examples/sidebar.tsx)。
+
+```tsx
+import { useRef, useState } from "react"
+import { Sidebar } from "@/components/weimo/sidebar"
+
+export function NotesNavigation() {
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  return (
+    <>
+      <button type="button" ref={trigger} aria-haspopup="dialog" aria-expanded={open}
+        onClick={() => setOpen(true)}>打开目录</button>
+      <Sidebar ariaLabel="笔记目录" open={open} onClose={() => setOpen(false)}
+        drawerOnly showCloseButton returnFocusRef={trigger}>
+        <nav aria-label="笔记导航" style={{ padding: 20 }}>
+          <a href="#notes" onClick={() => setOpen(false)}>全部笔记</a>
+        </nav>
+      </Sidebar>
+    </>
+  )
+}
+```
+
+`drawerAction` 可替换内置关闭按钮。抽屉中使用 One 菜单时，通过 `portalRef` 取得挂载节点并交给 `Menu` 的 `portalContainer`，让菜单与焦点留在抽屉内。详见[布局与嵌套示例](./docs/source-architecture.md#8-侧边栏)。
 
 ## 本地预览与验收
 
