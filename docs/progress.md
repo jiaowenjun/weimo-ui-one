@@ -53,7 +53,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 - 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。展示组件迁入后共 105 项。远端结果见 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查弹层时，构建后运行 `node --test tests/components/overlays.test.ts`，独立安装另跑 `node --test --test-name-pattern="menu|dialog" tests/consumer/controls.test.ts`。展示组使用 `node --test tests/components/display.test.ts`，再用 `node --test --test-name-pattern="card|glass-label|animated-number|notice" tests/consumer/controls.test.ts` 测单装。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
 - Linux WebKit 冷启动时可能在第一次悬停前等待稳定帧超时。`test:site` 逐文件执行，首个文本按钮悬停最多等待 15 秒。Chromium 磨砂回归分别模拟「降低透明度」开启和关闭，核对不透明底色和正常磨砂前景。
-- CI 在 Linux 执行 `pnpm check:delivery`（99 项），在 macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
+- CI 将 Linux 的 `pnpm check:delivery` 拆成 3 个独立任务。主任务执行 `pnpm check:main`（75 项），两个预设任务分别在 `pnpm build` 后运行 `pnpm test:presets:core`（8 项）和 `pnpm test:presets:controls`（16 项）。macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
 - [阶段 2 记录](./migration-baseline.md#阶段-2-的标签导航验收)与[阶段 3 记录](./stage-3.md)包含安装增量、行为差异与回退方式。[交付契约](./registry-delivery.md)说明如何核对实际落盘文件。CLI 退出成功后仍需确认文件和导入路径。
 - 仓库已包含[复验基准](../tests/migration/golden/)。原机的 `.backups/`、调研项目源码及应用构建未上传。
 
