@@ -180,3 +180,7 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 示例图 [image-view.png](../site/assets/image-view.png) 取自原版 Image 文档站的 640 × 480 内嵌 PNG。浏览器比较固定高度 730px，居中容器最大宽度 520px，水平内边距 16px。检查缩略图、详情适应宽度和 100% 原图，另用 800 × 600 可控样例检查平移、终止和尺寸。详见[图片组件验收](./stage-5.md#图片组件)。
 
 上传器对照采用原站的外部操作栏模式，分别截取空态和已选图的面板。去底色对照让两个版本以相同宽度处理同一张 PNG，检查透明背景和暗色前景。另在独立宿主用白底黑块校验边角与中心像素，用第二个本机端口复核跨域拒绝、授权后重试和等待期间切换图源。
+
+## 内容读写基准
+
+对照 `weimo-ui@4ddb134` 的 `packages/weimo-ui-editor`，先构建原 Core 和 Template，再按原锁文件安装 `weimo-ui-editor-site...`，运行 Editor 的 `build`、`test:wdf-card`、`node scripts/editor-schema-contract.mjs`、`test:css-tokens` 与站点构建。以原站 `wdf-sample.ts` 和相同字体、背景、宽度比较明暗两态。Douban 的 `mark-card.tsx` 使用 WdfRender，Biji 的 `note-card.tsx` 与 `pending-create-card.tsx` 使用 WdfCard 和 CardComposer。两者的 Web 锁文件均为 Editor 0.4.2 和 WDF 0.1.0，未改动应用。见[逐项验收](./stage-5.md#文档组件)。

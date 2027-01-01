@@ -710,6 +710,32 @@
           "target": "@components/weimo/_internal/cutout-cache.ts"
         }
       ]
+    },
+    {
+      "name": "document-view",
+      "type": "registry:component",
+      "title": "文档阅读",
+      "description": "只读展示 WDF，保留标题、引用与列表，报告无效内容的位置。",
+      "dependencies": [
+        "weimo-wdf@0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/weimo/document-view.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/document-view.tsx"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        },
+        {
+          "path": "registry/weimo/_internal/document.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/document.module.css"
+        }
+      ]
     }
   ]
 }

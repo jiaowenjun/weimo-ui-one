@@ -2,11 +2,11 @@
 
 2027-01-01 · `main` · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 5](./stage-5.md) 首组已通过验收，图片组件已完成 `image-viewer`、`image-uploader`、`image-cutout`。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**[阶段 5](./stage-5.md) 已完成首组、图片组和 `document-view`。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
-换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出二十个成品。
+换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出二十一个成品。
 
 **日常开发、构建和完整验收只需克隆 `weimo-ui-one`。** 对照原版组件时再克隆旧仓库 `weimo-ui`，其中已包含 Core、TagTree 等子项目。阶段 3 的真实应用试接另需 Douban 和 Biji，见文末。
 
@@ -30,6 +30,8 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 阶段 5 首组页面可直接查看[应用布局](http://127.0.0.1:5173/components/site-shell/)、[轻量页面](http://127.0.0.1:5173/components/mini-site/)、[日期热力图](http://127.0.0.1:5173/components/heatmap/)和[统计组](http://127.0.0.1:5173/components/stats/)。
 
 图片组件预览包括[图片查看](http://127.0.0.1:5173/components/image-viewer/)、[图片上传](http://127.0.0.1:5173/components/image-uploader/)和[图片去底色](http://127.0.0.1:5173/components/image-cutout/)。上传示例使用本地模拟，文件留在浏览器。
+
+文档组件预览包括[document-view](http://127.0.0.1:5173/components/document-view/)。
 
 ## 当前可用范围
 
@@ -55,6 +57,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 | `image-viewer` | [ImageViewer](../registry/weimo/image-viewer.tsx) · [示例](../site/examples/image-viewer.tsx) | 三种展示模式、指针平移、弹层、重试和键盘回焦。 |
 | `image-uploader` | [ImageUploader](../registry/weimo/image-uploader.tsx) · [示例](../site/examples/image-uploader.tsx) | 选择、粘贴、拖放、同名文件、取消重试、过期结果和预览释放。 |
 | `image-cutout` | [ImageCutout](../registry/weimo/image-cutout.tsx) · [示例](../site/examples/image-cutout.tsx) | 四角取色、明暗切换、无效图、跨域授权、缓存与释放。 |
+| `document-view` | [DocumentView](../registry/weimo/document-view.tsx) · [示例](../site/examples/document-view.tsx) | 六级标题、换行、引用、列表编号、无效数据定位和只读安装范围。 |
 
 仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、标签操作、弹层内部部件、进度环、底图采样和共享主题随所属组件交付。独立命令使用 `menu`，无需为了标签树预装它。[阶段 4 的三项控件、四项展示组件和侧边栏](./stage-4.md)各自可以单装，无新增运行包。Agent、OCR 及下载的调研项目源码均不在交付范围。
 
@@ -91,7 +94,7 @@ pnpm --filter weimo-ui-core-site... --filter weimo-ui-tagtree-site... build
 
 ## 复验升级、部署和回退
 
-在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。阶段 5 的版本化快照取 `3621e39` 的十三个入口，与当前二十个入口对照。只复验图片组时取 `6b4e4cb`（十七项）。若只检查展示组，可将快照基线换为 `92d843e`（八项）。逐项对照时，图片查看、上传与去底色的上一版分别为 `6b4e4cb`、`4469fb4` 和 `23f2eb8`。通知的上一版为 `9d2078e`（十一项），侧栏的上一版为 `25e9502`（十二项）。
+在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。阶段 5 的版本化快照取 `3621e39` 的十三个入口，与当前二十一个入口对照。只复验图片组时取 `6b4e4cb`（十七项）。若只检查展示组，可将快照基线换为 `92d843e`（八项）。逐项对照时，图片查看、上传与去底色的上一版分别为 `6b4e4cb`、`4469fb4` 和 `23f2eb8`。通知的上一版为 `9d2078e`（十一项），侧栏的上一版为 `25e9502`（十二项）。
 
 ```sh
 pnpm build
@@ -129,4 +132,4 @@ node scripts/trials/baseline.ts "$trials"
 
 ## 下一阶段
 
-[阶段 5](./implementation-plan.md#阶段-5--业务包)接下来迁移 `document-view`、`document-card`、`composer`。每项对照旧版效果，核对安装范围、实装操作、升级保护和回退。生产发布仍需单独确认。
+[阶段 5](./implementation-plan.md#阶段-5--业务包)接下来迁移 `document-card`、`composer`。生产发布仍需单独确认。

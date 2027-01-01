@@ -350,3 +350,13 @@ test('图片去底色可独立安装，采样和缓存仅作内部文件', () =>
     'ImageCutoutState',
   ])
 })
+
+test('只读文档只含格式库、排版和主题，不附带编辑器', () => {
+  const item = readRegistry(process.cwd()).items.find((item) => item.name === 'document-view')!
+  assert.deepEqual(item.dependencies, ['weimo-wdf@0.1.0'])
+  assert.deepEqual(item.files!.map((file) => file.path).sort(), [
+    'registry/weimo/_internal/document.module.css',
+    'registry/weimo/_internal/theme.css',
+    'registry/weimo/document-view.tsx',
+  ])
+})

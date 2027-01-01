@@ -1,6 +1,6 @@
 # 组件清单
 
-下表按用户任务组织，覆盖 25 个使用场景，规划为 **23 个候选入口**。文字、图标和胶囊按钮合为 `button` 的三种用法。其余功能只有具备独立用途、通过[发布验收](./implementation-plan.md)后才进入正式目录。`button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout` 共 20 个入口已通过本地验收并可在本地安装，尚无线上发布项。
+下表按用户任务组织，覆盖 25 个使用场景，规划为 **23 个候选入口**。文字、图标和胶囊按钮合为 `button` 的三种用法。其余功能只有具备独立用途、通过[发布验收](./implementation-plan.md)后才进入正式目录。`button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout`、`document-view` 共 21 个入口已通过本地验收并可在本地安装，尚无线上发布项。
 
 每次只安装需要的组件。组件内部的行、菜单项、进度环、计算函数和样式没有独立安装名。正式文档会给出效果预览、安装命令、最小示例、常用选项及交互说明。
 

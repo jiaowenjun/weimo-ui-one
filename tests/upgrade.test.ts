@@ -169,6 +169,7 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       await operate(true)
       const business = [
         'site-shell',
+        'document-view',
         'image-cutout',
         'image-uploader',
         'image-viewer',

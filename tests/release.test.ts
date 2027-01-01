@@ -168,6 +168,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     }
     put(host, 'src/save.tsx', sample('save'))
     const controls = [
+      'document-view',
       'image-cutout',
       'image-uploader',
       'image-viewer',
@@ -288,6 +289,9 @@ function NestedDrawer(){
     if (controls.includes('card')) {
       await page.getByRole('button', { name: '展开元信息' }).click()
       await page.getByText('更新于今天 14:06').waitFor()
+    }
+    if (controls.includes('document-view')) {
+      await page.locator('[aria-label="文档阅读示例"] strong').filter({ hasText: '粗体' }).waitFor()
     }
     if (controls.includes('image-cutout')) {
       const image = page.getByRole('img', { name: '几何图透明化结果' })

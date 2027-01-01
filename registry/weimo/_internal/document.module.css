@@ -1,0 +1,69 @@
+.prose {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+  color: var(--md-color, light-dark(hsl(0 0% 9%), hsl(0 0% 98%)));
+  font:
+    var(--md-font-size, 16px)/var(--md-line-height, 1.6) 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+.prose :is(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  white-space: inherit;
+  overflow: visible;
+  text-overflow: clip;
+}
+.prose > :is(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol) + * {
+  margin-top: 1em;
+}
+.prose p {
+  color: var(--md-paragraph-color, inherit);
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 650;
+  text-align: center;
+}
+.prose h1 {
+  color: var(--md-h1-color, inherit);
+  font-size: var(--md-h1-font-size, 1em);
+  line-height: var(--md-h1-line-height, 1.6);
+}
+.prose blockquote {
+  padding: 0 var(--md-quote-pad-inline, 20px);
+}
+.prose blockquote p {
+  color: var(--md-quote-color, light-dark(hsl(0 0% 28%), hsl(0 0% 64%)));
+  text-align: left;
+}
+.prose strong {
+  font-weight: 650;
+}
+.prose :is(ul, ol) {
+  padding-left: var(--md-list-indent, 1.35em);
+}
+.prose ul {
+  list-style-type: disc;
+}
+.prose ol {
+  list-style-type: decimal;
+}
+.prose li {
+  padding-left: 0;
+}
+.prose li + li {
+  margin-top: 0.25em;
+}
+.error {
+  color: var(--wm-danger);
+  font-size: 13px;
+}

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
@@ -10,6 +10,7 @@ import { checkStats } from '../components/stats.checks.ts'
 import { checkImageViewer } from '../components/image-viewer.checks.ts'
 import { checkImageUploader } from '../components/image-uploader.checks.ts'
 import { checkImageCutout } from '../components/image-cutout.checks.ts'
+import { checkDocumentView } from '../components/document-view.checks.ts'
 import { checkSiteShell } from '../components/site-shell.checks.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
@@ -47,6 +48,7 @@ const checks = {
   card: checkCard,
 }
 const business = {
+  'document-view': checkDocumentView,
   'image-cutout': checkImageCutout,
   'image-uploader': checkImageUploader,
   'image-viewer': checkImageViewer,
@@ -56,6 +58,7 @@ const business = {
   'site-shell': checkSiteShell,
 }
 const fileCounts: Record<string, number> = {
+  'document-view': 3,
   'image-cutout': 5,
   'image-uploader': 13,
   'image-viewer': 10,
@@ -75,6 +78,7 @@ const packages: Record<string, Record<string, string>> = {
   'site-shell': icons,
   menu,
   dialog,
+  'document-view': { 'weimo-wdf': '0.1.0' },
   'image-viewer': viewerPackages,
   'image-uploader': viewerPackages,
 }
@@ -101,6 +105,10 @@ for (const profile of profiles) {
       assert.deepEqual(sourceSnapshot(host), snapshot)
       assert.deepEqual(packageSnapshot(host), locks)
       await add()
+      if (name === 'document-view') {
+        assert.equal(existsSync(join(host, 'node_modules', '@tiptap')), false)
+        assert.equal(existsSync(join(host, 'node_modules', 'prosemirror-view')), false)
+      }
       const installed = packageSnapshot(host)
       await add()
       checkInstallation(host, source, parts, snapshot, name)
