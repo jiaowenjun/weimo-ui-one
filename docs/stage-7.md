@@ -15,3 +15,4 @@
 | [`button`](../site/ButtonPage.tsx) | `Button` | 4 / 0 | 3 | 核对表单类型、图标名称与胶囊独立移除。 |
 | [`tree`](../site/TreePage.tsx) | `TagTree` | 5 / 1 | 3 | 核对层级、受控展开、菜单权限与路径联动。 |
 | [`breadcrumb`](../site/BreadcrumbPage.tsx) | `TagBreadcrumb` | 3 / 1 | 3 | 核对两种互斥输入、长路径收纳与联动回调。 |
+| [`slider`](../site/SliderPage.tsx) | `Slider` | 3 / 0 | 1 | 核对步长起点、区间边界、键盘与表单值。 |

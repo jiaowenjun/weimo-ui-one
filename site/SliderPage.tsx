@@ -1,3 +1,5 @@
+import type { SliderProps } from '../registry/weimo/slider'
+import { Api } from './Api'
 import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Slider } from '../registry/weimo/slider'
@@ -31,6 +33,24 @@ export default function SliderPage() {
           可禁用操作。
         </p>
       </Examples>
+      <Api<SliderProps>
+        name="Slider"
+        types={['SliderProps']}
+        rows={[
+          [['ariaLabel'], '必填。为原生范围输入提供可访问名称。'],
+          [['min', 'max'], '必填数值上下限。上限不大于下限时停用滑块。'],
+          [
+            ['value', 'onValueChange'],
+            '必填受控数值和回调。输入值限制在区间内并就近对齐步长。拖动或用键盘调整时回调收到数字，宿主负责更新。',
+          ],
+          [
+            ['step'],
+            '默认 1。正数步长从 min 起算，不能整除时停在不超过 max 的最后一格。非正数或非有限值按 1 处理。',
+          ],
+          [['disabled'], '禁用时不能调整，也不参与表单提交。'],
+          [['name', 'form'], '指定表单字段名。可用 form 关联外部表单的 id。'],
+        ]}
+      />
     </>
   )
 }
