@@ -145,7 +145,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const sample = (name: string) =>
       readFileSync('site/examples/' + name + '.tsx', 'utf8').replaceAll('../../registry/', '@/parts/')
     // Full-page layouts each own their document title, top bar and focus scope.
-    for (const name of ['site-shell'].filter((entry) => names.includes(entry))) {
+    for (const name of ['site-shell', 'mini-site'].filter((entry) => names.includes(entry))) {
       await bundle(host, parts, sample(name))
       const layout = await browser.newPage()
       await layout.goto(await serve(t, host))
@@ -154,6 +154,9 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
       if (name === 'site-shell') {
         await layout.getByRole('link', { name: '设计令牌' }).click()
         await layout.getByRole('heading', { name: '设计令牌' }).waitFor()
+      } else {
+        await layout.getByRole('heading', { name: '单页站壳' }).waitFor()
+        assert.equal(await layout.locator('aside,dialog,[data-sidebar-variant]').count(), 0)
       }
       await layout.close()
     }

@@ -37,6 +37,12 @@ for (const engine of [chromium, webkit]) {
       return { fits, clipped, room: bounds.height > glyphs.height }
     })
     assert.deepEqual(text, { fits: true, clipped: true, room: true })
+    // A click inside the scaled frame is relative to its parent’s animated left edge.
+    const settle = async () =>
+      page.locator('.site-viewport').evaluate(async (el) => {
+        await Promise.all(el.getAnimations().map((animation) => animation.finished))
+      })
+    await settle()
     await opener.click()
     await frame.getByRole('dialog').getByRole('link', { name: '组件' }).waitFor()
     assert.equal(await frame.locator('a[aria-current=page]').innerText(), '组件')
@@ -44,10 +50,7 @@ for (const engine of [chromium, webkit]) {
     await frame.getByRole('complementary').waitFor()
     assert.equal(await slider.inputValue(), '100')
     assert.equal(await draft.inputValue(), '移动中的文字')
-    // A click inside the scaled frame is relative to its parent’s animated left edge.
-    await page.locator('.site-viewport').evaluate(async (el) => {
-      await Promise.all(el.getAnimations().map((animation) => animation.finished))
-    })
+    await settle()
     await frame.getByRole('button', { name: '切换到浅色主题' }).click()
     await frame.getByRole('button', { name: '切换到深色主题' }).click()
     await frame.getByRole('button', { name: '切换到跟随系统主题' }).waitFor()
@@ -63,5 +66,42 @@ for (const engine of [chromium, webkit]) {
       '0s',
     )
     assert.deepEqual(errors, [])
+  })
+}
+
+for (const engine of [chromium, webkit]) {
+  test('轻量页面 · 全宽标题、分栏与独立主题 · ' + engine.name(), async (t) => {
+    const browser = await engine.launch()
+    t.after(() => browser.close())
+    const page = await browser.newPage({ viewport: { width: 1150, height: 820 } })
+    const requests: string[] = []
+    page.on('request', (r) => requests.push(r.url()))
+    await page.goto((await serve(t, process.cwd())) + '/components/mini-site/')
+    const frame = page.frameLocator('iframe')
+    const heading = frame.getByRole('heading', { name: '单页站壳' })
+    await heading.waitFor()
+    assert.equal(await frame.locator('aside,dialog,[data-sidebar-variant]').count(), 0)
+    assert.equal(
+      requests.some((url) => /site-shell/i.test(url)),
+      false,
+    )
+    const layout = () =>
+      heading.evaluate((el) => {
+        const [a, b] = el.ownerDocument.querySelectorAll('section')
+        const view = el.ownerDocument.defaultView!
+        return [
+          el.getBoundingClientRect().top,
+          el.getBoundingClientRect().left,
+          view.getComputedStyle(el).fontSize,
+          a!.offsetTop === b!.offsetTop,
+        ]
+      })
+    assert.deepEqual(await layout(), [150, 15, '49.5px', true])
+    await frame.getByRole('button', { name: 'GitHub 仓库' }).waitFor()
+    await frame.getByRole('button', { name: '切换到浅色主题' }).press('Enter')
+    await page.getByRole('slider', { name: '调整预览宽度百分比' }).press('Home')
+    await page.frame({ url: /preview\.html\?mini/ })!.waitForFunction(() => innerWidth === 297)
+    assert.deepEqual(await layout(), [144, 12, '32px', false])
+    await frame.getByRole('button', { name: '切换到深色主题' }).waitFor()
   })
 }

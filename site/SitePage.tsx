@@ -4,11 +4,13 @@ import { Button } from '../registry/weimo/button'
 import { Slider } from '../registry/weimo/slider'
 import { Examples } from './Examples'
 import { Preview } from './Preview'
+import miniSource from './examples/mini-site.tsx?raw'
 import shell from './examples/site-shell.tsx?raw'
 
 const scale = 672 / 1100
 
-export default function SitePage() {
+export default function SitePage({ mini = false }: { mini?: boolean }) {
+  const title = mini ? '轻量页面' : '应用布局'
   const [percent, setPercent] = useState(100)
   const [drag, setDrag] = useState(false)
   const [loaded, setLoaded] = useState(false)
@@ -32,14 +34,14 @@ export default function SitePage() {
   const layout = (width * percent) / 100
   return (
     <>
-      <Preview title="应用布局" hint="site-shell" toggle={false}>
+      <Preview title={title} hint={mini ? 'mini-site' : 'site-shell'} toggle={false}>
         {() => (
           <div className="site-demo">
             <div ref={stage}>
               <div className="site-viewport" data-resizing={drag} style={{ width: layout * scale }}>
                 <iframe
-                  src="/site/preview.html"
-                  title="应用布局实时预览"
+                  src={'/site/preview.html' + (mini ? '?mini' : '')}
+                  title={title + '实时预览'}
                   onLoad={() => setLoaded(true)}
                   style={{
                     width: layout,
@@ -71,11 +73,18 @@ export default function SitePage() {
           </div>
         )}
       </Preview>
-      <Examples samples={[{ name: '应用布局', source: shell }]}>
-        <p>
-          独立页面建议去除 body 的默认边距。点击导航时更新 activeItemId，在 sidebar
-          中传入自定义内容可替换默认导航。主题切换限于当前站点。
-        </p>
+      <Examples samples={[{ name: title, source: mini ? miniSource : shell }]}>
+        {mini ? (
+          <p>
+            全宽单页不引入侧边栏。headline 和 subheadline 都留空时正文直接从顶栏下方开始。可用
+            showThemeToggle 隐藏主题按钮。
+          </p>
+        ) : (
+          <p>
+            独立页面建议去除 body 的默认边距。点击导航时更新 activeItemId，在 sidebar
+            中传入自定义内容可替换默认导航。主题切换限于当前站点。
+          </p>
+        )}
       </Examples>
     </>
   )

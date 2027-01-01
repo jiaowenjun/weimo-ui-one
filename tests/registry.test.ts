@@ -231,3 +231,21 @@ test('组合入口拒绝只复制局部文件和私有模块反向引用', (t) =
   prepend('_internal/next.ts', 'import "../retired"')
   assert.throws(() => readRegistry(root), /从私有模块导入成品/)
 })
+
+test('轻量页面只组合按钮和共享页面逻辑，单装不带侧栏、抽屉或标题标签', () => {
+  const items = readRegistry(process.cwd()).items
+  const mini = items.find((item) => item.name === 'mini-site')!
+  const button = items.find((item) => item.name === 'button')!
+  assert.deepEqual(
+    mini.files!.map((file) => file.path).sort(),
+    [
+      ...button.files!.map((file) => file.path),
+      ...[
+        'mini-site.tsx',
+        'mini-site.module.css',
+        '_internal/site.tsx',
+        '_internal/site.module.css',
+      ].map((path) => 'registry/weimo/' + path),
+    ].sort(),
+  )
+})

@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
+import { checkMiniSite } from '../components/mini-site.checks.ts'
 import { checkSiteShell } from '../components/site-shell.checks.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
@@ -41,10 +42,17 @@ const checks = {
   card: checkCard,
 }
 const business = {
+  'mini-site': checkMiniSite,
   'site-shell': checkSiteShell,
 }
-const fileCounts: Record<string, number> = { 'glass-label': 5, notice: 5, 'site-shell': 13 }
+const fileCounts: Record<string, number> = {
+  'mini-site': 8,
+  'glass-label': 5,
+  notice: 5,
+  'site-shell': 13,
+}
 const packages: Record<string, [string, string]> = {
+  'mini-site': ['lucide-react', '1.97.0'],
   'site-shell': ['lucide-react', '1.97.0'],
   menu: ['@radix-ui/react-dropdown-menu', '2.3.3'],
   dialog: ['@radix-ui/react-dialog', '1.3.8'],

@@ -175,6 +175,7 @@ function App() {
               {selected.name === 'animated-number' && <AnimatedNumberPage />}
               {selected.name === 'notice' && <NoticePage dark={dark} />}
               {selected.name === 'site-shell' && <SitePage />}
+              {selected.name === 'mini-site' && <SitePage mini />}
               {selected.name === 'sidebar' && <SidebarPage />}
             </Suspense>
           </>
