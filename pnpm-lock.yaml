@@ -224,6 +224,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: 6.0.2
         version: 6.0.2(vite@8.4.6(@types/node@26.6.6))
+      axe-core:
+        specifier: 4.14.1
+        version: 4.14.1
       lucide-react:
         specifier: 1.97.0
         version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
@@ -1203,6 +1206,10 @@ packages:
   atomically@1.7.0:
     resolution: {integrity: sha512-Xcz9l0z7y9yQ9rdDaxlmaI4uJHf/T8g9hOEzJcsEqX2SjCj4J20uK7+ldkDHMbpJDK76wF7xEIgxc/vSlsfw5w==}
     engines: {node: '>=10.12.0'}
+
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
+    engines: {node: '>=4'}
 
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
@@ -3161,6 +3168,8 @@ snapshots:
       tslib: 2.9.1
 
   atomically@1.7.0: {}
+
+  axe-core@4.14.1: {}
 
   balanced-match@4.0.4: {}
 

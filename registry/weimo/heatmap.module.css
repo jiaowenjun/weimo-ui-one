@@ -80,7 +80,7 @@
   height: 15px;
   margin-top: 4px;
   white-space: nowrap;
-  color: light-dark(hsl(0 0% 74%), hsl(0 0% 35%));
+  color: light-dark(#707070, #969696);
 }
 .column:last-child .month {
   align-self: flex-end;

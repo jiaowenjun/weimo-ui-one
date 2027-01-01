@@ -125,6 +125,7 @@ function App() {
         open={open}
         onClose={closeDrawer}
         returnFocusRef={opener}
+        ariaLabel="文档侧边栏"
         className="site-sidebar"
         drawerAction={
           <button className="tool" aria-label="关闭侧边栏" onClick={closeDrawer}>
@@ -134,8 +135,10 @@ function App() {
       >
         {navigation()}
       </Sidebar>
-      <main>
-        <h1 className="sr-only">{title}</h1>
+      <main aria-labelledby="page-title">
+        <h1 id="page-title" className="sr-only">
+          {title}
+        </h1>
         <header aria-label="顶部工具栏">
           <button
             className="tool opener"

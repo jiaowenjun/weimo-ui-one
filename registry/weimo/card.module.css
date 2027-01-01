@@ -45,7 +45,7 @@
   padding: 0;
   border: none;
   border-radius: 999px;
-  color: light-dark(#bdbdbd, #595959);
+  color: light-dark(#808080, #888);
   background: transparent;
   cursor: pointer;
   transition:

@@ -37,7 +37,7 @@
 .label {
   max-width: calc(100% - 1px);
   margin: 8px 0 0 1px;
-  color: light-dark(hsl(0 0% 74%), hsl(0 0% 35%));
+  color: light-dark(#707070, #969696);
   font-size: 13px;
   line-height: 1;
 }
