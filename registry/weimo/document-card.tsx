@@ -114,12 +114,10 @@ function suppressScrollAnchoringAround(commit: () => void, restoreAfterMs?: numb
     }
     if (restoreAfterMs !== undefined) {
       window.setTimeout(restore, restoreAfterMs)
-      return
+    } else {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(restore))
+      window.setTimeout(restore, 150)
     }
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(restore)
-    })
-    window.setTimeout(restore, 150)
   }
 }
 
@@ -379,7 +377,7 @@ export const DocumentCard = forwardRef<DocumentCardHandle, DocumentCardProps>(fu
       const previousHeight = shell.style.height
       const previousToolbarStyle = toolbar.getAttribute('style')
       const toolbarOpen = shell.dataset.toolbarOpen
-      let toHeight = geometry.fromHeight
+      let toHeight: number
       try {
         delete shell.dataset.inlineExitStage
         shell.dataset.phase = 'view'
@@ -509,6 +507,8 @@ export const DocumentCard = forwardRef<DocumentCardHandle, DocumentCardProps>(fu
   }, [endSession, finishSessionMode, restoreFocus, transitionPhase, viewportFocus])
 
   useEffect(() => {
+    const shell = shellRef.current
+    const backdrop = backdropRef.current
     return () => {
       inlineExitTokenRef.current += 1
       if (timerRef.current !== null) {
@@ -522,8 +522,8 @@ export const DocumentCard = forwardRef<DocumentCardHandle, DocumentCardProps>(fu
       }
       inlineExitFollowAnimationRef.current?.cancel()
       inlineExitFollowAnimationRef.current = null
-      hideFromTopLayer(shellRef.current)
-      hideFromTopLayer(backdropRef.current)
+      hideFromTopLayer(shell)
+      hideFromTopLayer(backdrop)
       for (const element of inertedRef.current) {
         element.removeAttribute('inert')
       }
@@ -810,7 +810,7 @@ export const DocumentCard = forwardRef<DocumentCardHandle, DocumentCardProps>(fu
     }
     document.addEventListener('keydown', handleKeyDown, true)
     return () => document.removeEventListener('keydown', handleKeyDown, true)
-  }, [phase, resolvedEditStyle])
+  }, [composing, phase, resolvedEditStyle])
 
   const handleSelectionFormatChange = useCallback(
     (format: RichEditorSelectionFormat | null) => {
@@ -893,7 +893,7 @@ export const DocumentCard = forwardRef<DocumentCardHandle, DocumentCardProps>(fu
       setBlockFormat: (format) => editorRef.current?.setBlockFormat(format) ?? false,
       toggleBlockFormat: (format) => editorRef.current?.toggleBlockFormat(format) ?? false,
     }),
-    [requestMode],
+    [editorRef, requestMode],
   )
 
   const editing = phase !== 'view'

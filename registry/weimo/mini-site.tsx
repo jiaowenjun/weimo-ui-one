@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button } from './button'
-import { SiteBar, useSite, type SiteProps } from './_internal/site'
+import { renderSiteBar, useSite, type SiteProps } from './_internal/site'
 import './_internal/theme.css'
 import styles from './mini-site.module.css'
 
@@ -38,16 +38,16 @@ export function MiniSite(props: MiniSiteProps) {
   const site = useSite(props)
   return (
     <div {...site.root} className={[site.root.className, styles.mini].join(' ')}>
-      <SiteBar
-        leading={props.topBarLeading}
-        center={props.topBarCenter}
-        actions={
+      {renderSiteBar({
+        leading: props.topBarLeading,
+        center: props.topBarCenter,
+        actions: (
           <>
             {props.topBarActions}
             {props.showThemeToggle !== false && <Button {...site.toggle} />}
           </>
-        }
-      />
+        ),
+      })}
       <main className={props.mainClassName}>
         <div {...site.content}>
           {headline || subheadline ? (

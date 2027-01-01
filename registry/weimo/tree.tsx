@@ -47,12 +47,9 @@ function useActions(needed: boolean) {
 function Branch({ open, children }: { open: boolean; children: () => ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(open)
+  if (open && !mounted) setMounted(true)
   useLayoutEffect(() => {
-    if (open) {
-      setMounted(true)
-      return
-    }
-    if (!mounted) return
+    if (open || !mounted) return
     let live = true
     const motion = ref.current!.getAnimations()
     Promise.allSettled(motion.map((a) => a.finished)).then(() => {

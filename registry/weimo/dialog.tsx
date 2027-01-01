@@ -107,9 +107,11 @@ export function Dialog({
   const opener = useRef<HTMLElement | null>(null)
   const footer = !!(bottomBarLeftSlot || bottomBarRightSlot || onSubmit)
 
-  useLayoutEffect(() => {
+  if (!visible && (pending || failed)) {
     setPending(false)
     setFailed(false)
+  }
+  useLayoutEffect(() => {
     // A parent can close and reopen a controlled dialog before a save resolves.
     return () => {
       request.current = null

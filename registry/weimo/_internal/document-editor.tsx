@@ -1,5 +1,13 @@
 // Adapted from weimo-ui-editor 0.4.3. MIT notice in document-card.tsx.
-import { useEffect, useLayoutEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type Ref,
+} from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import { isAndroid, isSafari, isiOS, type Editor, type JSONContent } from '@tiptap/core'
 import { createRichEditorExtensions } from './document-extensions'
@@ -118,7 +126,7 @@ type Props = EditorOptions & {
   onSave: () => void
 }
 
-export function RichEditor(props: Props) {
+export function RichEditor({ ref, ...props }: Props) {
   const latest = useRef(props)
   useLayoutEffect(() => {
     latest.current = props
@@ -163,18 +171,18 @@ export function RichEditor(props: Props) {
   useLayoutEffect(() => {
     editor?.setEditable(!props.disabled, false)
   }, [editor, props.disabled])
-  function height() {
+  const height = useCallback(() => {
     if (!editor || editor.isDestroyed) return 0
     const el = editor.view.dom
     return Math.max(el.scrollHeight, el.getBoundingClientRect().height)
-  }
+  }, [editor])
   useLayoutEffect(() => {
     if (!editor || !latest.current.onContentHeightChange) return
     const observer = new ResizeObserver(() => latest.current.onContentHeightChange?.(height()))
     observer.observe(editor.view.dom)
     return () => observer.disconnect()
-  }, [editor])
-  useImperativeHandle(props.ref, () => {
+  }, [editor, height])
+  useImperativeHandle(ref, () => {
     const edit = (fn: (instance: Editor) => boolean) =>
       !!editor && !editor.isDestroyed && !props.disabled && fn(editor)
     return {

@@ -94,7 +94,7 @@ export function useSite(props: SiteProps) {
   }
 }
 
-export function SiteBar({
+export function renderSiteBar({
   leading,
   center,
   actions,

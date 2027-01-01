@@ -142,7 +142,7 @@ function Draft({
     >
       <div className={styles.frame}>
         <div className={styles.inner}>
-          {mode === 'view' && !saved.current && (
+          {mode === 'view' && empty(doc) && (
             <Button
               shape="icon"
               variant="transparent"

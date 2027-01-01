@@ -113,7 +113,7 @@ export function Heatmap({
   ...props
 }: HeatmapProps) {
   const today = useToday()
-  const hint = useHint()
+  const { tip, close, show } = useHint()
   return (
     <div
       {...props}
@@ -137,17 +137,17 @@ export function Heatmap({
                 data-count={cell.count}
                 data-level={cell.level}
                 onClick={() => {
-                  hint.close()
+                  close()
                   onDateSelect?.(cell.date, cell)
                 }}
                 onPointerEnter={(e) => {
-                  if (e.pointerType === 'mouse') hint.show(e.currentTarget, 180)
+                  if (e.pointerType === 'mouse') show(e.currentTarget, 180)
                 }}
-                onPointerLeave={hint.close}
+                onPointerLeave={close}
                 onFocus={(e) => {
-                  if (e.currentTarget.matches(':focus-visible')) hint.show(e.currentTarget, 0)
+                  if (e.currentTarget.matches(':focus-visible')) show(e.currentTarget, 0)
                 }}
-                onBlur={hint.close}
+                onBlur={close}
               />
             ))}
             <span className={styles.month} aria-hidden={!month}>
@@ -156,7 +156,7 @@ export function Heatmap({
           </div>
         ))}
       </div>
-      <span role="tooltip" popover="manual" className={styles.tip} ref={hint.tip} />
+      <span role="tooltip" popover="manual" className={styles.tip} ref={tip} />
     </div>
   )
 }

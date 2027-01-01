@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { Button } from './button'
 import { Sidebar } from './sidebar'
 import { GlassLabel } from './glass-label'
-import { SiteBar, useSite, type SiteProps } from './_internal/site'
+import { renderSiteBar, useSite, type SiteProps } from './_internal/site'
 import './_internal/theme.css'
 import styles from './site-shell.module.css'
 
@@ -171,9 +171,9 @@ export function SiteShell(props: SiteShellProps) {
           </div>
         )}
       </Sidebar>
-      <SiteBar
-        barRef={bar}
-        leading={
+      {renderSiteBar({
+        barRef: bar,
+        leading: (
           <>
             <Button
               ref={opener}
@@ -198,15 +198,15 @@ export function SiteShell(props: SiteShellProps) {
               )
             )}
           </>
-        }
-        actions={
+        ),
+        actions: (
           <>
             {props.topBarActions}
             {props.showThemeToggle !== false && <Button {...site.toggle} />}
           </>
-        }
-        center={props.topBarCenter}
-      />
+        ),
+        center: props.topBarCenter,
+      })}
       <main className={props.mainClassName}>
         <div {...site.content}>{props.children}</div>
       </main>

@@ -172,6 +172,10 @@ function observeSwipe(dialog: HTMLDialogElement, dismiss: () => void) {
   }
 }
 
+function restoreScroll(container: HTMLElement, offset: number) {
+  if (container.firstElementChild) container.firstElementChild.scrollTop = offset
+}
+
 export function Sidebar({
   open = false,
   onClose,
@@ -209,11 +213,15 @@ export function Sidebar({
   // Keep a single React tree, including uncontrolled inputs and the panel's scroll position.
   useLayoutEffect(() => {
     const target = wide ? frame.current! : modal.current!
-    const container = host ?? target.ownerDocument.createElement('div')
-    container.className = styles.mount!
-    if (container.parentNode !== target) target.prepend(container)
-    if (container.firstElementChild) container.firstElementChild.scrollTop = offset.current
-    if (!host) setHost(container)
+    if (!host) {
+      const container = target.ownerDocument.createElement('div')
+      container.className = styles.mount!
+      target.prepend(container)
+      setHost(container)
+      return
+    }
+    if (host.parentNode !== target) target.prepend(host)
+    restoreScroll(host, offset.current)
   }, [wide, host])
 
   useLayoutEffect(() => {
@@ -235,7 +243,7 @@ export function Sidebar({
         dialog.showModal()
         dialog.removeAttribute('autofocus')
         if (offset.current === 0) closeButton.current?.focus({ preventScroll: true })
-        if (host.firstElementChild) host.firstElementChild.scrollTop = offset.current
+        restoreScroll(host, offset.current)
       }
       return observeSwipe(dialog, () => close.current())
     }

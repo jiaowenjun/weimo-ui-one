@@ -84,7 +84,9 @@ export function hideFromTopLayer(element: HTMLElement | null) {
     if (typeof popover.hidePopover === 'function' && element.matches(':popover-open')) {
       popover.hidePopover()
     }
-  } catch {}
+  } catch {
+    // The popover may already be detached during unmount.
+  }
 }
 
 export function clearShellGeometry(shell: HTMLElement, animatingClass: string) {

@@ -152,7 +152,7 @@ export function Button({
   const paired = !!onRemove
   const target = useRef<HTMLButtonElement>(null)
   // Toggling the independent remove action changes the main button's parent.
-  useImperativeHandle(ref, () => target.current!, [paired])
+  useImperativeHandle(ref, () => target.current!)
   useLayoutEffect(() => {
     if (glass && target.current) return attachGlass(target.current)
   }, [glass, paired])
