@@ -2,13 +2,13 @@
 
 2027-01-01 · `main` · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 5 整体验收](./stage-5.md#阶段-5-整体验收)已在本机通过，共 23 个成品入口。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**[阶段 5](./stage-5.md#阶段-5-整体验收) 的 23 个成品入口已通过本机和远端验收。[阶段 6 Douban Web](./stage-6.md) 已在本地隔离分支完成迁移与回退演练。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
 换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出二十三个成品。
 
-**日常开发、构建和完整验收只需克隆 `weimo-ui-one`。** 对照原版组件时再克隆旧仓库 `weimo-ui`，其中已包含 Core、TagTree 等子项目。阶段 3 的真实应用试接另需 Douban 和 Biji，见文末。
+**日常开发、构建和完整验收只需克隆 `weimo-ui-one`。** 对照原版组件时再克隆旧仓库 `weimo-ui`，其中已包含 Core、TagTree 等子项目。阶段 3 的试接和阶段 6 的应用验收另需对应应用，见文末。
 
 准备 Git、Node.js（含 npm）和 pnpm。以 [package.json](../package.json) 的版本声明为准。阶段 3 在 Apple Silicon 上使用 Node.js 26.11.1、npm 11.20.0 和 pnpm 12.26.0，原阶段 2 的 Node.js 26.14.0 和 npm 11.21.3 也已通过当时的验收。若未安装 pnpm，可用 `npm install --global pnpm@12.26.0`。
 
@@ -67,7 +67,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 ## 验收与定位
 
-- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 4 的 110 项在 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53110229689) 通过。阶段 5 首组的[本地 137 项复验](./stage-5.md#首组交付复验)通过。首组四个提交已推送至 `main`，`6b4e4cb` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53114534429)全部通过。图片组完成后，[本机 157 项复验](./stage-5.md#图片组交付复验)通过。图片组三个提交已推送至 `main`，`7bc90d2` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53117165868)全部通过。该次远端结果未覆盖文档组。文档组完成后，[本机 177 项复验](./stage-5.md#阶段-5-整体验收)通过。
+- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 4 的 110 项在 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53110229689) 通过。阶段 5 首组的[本地 137 项复验](./stage-5.md#首组交付复验)通过。首组四个提交已推送至 `main`，`6b4e4cb` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53114534429)全部通过。图片组完成后，[本机 157 项复验](./stage-5.md#图片组交付复验)通过。图片组三个提交已推送至 `main`，`7bc90d2` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53117165868)全部通过。文档组完成后，[本机 177 项复验](./stage-5.md#阶段-5-整体验收)通过。三个提交推送至 `main` 后，`5c6bac5` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53121814595)全部通过。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查弹层时，构建后运行 `node --test tests/components/overlays.test.ts`，独立安装另跑 `node --test --test-name-pattern="menu|dialog" tests/consumer/controls.test.ts`。展示组使用 `node --test tests/components/display.test.ts`，再用 `node --test --test-name-pattern="card|glass-label|animated-number|notice" tests/consumer/controls.test.ts` 测单装。只复验侧栏时，构建后执行 `node --test tests/components/sidebar.test.ts tests/site.test.ts` 和 `node --test --test-name-pattern=sidebar tests/consumer/controls.test.ts`。嵌套菜单另跑 `pnpm test:release`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
 - 单独检查业务组件时，构建后运行 `node --test tests/components/sites.test.ts tests/components/statistics.test.ts tests/components/images.test.ts tests/components/documents.test.ts`，再运行 `node --test --test-name-pattern="site-shell|mini-site|heatmap|stats|image-|document-|composer" tests/consumer/controls.test.ts` 和 `pnpm test:presets:business`。
 - Linux WebKit 冷启动时可能在第一次悬停前等待稳定帧超时。`test:site` 逐文件执行，首个文本按钮悬停最多等待 15 秒。Chromium 磨砂回归分别模拟「降低透明度」开启和关闭，核对不透明底色和正常磨砂前景。
@@ -132,6 +132,8 @@ node scripts/trials/baseline.ts "$trials"
 2. 新试接在独立分支进行。按[应用记录](./stage-3.md)设置别名和 components.json，用文档站复制的官方 CLI 命令先预演，再实装。两端都装树，Douban 再装按钮。保持现有控制器与布局，按各自新锁文件重装复测。要恢复原版可从上面两个基准提交另建工作树。
 3. 运行[生产页面对照脚本](./stage-3.md#同一操作的前后对照)，复核触摸、键盘、权限、请求、体积和焦点。接口由本地固定数据提供。正式发布前另验真实站点缓存与读屏体验。
 
-## 下一阶段
+## 阶段 6 交接
 
-后续按[阶段 6](./implementation-plan.md#阶段-6--退出旧实现)逐个应用核对迁移范围，保留旧版恢复路径。生产发布仍需单独确认。
+Douban 使用同级工作树 `../weimo-douban-one`，本地分支 `migration/one-stage6` 的交接点为 `aca3274`，代码为 `22b7a55`。换机时另行转移这条分支，保留旧版 `5a68873` 及其锁文件。不要用阶段 3 的 `06b9cd7` 覆盖它。见[迁移清单、浏览器对照和 Git 备份恢复](./stage-6.md)。
+
+下一项按[阶段 6](./implementation-plan.md#阶段-6--退出旧实现)核对 Biji 现状。仍需保护本机未提交改动，在独立分支操作。生产发布另行确认。

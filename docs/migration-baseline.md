@@ -186,3 +186,14 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 对照 `weimo-ui@4ddb134` 的 `packages/weimo-ui-editor`，先构建原 Core 和 Template，再按原锁文件安装 `weimo-ui-editor-site...`，运行 Editor 的 `build`、`test:wdf-card`、`node scripts/editor-schema-contract.mjs`、`test:css-tokens` 与站点构建。以原站 `wdf-sample.ts` 和相同字体、背景、宽度比较明暗两态。Douban 的 `mark-card.tsx` 使用 WdfRender，Biji 的 `note-card.tsx` 与 `pending-create-card.tsx` 使用 WdfCard 和 CardComposer。两者的 Web 锁文件均为 Editor 0.4.2 和 WDF 0.1.0，未改动应用。见[逐项验收](./stage-5.md#文档组件)。
 
 对照卡片时分开验证 700px 的布局断点和 640px 的编辑断点。宽屏检查原位编辑和工具栏，窄屏检查变形、滚动锁及关闭后焦点。新建卡片以原版 `isWdfDocumentEmpty` 为准。单个纯空白段落不上报，多个空段落和空标题保存原有结构。Biji 的创建控制器接收 `onCancel`、`onModeChange` 和 `onExitAnimationEnd`，由宿主设置 `isClosing`。迁入应用前还须核对标签草稿和持久化接口。
+
+## 阶段 6 Douban Web
+
+以应用主线 `5a68873` 的实际生产构建为对照，保留阶段 3 试接分支。One 取 `5c6bac5` 的本地快照 `0.1.0-preview.3`。应用分支 `migration/one-stage6` 完成代码迁移于 `22b7a55`，`aca3274` 只更新 Web 说明。两个版本都从 `frontend/web` 使用 pnpm 12.5.1 冻结安装。
+
+| 应用版本 | pnpm-lock.yaml 的 SHA-256 | UI 与共享依赖 |
+| --- | --- | --- |
+| `5a68873` | `f5b6f89466ff70d37e6da3d69dc2515d8fb629247a94708544dfed69ff9f41a5` | Core 0.4.0、TagTree 0.5.2、Editor 0.4.2、Stats 0.2.0、Template 0.4.8、Base UI 1.9.0、Lucide 1.63.0 |
+| `22b7a55` | `1f2d56404b87d21dcefde79aed8d35e3c6e7bd15d41af794b3006ffe150b9925` | One 12 个入口共 38 份文件、Radix Dialog 1.3.8、Dropdown Menu 2.3.3、Lucide 1.98.0 |
+
+React 和 React DOM 仍为 19.3.1，WDF 仍为 0.1.0。原应用主线、独立试接分支和本地迁移分支分别保存。生产构建回切与恢复均逐字节匹配。实测请求、资源增量、视觉差异和复验命令见[阶段 6 验收记录](./stage-6.md)。

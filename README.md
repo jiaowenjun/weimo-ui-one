@@ -6,7 +6,7 @@
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
-**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3、[阶段 4 控件、弹层、展示与布局](./docs/stage-4.md)和[阶段 5 业务组件](./docs/stage-5.md)已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
+**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3、[阶段 4 控件、弹层、展示与布局](./docs/stage-4.md)和[阶段 5 业务组件](./docs/stage-5.md)已通过本地验收。[阶段 3 试接](./docs/stage-3.md)后，已在隔离工作树完成[阶段 6 Douban Web 迁移与回退](./docs/stage-6.md)。应用迁移分支只保留在本地，两款应用主线和生产环境保持原状。
 
 ## 品牌主题
 
