@@ -1,0 +1,267 @@
+.backdrop {
+  --wm-dialog-dim: hsl(214.3 33.3% 4.1% / 0.32);
+  --wm-dialog-blur: 4px;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  box-sizing: border-box;
+  background: var(--wm-dialog-dim);
+  backdrop-filter: blur(var(--wm-dialog-blur));
+  animation: shade 160ms ease-out;
+}
+.viewport {
+  /* Each overlay and viewport share a level so a nested pair paints on top. */
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 24px;
+  overflow: auto;
+  pointer-events: none;
+}
+.popup {
+  --wm-dialog-surface: light-dark(white, #1f1f1f);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(560px, 100%);
+  min-width: 0;
+  max-height: min(760px, 100dvh - 48px);
+  padding: 0;
+  overflow: hidden;
+  outline: none;
+  border: 1px solid light-dark(transparent, #474747);
+  border-radius: 16px;
+  color: light-dark(#171717, #fafafa);
+  background: var(--wm-dialog-surface);
+  box-shadow: 0 12px 40px light-dark(rgb(0 0 0 / 0.25), transparent);
+  font:
+    400 16px/1.55 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transform: translateY(0) scale(1);
+  animation: enter 160ms ease-out;
+}
+.backdrop[data-state='closed'] {
+  animation: unshade 160ms ease-out forwards;
+}
+/* Keep the portal's grid mounted while its child exits. */
+.viewport[data-state='closed'] {
+  animation: hide 160ms forwards;
+}
+@keyframes hide {
+  to {
+    visibility: hidden;
+  }
+}
+.popup[data-state='closed'] {
+  pointer-events: none;
+  animation: leave 160ms ease-out forwards;
+}
+/* Fade the backdrop separately to keep the surface's opacity independent. */
+@keyframes shade {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+}
+@keyframes unshade {
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes leave {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+.bar,
+.bottom {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+.bar {
+  top: 0;
+  padding: 10px 10px 0;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+}
+.title,
+.panel > p {
+  background: var(--wm-dialog-surface);
+}
+.title {
+  grid-column: 2;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 18px;
+  font-weight: 620;
+  line-height: 1.25;
+  color: inherit;
+}
+.bar > div,
+.bottom > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+  pointer-events: auto;
+}
+.bar > div {
+  min-height: 34px;
+}
+.bottom {
+  bottom: 0;
+  padding: 0 12px 12px;
+  grid-template-columns: 1fr auto;
+}
+.bottom > div:first-child {
+  justify-self: start;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 0;
+}
+.panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: 72px 20px 20px;
+  scroll-padding-block: 72px 20px;
+}
+.panel[data-footer] {
+  padding-bottom: 88px;
+  scroll-padding-bottom: 88px;
+}
+.panel > p,
+.error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#474747, #a3a3a3);
+}
+.error {
+  color: var(--wm-danger);
+}
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px;
+  color: light-dark(rgb(15 23 42 / 0.9), rgb(255 255 255 / 0.9));
+  border: 1px solid light-dark(transparent, #656565);
+  background: transparent;
+  box-shadow:
+    0 1px 2px light-dark(rgb(0 0 0 / 0.04), transparent),
+    0 2px 8px light-dark(rgb(0 0 0 / 0.06), transparent);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 180ms ease;
+}
+.icon svg {
+  width: 20px;
+  height: 20px;
+}
+.bar .icon svg {
+  width: 16px;
+  height: 16px;
+}
+.icon:enabled:hover::after {
+  opacity: 0.12;
+}
+.icon:enabled:active {
+  transform: scale(1.05);
+}
+.icon:focus-visible {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+.icon:disabled {
+  opacity: 0.56;
+  cursor: wait;
+}
+
+@media (max-width: 640px) {
+  .viewport {
+    align-items: end;
+    padding: 12px;
+  }
+  .popup {
+    max-height: min(720px, 100dvh - 24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewport[data-state],
+  .backdrop[data-state],
+  .popup[data-state] {
+    animation: none;
+  }
+  .icon,
+  .icon::after {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .backdrop {
+    --wm-dialog-blur: 0px;
+  }
+  .icon {
+    backdrop-filter: none;
+    background: var(--wm-dialog-surface);
+  }
+}

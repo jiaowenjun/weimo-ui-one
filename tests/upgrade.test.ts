@@ -9,6 +9,7 @@ import {
   bundle,
   checkInstallation,
   createHost,
+  dependencies,
   packageSnapshot,
   run,
   shadcn,
@@ -102,28 +103,43 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       checkInstallation(host, process.cwd(), parts, merged, ...controls)
       assert.equal(sourceSnapshot(host).size - merged.size, 6)
       assert.deepEqual(packageSnapshot(host), packages)
-      for (const name of controls) {
+      const prior = sourceSnapshot(host)
+      const deps = dependencies(host)
+      await add('menu')
+      checkInstallation(host, process.cwd(), parts, prior, 'menu')
+      const withMenu = sourceSnapshot(host)
+      assert.equal(withMenu.size - prior.size, 2)
+      assert.deepEqual(dependencies(host), deps)
+      await add('dialog')
+      checkInstallation(host, process.cwd(), parts, withMenu, 'dialog')
+      assert.equal(sourceSnapshot(host).size - withMenu.size, 2)
+      const dialog = '@radix-ui/react-dialog'
+      assert(dependencies(host)[dialog])
+      assert.deepEqual(dependencies(host), { ...deps, [dialog]: dependencies(host)[dialog] })
+      const installed = packageSnapshot(host)
+      const entries = [...controls, 'menu', 'dialog']
+      for (const name of entries) {
         appendFileSync(join(host, 'src', parts, 'weimo', name + '.tsx'), '\n// custom-' + name + '\n')
       }
       const customized = sourceSnapshot(host)
       const preview = (...options: string[]) =>
-        shadcn(host, 'add', ...controls.map((name) => '@weimo/' + name), ...options)
+        shadcn(host, 'add', ...entries.map((name) => '@weimo/' + name), ...options)
       const plan = await preview('--dry-run')
-      for (const name of controls) assert(plan.includes(name + '.tsx'), plan)
+      for (const name of entries) assert(plan.includes(name + '.tsx'), plan)
       assert.deepEqual(sourceSnapshot(host), customized)
-      assert.deepEqual(packageSnapshot(host), packages)
+      assert.deepEqual(packageSnapshot(host), installed)
       // The CLI only prints the first five files of a combined diff. Check all
-      // three customized entries, including files beyond that preview.
+      // five customized entries, including files beyond that preview.
       const summary = await preview('--diff')
       assert.deepEqual(sourceSnapshot(host), customized)
-      assert.deepEqual(packageSnapshot(host), packages)
-      for (const name of controls) {
+      assert.deepEqual(packageSnapshot(host), installed)
+      for (const name of entries) {
         const file = 'src/' + parts + '/weimo/' + name + '.tsx'
         const report = summary.includes(file) ? summary : await preview('--diff', file)
         assert(report.includes(file), report)
         assert(report.includes('custom-' + name), report)
         assert.deepEqual(sourceSnapshot(host), customized)
-        assert.deepEqual(packageSnapshot(host), packages)
+        assert.deepEqual(packageSnapshot(host), installed)
       }
       await commit('combined')
       await git('restore', '--source=HEAD~1', '--staged', '--worktree', '--', ...tracked)

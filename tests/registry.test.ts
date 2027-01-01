@@ -15,6 +15,8 @@ test('正式清单只允许成品，不暴露测试条目或私有入口', () =>
         'row',
         'menu-item',
         'menu-trigger',
+        'dialog-panel',
+        'dialog-close',
         'tree-state',
         'tag-actions',
         'theme',
@@ -64,6 +66,7 @@ test('控件仅导出成品与约定类型，单装只带本项源码、样式�
   for (const [name, symbols, deps] of [
     ['slider', ['Slider', 'SliderProps'], []],
     ['switch', ['Switch', 'SwitchProps'], []],
+    ['dialog', ['Dialog', 'DialogProps'], ['@radix-ui/react-dialog@1.3.8']],
     ['menu', ['Menu', 'MenuItem', 'MenuProps'], ['@radix-ui/react-dropdown-menu@2.3.3']],
     ['toolbar', ['Toolbar', 'ToolbarProps'], []],
   ] as const) {

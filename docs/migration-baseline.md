@@ -133,3 +133,11 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 | `components/bar/` 的 FloatBar | `/components/toolbar/` | 同一 672 × 80px 预览画布，居中截取 592 × 28px 工具栏。Core 的磨砂层在祖先样式变化时交替平移 0.001px，取其回到原位时的截图。另测按压、换色、焦点和窄屏 |
 
 `pnpm check` 依赖本仓库已审核的滑块基准，以及开关、工具栏的几何和交互断言。跨站截图是开发时的额外实测，不要求 CI 克隆原仓库。跨版本复验分别使用 `3cd7d33` 的树升级差异和 `50cb37a` 的旧版文档及 Registry，见[换机步骤](./progress.md#复验升级部署和回退)。
+
+## 阶段 4 的弹层基准
+
+从同一份 Core `4ddb134` 构建结果分别打开 `components/menu/`、`components/action-dialog/`。对应 One 的 `/components/menu/` 和 `/components/dialog/`。使用 Chromium 和 WebKit，DPR 1，跟随系统浅深色。对照顺序和宿主测量见[阶段 4 记录](./stage-4.md)。
+
+1. 桌面视口 1100 × 850。用相同的 28px 更多操作按钮，固定到左 690px、上 210px。点击后移开指针，等待动画结束。主面板应位于 (538, 244)。悬停「更多」后子面板位于 (709, 320)。核对两级 Esc、选择持久化和实际链接，再在 320px 粗指针下检查点击与溢出。
+2. 点击「打开内部对话框」，截取带标题、说明和上下两个磨砂按钮的 `role=dialog` 面板。桌面版位于 (270, 334.25)，切至 375 × 720 后位于 (12, 507)。初始焦点为关闭按钮。原站鼠标打开后 WebKit 退出未稳定回焦，One 统一回到触发器。保存按钮在 One 中可实际提交。
+3. 为排除两站文档内容对磨砂层的影响，弹层打开后将背景页面主体透明化，背衬统一为白色或 #121212。Core 磨砂层的刷新位移回零后按元素边界采集静止帧。16 对 PNG 均逐字节相同。日常[站点测试](../tests/components/overlays.test.ts)保留实际页面背景，检查面板几何、材质、关键帧和时间。独立安装后分别检查[菜单](../tests/components/menu.checks.ts)、[对话框](../tests/components/dialog.checks.ts)及[二者嵌套](../tests/release.test.ts)。

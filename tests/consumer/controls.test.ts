@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
+import { checkDialog } from '../components/dialog.checks.ts'
 import { checkMenu } from '../components/menu.checks.ts'
 import { checkToolbar } from '../components/toolbar.checks.ts'
 import { checkSwitch } from '../components/switch.checks.ts'
@@ -21,8 +22,17 @@ import {
 } from './host.ts'
 
 const profiles: Profile[] = process.argv.includes('--presets') ? ['base', 'radix'] : ['minimal']
-const checks = { slider: checkSlider, switch: checkSwitch, toolbar: checkToolbar, menu: checkMenu }
-const overlays: Record<string, [string, string]> = { menu: ['@radix-ui/react-dropdown-menu', '2.3.3'] }
+const checks = {
+  slider: checkSlider,
+  switch: checkSwitch,
+  toolbar: checkToolbar,
+  menu: checkMenu,
+  dialog: checkDialog,
+}
+const overlays: Record<string, [string, string]> = {
+  menu: ['@radix-ui/react-dropdown-menu', '2.3.3'],
+  dialog: ['@radix-ui/react-dialog', '1.3.8'],
+}
 for (const profile of profiles) {
   for (const [name, check] of Object.entries(checks)) {
     // The three slider installations with golden screenshots run separately on macOS.

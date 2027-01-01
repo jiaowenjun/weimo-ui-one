@@ -20,6 +20,8 @@ weimo-ui-one/
     toolbar.module.css
     menu.tsx
     menu.module.css
+    dialog.tsx
+    dialog.module.css
     tree.tsx
     tree.module.css
     breadcrumb.tsx
@@ -42,7 +44,7 @@ weimo-ui-one/
 
 | 位置 | 负责什么 | 不应依赖什么 |
 | --- | --- | --- |
-| `button.tsx`、`tree.tsx`、`breadcrumb.tsx`、`slider.tsx`、`switch.tsx`、`toolbar.tsx`、`menu.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
+| `button.tsx`、`tree.tsx`、`breadcrumb.tsx`、`slider.tsx`、`switch.tsx`、`toolbar.tsx`、`menu.tsx`、`dialog.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
 | `_internal/tree-state.ts` | 索引、祖先、展开决策及选择意图的纯计算 | React 运行时、DOM、菜单库、网络 |
 | `_internal/tag-actions.tsx` | 菜单原语、动作展示、焦点恢复、Portal 目标 | 树组件本身、业务权限、路由、存储 |
 | CSS Module | 组件布局、状态选择器、响应式细节 | 其他成品类名、宿主 DOM 顺序、品牌名 |
@@ -218,6 +220,14 @@ export type TagTreeProps = {
 - 普通命令在 `onSelect` 中执行。`type: 'link'` 生成原生链接，`shortcut` 只展示按键提示。`variant: 'destructive'` 标记危险操作，权限判断由应用负责。
 - `group`、`separator` 和 `sub` 表示分组、分隔线与子菜单。采用同一个 `portalContainer`。Esc 在子菜单只返回上一级，主菜单关闭后还焦触发器。点击外部可交给外部目标接管焦点。
 - `checkbox` 可用 `checked`、`defaultChecked` 及 `onCheckedChange`。连续的 `radio` 项组成一组，排序值由菜单上的 `radioGroupProps` 统一管理。选择类操作默认保持打开，`closeOnClick` 可单独改变。示例见[笔记命令](../site/examples/menu.tsx)。
+
+### 操作对话框
+
+[Dialog](../registry/weimo/dialog.tsx) 只导出 `Dialog` 和 `DialogProps`。保留居中标题、右上操作区和可选底栏。使用 `title`、`description` 与 `children` 提供内容。插槽沿用 `toolbarRightSlot`、`bottomBarLeftSlot` 与 `bottomBarRightSlot`。关闭按钮可用 `closeLabel` 命名，使用 `showCloseButton={false}` 时请提供明确的退出操作。入口不依赖工具栏、菜单或按钮成品。
+
+- 通过 `trigger` 传入支持 ref 和按钮属性的单一元素，或用 `open`、`onOpenChange` 从宿主控制。省略 `open` 时支持 `defaultOpen`。局部容器未就绪时传 `portalContainer={null}`。Radix 负责模态焦点范围和触发器回焦。没有内置触发器时尝试回到打开前的活动元素。
+- [编辑标题](../site/examples/dialog.tsx)使用内置表单。提供 `onSubmit` 时无需在内容中嵌套 form。原生约束通过后组件传入 `FormData`，同一轮请求未完成时锁定再次提交、内置关闭、Esc 和外部点击。业务拒绝应抛出异常或返回 rejected Promise。失败只展示调用方可控的提示。保存成功请求关闭，最终状态由受控宿主决定。
+- 宿主仍可通过受控状态主动关闭，包括自定义取消操作。关闭或卸载使上轮提交失效，避免旧响应关闭新打开的面板。实际网络请求的取消、写入权限和幂等性由应用负责。只需要组合布局时不传 `onSubmit`，可使用宿主自己的表单。
 
 ## 7. 后续成品沿用的边界
 

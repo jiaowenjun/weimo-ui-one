@@ -30,7 +30,16 @@ export function readRegistry(cwd: string): Registry {
     assert.match(item.name, /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/)
     assert(!names.has(item.name) && item.name !== 'registry', '重名 ' + item.name)
     assert(
-      !['row', 'menu-item', 'menu-trigger', 'tree-state', 'tag-actions', 'theme'].includes(item.name),
+      ![
+        'row',
+        'menu-item',
+        'menu-trigger',
+        'dialog-panel',
+        'dialog-close',
+        'tree-state',
+        'tag-actions',
+        'theme',
+      ].includes(item.name),
       '私有名称 ' + item.name,
     )
     names.add(item.name)

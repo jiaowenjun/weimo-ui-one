@@ -128,7 +128,7 @@
 
 ### 弹层继承规则
 
-整站品牌下默认使用文档挂载点。局部主题下，给 `TagTree` 传 `portalContainer`，内部传给 [Radix Dropdown Menu Portal](https://www.radix-ui.com/primitives/docs/components/dropdown-menu)。容器属于同一品牌区域，放在滚动面板外，避免菜单被面板裁切。弹层内容也标记 `data-wm-ui`。主题依赖 DOM 继承，打开时不复制颜色快照。
+整站品牌下默认使用文档挂载点。局部主题下，给 `TagTree`、`Menu` 或 `Dialog` 传 `portalContainer`。树与操作菜单内部传给 [Radix Dropdown Menu Portal](https://www.radix-ui.com/primitives/docs/components/dropdown-menu)。容器属于同一品牌区域，放在滚动面板外，避免菜单被面板裁切。弹层内容也标记 `data-wm-ui`。主题依赖 DOM 继承，打开时不复制颜色快照。
 
 ```tsx
 import { useState } from "react"
@@ -177,7 +177,7 @@ Chrome 和 Playwright WebKit 测得以上结果。六种组合下，焦点环与
 
 字号默认 1rem。宿主若有独立的导航字号，可在容器上设置 `--wm-tree-font-size: var(--font-size-base)`。Biji 由此沿用 15px，桌面行高保持 40px，模拟触摸目标为 44px。菜单可用宽高在 Radix 尚未计算时回退到视口内，局部主题与弹层规则不变。
 
-## 阶段 4 控件与 Core 的对照
+## 阶段 4 控件、弹层与 Core 的对照
 
 局部尺寸和时长按[原站实测](./stage-4.md)保留。品牌作用于焦点和工具栏原生按钮的按下状态。浅深色轨道沿用 Core 灰阶。文档站的磨砂色带按原版取整到 8 位 RGB，控制灰度的滑块由文档站提供。
 
@@ -186,5 +186,7 @@ Chrome 和 Playwright WebKit 测得以上结果。六种组合下，焦点环与
 | `slider` | 140 × 20px，4px 轨道、14px 滑块。拖动时直接跟手，离散值变化用 300ms ease-out | 触摸高度 44px，减少动态时取消过渡，强制颜色下使用原生滑块 |
 | `switch` | 34 × 18px，滑钮 14px，行程 16px。背景和位移均为 160ms ease，状态文字相隔 6px | 触摸目标 44 × 44px，轨道尺寸不变。减少动态时取消过渡 |
 | `toolbar` | 左中右三槽间距 8px。常规宽度下空白穿透，内容放不下时只让本栏横向滚动 | 默认原生操作和 One 按钮在粗指针下最少 44px，自定义控件自行维护命中区 |
+| `menu` | 16px 圆角、14px 背景模糊、38px 常规行，按实际弹出方向调整缩放原点。淡入 200ms、回弹 280ms、退出 130ms | 粗指针行高至少 44px，双侧空间不足时子菜单移到下方。减少透明时用实色 |
+| `dialog` | 最大宽度 560px，独立遮罩模糊 4px，面板平移 10px、缩放 0.98 到 1，进退均为 160ms ease-out | 640px 及以下贴底，留白 12px，关闭和保存按钮均为 44px。减少动态时直接切换 |
 
 浮动栏预览使用 `button` 的小号磨砂图标和按钮组。14px 背景模糊由单个按钮或整组持有。按钮的悬停色层置于图标下方并按圆形裁剪，避免覆盖图标笔画。悬停 180ms、按下放大至 1.05 倍用 150ms、材质换色 160ms。独立安装工具栏不附带按钮、图标或预览标题。

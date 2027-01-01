@@ -13,6 +13,8 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
     'row',
     'menu-item',
     'menu-trigger',
+    'dialog-panel',
+    'dialog-close',
     'tree-state',
     'tag-actions',
     'delivery-probe',

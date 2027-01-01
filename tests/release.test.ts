@@ -101,7 +101,15 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const original = sourceSnapshot(host)
     if (deployed && id === second) {
       const originalPackages = packageSnapshot(host)
-      for (const name of ['row', 'menu-item', 'menu-trigger', 'retired', 'slider-probe']) {
+      for (const name of [
+        'row',
+        'menu-item',
+        'menu-trigger',
+        'dialog-panel',
+        'dialog-close',
+        'retired',
+        'slider-probe',
+      ]) {
         await assert.rejects(shadcn(host, 'add', '@weimo/' + name, '-y'), (error: Error) => {
           const cause = error.cause
           assert(cause instanceof Error && 'stdout' in cause && 'stderr' in cause)
@@ -130,21 +138,37 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const sample = (name: string) =>
       readFileSync('site/examples/' + name + '.tsx', 'utf8').replaceAll('../../registry/', '@/parts/')
     put(host, 'src/save.tsx', sample('save'))
-    const controls = ['slider', 'switch', 'toolbar', 'menu'].filter((name) => names.includes(name))
+    const controls = ['slider', 'switch', 'toolbar', 'menu', 'dialog'].filter((name) =>
+      names.includes(name),
+    )
     for (const name of controls) put(host, 'src/' + name + '.tsx', sample(name))
     const imports = controls
       .map((name, i) => 'import { Example as Control' + i + ' } from "./' + name + '"')
       .join('\n')
+    const both = controls.includes('dialog') && controls.includes('menu')
+    const nested = both
+      ? `
+import { Dialog } from '@/parts/weimo/dialog'
+import { Menu } from '@/parts/weimo/menu'
+function Nested() {
+  return <Dialog title="分享" trigger={<button>打开分享</button>}>
+    <Menu ariaLabel="范围" items={[{key:'team',label:'团队可见'}]} />
+  </Dialog>
+}
+`
+      : ''
     const demos = controls.map((_, i) => '<Control' + i + '/>').join('')
     await bundle(
       host,
       parts,
-      imports +
+      nested +
+        imports +
         '\n' +
         'import { SaveButton } from "./save"\n' +
         sample('linked').replace('function Example()', 'function Linked()') +
         '\nfunction Example(){ return <><SaveButton/><Linked/>' +
         demos +
+        (both ? '<Nested/>' : '') +
         '</> }',
     )
     const page = await browser.newPage()
@@ -168,6 +192,26 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
       await page.getByRole('button', { name: '笔记命令' }).click()
       await page.getByRole('menuitem', { name: '编辑笔记' }).click()
       await page.getByText('正在编辑', { exact: true }).waitFor()
+    }
+    if (controls.includes('dialog')) {
+      await page.getByRole('button', { name: '编辑标题' }).click()
+      await page.getByRole('textbox', { name: '标题' }).fill('周末计划')
+      await page.getByRole('dialog').getByRole('button', { name: '保存' }).click()
+      await page.getByRole('dialog').waitFor({ state: 'detached' })
+      await page.getByText('周末计划', { exact: true }).waitFor()
+    }
+    if (both) {
+      const trigger = page.getByRole('button', { name: '打开分享' })
+      await trigger.press('Enter')
+      await page.getByRole('button', { name: '范围' }).press('ArrowDown')
+      await page.getByRole('menuitem', { name: '团队可见' }).waitFor()
+      await page.keyboard.press('Escape')
+      await page.getByRole('menu').waitFor({ state: 'detached' })
+      await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === '范围')
+      assert.equal(await page.getByRole('dialog').getAttribute('data-state'), 'open')
+      await page.keyboard.press('Escape')
+      await page.getByRole('dialog').waitFor({ state: 'detached' })
+      await page.waitForFunction(() => document.activeElement?.textContent === '打开分享')
     }
     if (controls.includes('toolbar')) {
       const favorite = page
@@ -216,6 +260,8 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
       'row',
       'menu-item',
       'menu-trigger',
+      'dialog-panel',
+      'dialog-close',
       'tag-actions',
       'tree-state',
       'theme',

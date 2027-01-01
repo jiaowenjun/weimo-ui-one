@@ -2,11 +2,11 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar` 和 `menu`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu` 和 `dialog`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
-**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3 和[阶段 4 首批控件](./docs/stage-4.md)已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
+**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3 和[阶段 4 控件与弹层](./docs/stage-4.md)已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
 
 ## 品牌主题
 
@@ -88,6 +88,14 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/menu.json
 ```
 
 [Menu](./site/examples/menu.tsx) 接收 `ariaLabel` 和 `items`。命令、链接、分组、复选、单选和子菜单都用数据描述。自带更多操作按钮，也能用 `trigger` 传入现有按钮。独立安装使用 `@radix-ui/react-dropdown-menu`，已装树或面包屑的项目可以复用相同版本。
+
+## 安装操作对话框
+
+```sh
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/dialog.json
+```
+
+[Dialog](./site/examples/dialog.tsx) 通过 `title` 命名，`trigger` 接收按钮。传入 `onSubmit` 时自带表单和保存按钮，处理函数接收 `FormData`。保存成功后请求关闭，抛出错误或 Promise 拒绝时显示 `errorMessage` 并保留输入。只依赖 `@radix-ui/react-dialog` 和宿主的 React 环境。两种弹层均可指定同一局部主题下的 `portalContainer`。
 
 ## 本地预览与验收
 
