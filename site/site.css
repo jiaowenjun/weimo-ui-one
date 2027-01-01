@@ -595,6 +595,7 @@ h2 {
   min-width: 0;
 }
 .site-viewport {
+  max-width: 100%;
   margin: auto;
   height: 387px;
   overflow: hidden;

@@ -25,3 +25,4 @@
 | [`animated-number`](../site/AnimatedNumberPage.tsx) | `AnimatedNumber` | 3 / 0 | 1 | 核对中断续滚、首帧、格式化及减少动态效果。 |
 | [`notice`](../site/NoticePage.tsx) | `Notice` | 5 / 0 | 1 | 核对到期回调、进度确认和清空内容后的退场。 |
 | [`sidebar`](../site/SidebarPage.tsx) | `Sidebar` | 3 / 0 | 1 | 核对 700px 断点、受控关闭、嵌套弹层与焦点恢复。 |
+| [`site-shell`](../site/SitePage.tsx) | `SiteShell` | 13 / 1 | 1 | 核对导航接管、标题恢复、局部主题和抽屉断点，修正视口提示及窄屏过渡溢出。 |

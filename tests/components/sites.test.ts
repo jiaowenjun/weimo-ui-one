@@ -133,3 +133,36 @@ for (const engine of [chromium, webkit]) {
     await frame.getByRole('button', { name: '切换到深色主题' }).waitFor()
   })
 }
+
+for (const engine of [chromium, webkit]) {
+  test('页面预览 · 缩至窄屏时逐帧保持在容器内 · ' + engine.name(), async (t) => {
+    const origin = await serve(t, process.cwd())
+    const browser = await engine.launch()
+    t.after(() => browser.close())
+    for (const name of ['site-shell', 'mini-site']) {
+      const page = await browser.newPage({
+        viewport: { width: 1280, height: 900 },
+        reducedMotion: 'no-preference',
+      })
+      await page.goto(origin + '/components/' + name + '/')
+      const frame = page.locator('.site-viewport')
+      await frame.waitFor()
+      assert((await frame.evaluate((el) => el.clientWidth)) > 320)
+      await page.setViewportSize({ width: 320, height: 900 })
+      const overflow = await frame.evaluate(async (el) => {
+        let excess = 0
+        do {
+          excess = Math.max(
+            excess,
+            el.clientWidth - el.parentElement!.clientWidth,
+            document.documentElement.scrollWidth - innerWidth,
+          )
+          await new Promise(requestAnimationFrame)
+        } while (el.getAnimations().length > 0)
+        return excess
+      })
+      assert.equal(overflow, 0, name)
+      await page.close()
+    }
+  })
+}

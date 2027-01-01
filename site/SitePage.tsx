@@ -1,3 +1,5 @@
+import type { SiteShellProps } from '../registry/weimo/site-shell'
+import { Api } from './Api'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
@@ -86,6 +88,50 @@ export default function SitePage({ mini = false }: { mini?: boolean }) {
           </p>
         )}
       </Examples>
+      {!mini && (
+        <Api<SiteShellProps>
+          name="SiteShell"
+          types={['SiteShellProps', 'ThemeMode', 'SiteNavigationItem', 'SiteNavigationGroup']}
+          rows={[
+            [
+              ['siteName', 'pageTitle', 'manageDocumentTitle'],
+              '站名必填。默认将浏览器标题设为“页名 - 站名”，省略页名时只显示站名。宿主管理标题时传 false。',
+            ],
+            [
+              ['navigationGroups', 'activeItemId'],
+              '分组包含 title 和 items，可另设 id。每项提供 id、label、href。用 activeItemId 标记当前链接。',
+            ],
+            [
+              ['onNavigate', 'scrollOnNavigate'],
+              '提供回调时接管普通点击，传回完整导航项并关闭抽屉。宿主负责更新选中项。默认滚至页首，传 false 可保留位置。修饰键点击保留链接行为。',
+            ],
+            [
+              ['sidebar', 'sidebarHeader'],
+              '默认导航头部显示站名，可用 sidebarHeader 替换。sidebar 可传节点或接收 { close } 的渲染函数，替换整个导航。',
+            ],
+            [
+              ['sidebarAriaLabel', 'showSidebarCloseButton'],
+              '侧栏默认名称“侧边栏”，低于 700px 转为抽屉，默认显示关闭按钮。',
+            ],
+            [
+              ['theme', 'defaultTheme', 'onThemeChange', 'showThemeToggle'],
+              '局部主题支持 system（默认）、light、dark。非受控时可设初值。提供 theme 后由宿主回写回调中的新主题。默认显示切换按钮。',
+            ],
+            [
+              ['topBarLeading', 'topBarCenter', 'topBarActions'],
+              '分别设置顶栏前部、中间和操作区的内容。',
+            ],
+            [
+              ['topBarIslandYield'],
+              '默认关闭。启用后，在居中通知标记 data-visible 为 true 时让与它重叠的两侧操作避让。',
+            ],
+            [
+              ['children', 'mainClassName', 'contentClassName', 'contentProps'],
+              '传入正文，分别设置 main 和内容容器的类名。contentProps 接收内容容器的其他 div 属性。',
+            ],
+          ]}
+        />
+      )}
     </>
   )
 }

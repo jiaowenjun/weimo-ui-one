@@ -28,7 +28,7 @@ export default function Example() {
       </section>
       <section>
         <h2>视口驱动响应式</h2>
-        <p>拖动下方滑块。宽度低于 700px 时，左上角的按钮可以打开抽屉。</p>
+        <p>调整视口宽度。低于 700px 时，左上角的按钮可以打开抽屉。</p>
       </section>
       <section>
         <h2>跨断点保留状态</h2>
