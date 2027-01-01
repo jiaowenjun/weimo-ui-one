@@ -52,19 +52,31 @@ export async function checkSidebar(page: Page, touch: boolean) {
       await waitOpen()
       // A positive scrollTop can be just the first frame of a native fling. Starting
       // the next stroke then can make Chromium consume it to stop the scroll.
-      await panel.evaluate((el) => {
+      const moves = await panel.evaluateHandle((el) => {
+        const prevented: boolean[] = []
+        const listeners = new AbortController()
+        el.addEventListener('touchmove', (event) => prevented.push(event.defaultPrevented), {
+          signal: listeners.signal,
+          passive: true,
+        })
         el.addEventListener('scrollend', () => el.setAttribute('data-scrolled', ''), {
           once: true,
         })
+        return { prevented, listeners }
       })
-      await finger('touchStart', 235, 440)
-      await finger('touchMove', 232, 375)
-      await finger('touchMove', 229, 230)
-      await finger('touchEnd', 0, 0)
+      // Sample a steady 210px stroke so the browser needn't extrapolate a fling
+      // from two uneven CDP dispatch intervals on a busy runner.
+      const scrollStart = Date.now() / 1000
+      await finger('touchStart', 235, 440, scrollStart)
+      for (let i = 1; i <= 6; i++)
+        await finger('touchMove', 235 - i, 440 - 35 * i, scrollStart + i * 0.03)
+      await finger('touchEnd', 0, 0, scrollStart + 0.19)
       await page.waitForFunction(() => document.querySelector('aside')!.scrollTop > 0)
       await page.locator('aside[data-scrolled]').waitFor()
       const afterScroll = await panel.evaluate((el) => el.scrollTop)
       assert(afterScroll > 0)
+      const scroll = await moves.evaluate((log) => log.prevented.splice(0))
+      assert(scroll.length && !scroll.some(Boolean), '纵向滚动应交给浏览器')
       assert.equal(await count(), 1)
       await finger('touchStart', 255, 410)
       await finger('touchMove', 200, 410)
@@ -73,6 +85,12 @@ export async function checkSidebar(page: Page, touch: boolean) {
       await finger('touchEnd', 0, 0)
       await waitClosed()
       assert.equal(await count(), 2)
+      const swipe = await moves.evaluate((log) => {
+        log.listeners.abort()
+        return log.prevented
+      })
+      await moves.dispose()
+      assert(swipe[0], '首次横向移动应由抽屉处理，避免惯性手势截获下一次点击')
       await trigger.and(page.locator(':focus')).waitFor()
       const tap = await page.evaluateHandle(() => {
         const events: string[] = []

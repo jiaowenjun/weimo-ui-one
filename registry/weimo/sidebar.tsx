@@ -127,6 +127,16 @@ function observeSwipe(dialog: HTMLDialogElement, dismiss: () => void) {
     { signal },
   )
   dialog.addEventListener(
+    'touchmove',
+    (event) => {
+      // Claim only a committed left swipe. A native fling can swallow the next tap
+      // even after the dialog has closed and focus has returned to the trigger.
+      if (dragging && start?.pointerType === 'touch' && event.touches.length === 1 && event.cancelable)
+        event.preventDefault()
+    },
+    { signal, capture: true, passive: false },
+  )
+  dialog.addEventListener(
     'pointerup',
     (event) => {
       if (outside?.pointerId === event.pointerId) {
