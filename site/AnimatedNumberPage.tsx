@@ -4,7 +4,7 @@ import { Button } from '../registry/weimo/button'
 import { Switch } from '../registry/weimo/switch'
 import { AnimatedNumber } from '../registry/weimo/animated-number'
 import { Examples } from './Examples'
-import { Example } from './examples/animated-number'
+import Example from './examples/animated-number'
 import source from './examples/animated-number.tsx?raw'
 
 function clamp(value: number) {

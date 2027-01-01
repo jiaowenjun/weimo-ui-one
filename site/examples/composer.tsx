@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Button } from '../../registry/weimo/button'
 import { Composer } from '../../registry/weimo/composer'
-export function Example() {
+export default function Example() {
   const [entries, setEntries] = useState<string[]>([])
   const [active, setActive] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)

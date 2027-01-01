@@ -1,5 +1,5 @@
 import { Examples } from './Examples'
-import { Example } from './examples/image-cutout'
+import Example from './examples/image-cutout'
 import source from './examples/image-cutout.tsx?raw'
 
 export default function ImageCutoutPage() {

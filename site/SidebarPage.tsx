@@ -4,7 +4,7 @@ import { Sidebar } from '../registry/weimo/sidebar'
 import { Button } from '../registry/weimo/button'
 import { Preview } from './Preview'
 import { Examples } from './Examples'
-import { Example } from './examples/sidebar'
+import Example from './examples/sidebar'
 import source from './examples/sidebar.tsx?raw'
 
 export default function SidebarPage() {

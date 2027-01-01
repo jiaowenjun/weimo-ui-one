@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Sidebar } from '../../registry/weimo/sidebar'
 
-export function Example() {
+export default function Example() {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   return (

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Notice } from '../../registry/weimo/notice'
 
-export function Example() {
+export default function Example() {
   const [failed, setFailed] = useState(false)
   return (
     <div>

@@ -1,5 +1,5 @@
 import { Examples } from './Examples'
-import { Example } from './examples/composer'
+import Example from './examples/composer'
 import source from './examples/composer.tsx?raw'
 
 export default function ComposerPage() {

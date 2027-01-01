@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatedNumber } from '../../registry/weimo/animated-number'
-export function Example() {
+export default function Example() {
   const [value, setValue] = useState(-12.5)
   return (
     <div>

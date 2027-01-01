@@ -13,7 +13,7 @@ const notes: readonly TagNode[] = [
   { tag: '未标签', menuEnabled: false, itemCount: 1 },
 ]
 
-export function Example({
+export default function Example({
   initialNodes = notes,
   initialTag = '写作/日记',
   initialExpanded = [],

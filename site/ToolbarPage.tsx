@@ -5,7 +5,7 @@ import { GlassLabel } from '../registry/weimo/glass-label'
 import { Toolbar } from '../registry/weimo/toolbar'
 import { Preview } from './Preview'
 import { Examples } from './Examples'
-import { Example } from './examples/toolbar'
+import Example from './examples/toolbar'
 import source from './examples/toolbar.tsx?raw'
 
 const icon = { variant: 'glass', shape: 'icon', size: 'sm' } as const

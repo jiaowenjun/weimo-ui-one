@@ -1,8 +1,8 @@
 import { Examples } from './Examples'
 import { TagCard, TagPreview } from './TagPreview'
-import { Example as Facets } from './examples/facets'
+import Facets from './examples/facets'
 import facets from './examples/facets.tsx?raw'
-import { Example as Notes } from './examples/notes'
+import Notes from './examples/notes'
 import notes from './examples/notes.tsx?raw'
 import linked from './examples/linked.tsx?raw'
 

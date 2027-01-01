@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Button } from '../registry/weimo/button'
 import { Dialog } from '../registry/weimo/dialog'
 import { Examples } from './Examples'
-import { Example } from './examples/dialog'
+import Example from './examples/dialog'
 import source from './examples/dialog.tsx?raw'
 
 export default function DialogPage() {

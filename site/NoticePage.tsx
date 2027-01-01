@@ -5,7 +5,7 @@ import { GlassLabel } from '../registry/weimo/glass-label'
 import { Notice } from '../registry/weimo/notice'
 import { Examples } from './Examples'
 import { Preview } from './Preview'
-import { Example } from './examples/notice'
+import Example from './examples/notice'
 import source from './examples/notice.tsx?raw'
 
 const samples = [

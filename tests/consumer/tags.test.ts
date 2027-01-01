@@ -87,7 +87,7 @@ for (const profile of profiles) {
         await bundle(
           host,
           parts,
-          'import {SaveButton} from "./save"\n' +
+          'import SaveButton from "./save"\n' +
             sample.replace('function Example()', 'function TreeDemo()') +
             '\nfunction Example(){return <><SaveButton/><TreeDemo/></>}',
         )

@@ -28,9 +28,8 @@ export function Examples({
   const sample = samples.find((item) => item.name === selected) ?? samples[0]
   const [reset, setReset] = useState(0)
   const [alias, setAlias] = useState('@/components')
-  const source = sample.source
-    .replaceAll('../../registry/weimo/', alias.trim().replace(/\/+$/, '') + '/weimo/')
-    .trim()
+  const directory = alias.trim().replace(/\/+$/, '') || '@/components'
+  const source = sample.source.replaceAll('../../registry/weimo/', () => directory + '/weimo/').trim()
   return (
     <details className="surface install" id="examples" ref={examples}>
       <summary>使用示例</summary>

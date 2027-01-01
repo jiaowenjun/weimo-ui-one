@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Slider } from '../registry/weimo/slider'
 import { Examples } from './Examples'
-import { Example } from './examples/slider'
+import Example from './examples/slider'
 import source from './examples/slider.tsx?raw'
 
 export default function SliderPage() {

@@ -91,6 +91,7 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
   for (const name of ['文字', '图标', '胶囊']) {
     await button(name).click()
     const snippet = await code.innerText()
+    assert.match(snippet, /^export default function /m)
     assert.match(snippet, /from '@\/parts\/weimo\/button'/)
     await copy('复制代码', snippet)
   }

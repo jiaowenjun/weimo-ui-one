@@ -5,7 +5,7 @@ import { Menu } from '../registry/weimo/menu'
 import { Button } from '../registry/weimo/button'
 import { Switch } from '../registry/weimo/switch'
 import { Examples } from './Examples'
-import { Example } from './examples/card'
+import Example from './examples/card'
 import source from './examples/card.tsx?raw'
 
 export default function CardPage() {

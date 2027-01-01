@@ -1,5 +1,5 @@
 import { Examples } from './Examples'
-import { Example } from './examples/image-uploader'
+import Example from './examples/image-uploader'
 import source from './examples/image-uploader.tsx?raw'
 
 export default function ImageUploaderPage() {

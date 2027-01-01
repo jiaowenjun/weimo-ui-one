@@ -13,6 +13,6 @@ const note: WdfDocument = {
     ],
   },
 }
-export function Example() {
+export default function Example() {
   return <DocumentCard title="阅读札记" defaultValue={note} editorProps={{ placeholder: '写点什么…' }} />
 }

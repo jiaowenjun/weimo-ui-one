@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../registry/weimo/button'
 
-export function SaveButton() {
+export default function SaveButton() {
   const [saved, setSaved] = useState(false)
 
   return (

@@ -5,7 +5,7 @@ import { TagBreadcrumb } from '../../registry/weimo/breadcrumb'
 export const initialTag = '写作'
 const nodes = noteTags()
 
-export function Example() {
+export default function Example() {
   const [tag, setTag] = useState(initialTag)
   return (
     <div>

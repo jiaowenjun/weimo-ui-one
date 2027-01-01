@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Switch } from '../../registry/weimo/switch'
 
-export function Example() {
+export default function Example() {
   const [enabled, setEnabled] = useState(true)
   return (
     <Switch

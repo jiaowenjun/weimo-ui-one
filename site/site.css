@@ -646,3 +646,42 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+.packages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.api-types,
+.api-fields dt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  overflow-wrap: anywhere;
+}
+.api-fields {
+  margin: 0;
+  line-height: 1.6;
+}
+.api-fields > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 4px 16px;
+  padding-block: 10px;
+  border-top: 1px solid var(--stroke);
+}
+.api-fields dt {
+  align-content: start;
+}
+.api-fields dd {
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .api-fields > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,7 +1,7 @@
 import { GlassLabel } from '../registry/weimo/glass-label'
 import { Examples } from './Examples'
 import { Preview } from './Preview'
-import { Example } from './examples/glass-label'
+import Example from './examples/glass-label'
 import source from './examples/glass-label.tsx?raw'
 export default function GlassLabelPage({ dark }: { dark: boolean }) {
   return (

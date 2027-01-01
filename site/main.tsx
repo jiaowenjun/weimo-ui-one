@@ -168,7 +168,7 @@ function App() {
         </header>
         {selected ? (
           <>
-            <Install name={selected.name} />
+            <Install item={selected} />
             <Suspense fallback={<p role="status">正在加载示例…</p>}>
               {selected.name === 'button' && <ButtonPage dark={dark} />}
               {selected.name === 'tree' && <TreePage />}

@@ -14,6 +14,6 @@ const sampleGeometry = `data:image/svg+xml;utf8,${encodeURIComponent(`
   </svg>
 `)}`
 
-export function Example() {
+export default function Example() {
   return <ImageCutout alt="几何图透明化结果" src={sampleGeometry} />
 }

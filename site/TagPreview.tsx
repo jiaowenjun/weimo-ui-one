@@ -1,7 +1,7 @@
 import { useState, type ComponentType } from 'react'
 import { CalendarDays, Folder, Hash, RotateCcw } from 'lucide-react'
 import { TagBreadcrumb } from '../registry/weimo/breadcrumb'
-import { Example as Notes } from './examples/notes'
+import Notes from './examples/notes'
 import { initialTag, noteTags } from './examples/linked'
 
 const nodes = noteTags(<Folder />, <CalendarDays />)

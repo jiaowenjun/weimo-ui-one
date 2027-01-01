@@ -1,5 +1,5 @@
 import { Examples } from './Examples'
-import { Example } from './examples/document-card'
+import Example from './examples/document-card'
 import source from './examples/document-card.tsx?raw'
 export default function DocumentCardPage() {
   return (

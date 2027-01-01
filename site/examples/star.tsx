@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../registry/weimo/button'
 
-export function StarButton() {
+export default function StarButton() {
   const [starred, setStarred] = useState(false)
 
   return (

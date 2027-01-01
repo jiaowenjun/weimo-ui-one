@@ -1,7 +1,7 @@
 import { Button } from '../../registry/weimo/button'
 import { MiniSite } from '../../registry/weimo/mini-site'
 
-export function Example() {
+export default function Example() {
   return (
     <MiniSite
       siteName="weimo-ui-template"

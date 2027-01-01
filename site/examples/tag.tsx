@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../registry/weimo/button'
 
-export function TagButton() {
+export default function TagButton() {
   const [visible, setVisible] = useState(true)
   const [selected, setSelected] = useState(false)
 

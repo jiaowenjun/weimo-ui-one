@@ -1,6 +1,6 @@
 import { GlassLabel } from '../../registry/weimo/glass-label'
 
-export function Example() {
+export default function Example() {
   return (
     <div
       style={{ background: 'linear-gradient(120deg, #22324d, #66568b)', padding: 20, borderRadius: 16 }}

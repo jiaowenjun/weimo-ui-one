@@ -1,7 +1,7 @@
 import { Examples } from './Examples'
-import { Example } from './examples/switch'
+import Example from './examples/switch'
 import source from './examples/switch.tsx?raw'
-import { Example as Form } from './examples/switch-form'
+import Form from './examples/switch-form'
 import form from './examples/switch-form.tsx?raw'
 
 export default function SwitchPage() {

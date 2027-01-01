@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Dialog } from '../../registry/weimo/dialog'
 
-export function Example() {
+export default function Example() {
   const [title, setTitle] = useState('新笔记')
   return (
     <div>

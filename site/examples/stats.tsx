@@ -1,6 +1,6 @@
 import { Stats } from '../../registry/weimo/stats'
 
-export function Example({
+export default function Example({
   notes = 128,
   words = 12345,
   days = 36,

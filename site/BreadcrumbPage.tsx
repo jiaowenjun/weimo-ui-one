@@ -1,8 +1,8 @@
 import { Examples } from './Examples'
 import { TagCard, TagPreview } from './TagPreview'
-import { Example as Path } from './examples/path'
+import Path from './examples/path'
 import path from './examples/path.tsx?raw'
-import { Example as Levels } from './examples/levels'
+import Levels from './examples/levels'
 import levels from './examples/levels.tsx?raw'
 import linked from './examples/linked.tsx?raw'
 

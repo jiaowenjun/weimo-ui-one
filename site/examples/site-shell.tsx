@@ -6,7 +6,7 @@ const items = [
   { id: 'components', label: '组件', href: '#components' },
   { id: 'tokens', label: '设计令牌', href: '#tokens' },
 ]
-export function Example() {
+export default function Example() {
   const [page, setPage] = useState(items[0]!)
   return (
     <SiteShell

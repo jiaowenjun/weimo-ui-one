@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Toolbar } from '../../registry/weimo/toolbar'
 
-export function Example() {
+export default function Example() {
   const [page, setPage] = useState(1)
   const [favorites, setFavorites] = useState<number[]>([])
   const saved = favorites.includes(page)

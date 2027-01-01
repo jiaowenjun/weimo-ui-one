@@ -6,7 +6,7 @@ const items = [
   { tag: 'book/year/2020/fiction', label: '小说' },
 ]
 
-export function Example() {
+export default function Example() {
   const [tag, setTag] = useState('book/year/2020/fiction')
   const end = items.findIndex((item) => item.tag === tag)
   return (

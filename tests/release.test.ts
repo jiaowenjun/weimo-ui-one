@@ -197,9 +197,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
       'dialog',
     ].filter((name) => names.includes(name))
     for (const name of controls) put(host, 'src/' + name + '.tsx', sample(name))
-    const imports = controls
-      .map((name, i) => 'import { Example as Control' + i + ' } from "./' + name + '"')
-      .join('\n')
+    const imports = controls.map((name, i) => 'import Control' + i + ' from "./' + name + '"').join('\n')
     const both = controls.includes('dialog') && controls.includes('menu')
     const nested = both
       ? `
@@ -235,7 +233,7 @@ function NestedDrawer(){
         drawerDemo +
         imports +
         '\n' +
-        'import { SaveButton } from "./save"\n' +
+        'import SaveButton from "./save"\n' +
         sample('linked').replace('function Example()', 'function Linked()') +
         '\nfunction Example(){ return <><SaveButton/><Linked/>' +
         demos +

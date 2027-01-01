@@ -1,5 +1,5 @@
 import { Examples } from './Examples'
-import { Example } from './examples/document-view'
+import Example from './examples/document-view'
 import source from './examples/document-view.tsx?raw'
 
 export default function DocumentViewPage() {

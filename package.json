@@ -16,6 +16,7 @@
     "snapshot": "node scripts/snapshot.ts",
     "check:registry": "node scripts/build-registry.ts --check",
     "build": "pnpm typecheck && vite build && pnpm build:registry",
+    "test:examples": "node --test tests/examples.test.ts",
     "test:registry": "node --test tests/registry.test.ts",
     "test:site": "node --test --test-concurrency=1 tests/theme.test.mjs tests/site.test.ts tests/components/button.test.ts tests/components/toolbar.test.ts tests/components/overlays.test.ts tests/components/display.test.ts tests/components/sidebar.test.ts tests/components/sites.test.ts tests/components/statistics.test.ts tests/components/images.test.ts tests/components/documents.test.ts tests/components/tree-state.test.ts tests/components/tags.test.ts",
     "test:migration": "node --test tests/migration/*.test.ts",

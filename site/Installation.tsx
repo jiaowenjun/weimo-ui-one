@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type catalog from '../registry.json'
 import { devDependencies } from '../package.json'
 
 const registry = location.origin + (import.meta.env.WEIMO_REGISTRY_PATH ?? '/r/')
@@ -35,7 +36,8 @@ export function Code({ label, source }: { label: string; source: string }) {
   )
 }
 
-export function Install({ name }: { name: string }) {
+export function Install({ item }: { item: (typeof catalog.items)[number] }) {
+  const { name, dependencies = [] } = item
   const command = 'npx shadcn@' + devDependencies.shadcn + ' add ' + registry + name + '.json'
   return (
     <details className="surface install">
@@ -55,7 +57,21 @@ export function Install({ name }: { name: string }) {
           默认导入路径 <code>@/components/weimo/{name}</code>
         </p>
         <p>
-          本地预览期间请保持本站运行。自定义目录沿用项目的 <code>aliases.components</code>。
+          写入 {item.files.length} 个文件，包含共享文件。
+          {dependencies.length ? 'CLI 会处理以下直接依赖。' : '无需额外运行依赖。'}
+        </p>
+        {dependencies.length > 0 && (
+          <ul className="packages" aria-label="直接依赖">
+            {dependencies.map((dependency) => (
+              <li key={dependency}>
+                <code>{dependency}</code>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p>
+          自定义目录沿用 <code>aliases.components</code>。已有同名文件时，先在命令末尾添加{' '}
+          <code>--dry-run</code> 预览差异，再决定如何合并。
         </p>
       </div>
     </details>

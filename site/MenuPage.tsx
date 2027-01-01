@@ -3,7 +3,7 @@ import { Archive, Copy, Edit3, Ellipsis, Trash2 } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
 import { Menu } from '../registry/weimo/menu'
 import { Examples } from './Examples'
-import { Example } from './examples/menu'
+import Example from './examples/menu'
 import source from './examples/menu.tsx?raw'
 
 export default function MenuPage() {

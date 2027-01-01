@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Menu } from '../../registry/weimo/menu'
 
-export function Example() {
+export default function Example() {
   const [status, setStatus] = useState('草稿')
   const [pinned, setPinned] = useState(false)
   return (

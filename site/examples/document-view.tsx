@@ -54,6 +54,6 @@ const content = {
     ],
   },
 } satisfies WdfDocument
-export function Example() {
+export default function Example() {
   return <DocumentView aria-label="文档阅读示例" content={content} />
 }

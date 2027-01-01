@@ -20,7 +20,7 @@ const facets = [
   },
 ]
 
-export function Example() {
+export default function Example() {
   const [filter, setFilter] = useState<string | null>(null)
   return (
     <div>

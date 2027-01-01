@@ -1,5 +1,5 @@
 import { Examples } from './Examples'
-import { Example } from './examples/heatmap'
+import Example from './examples/heatmap'
 import source from './examples/heatmap.tsx?raw'
 
 export default function HeatmapPage() {

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Slider } from '../../registry/weimo/slider'
 
-export function Example() {
+export default function Example() {
   const [value, setValue] = useState(1)
   return (
     <div>

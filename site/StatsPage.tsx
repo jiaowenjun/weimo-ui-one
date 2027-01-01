@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
 import { Examples } from './Examples'
-import { Example } from './examples/stats'
+import Example from './examples/stats'
 import source from './examples/stats.tsx?raw'
 
 export default function StatsPage() {
