@@ -1,6 +1,6 @@
 # 阶段 6 · Douban Web 退出旧 UI 依赖
 
-[阶段 6 整体验收](./stage-6-acceptance.md) · [Biji Web 的双路径验收和回退](./stage-6-biji.md)
+[最新升级与回退](#douban-升级到-preview7) · [阶段 6 整体验收](./stage-6-acceptance.md) · [Biji Web 的双路径验收和回退](./stage-6-biji.md)
 
 2027-01-01。One 的 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53121814595) 在 `5c6bac5` 五项全过后，从 Douban 的 `5a68873` 新建同级工作树 `../weimo-douban-one`。迁移限于 `frontend/web`。本地分支 `migration/one-stage6` 的应用代码为 `22b7a55`，交接说明为 `aca3274`。原应用主线、阶段 3 的 `trial/one-stage3` 和生产环境保留。
 
@@ -33,7 +33,7 @@
 - 原生抽屉位于浏览器顶层，挂在 body 的内层弹窗能显示但收不到指针。由宿主的 `use-dialog-container.ts` 跟踪打开的抽屉，将内层弹窗挂到其中，回到宽屏时恢复正常挂载。验证真实点击、模拟触摸、两次 Esc 分别回到内外触发器，另测开着弹窗跨断点返回、清除 ID 和返回主页。
 - 两个引擎的桌面欢迎页整页截图均与原版逐像素一致。桌面按钮高 34px，选中行 214 × 40px、8px 圆角、中性底色、无左边框和阴影。触摸模式沿用 One 的 44px 点击区，按钮和树行原高分别为 34 与 40px。首张卡片、统计和热力图的边界与原版相同。折叠动画通过浏览器实际动画参数与临时节点移除检查，截图只用于静态对照。
 - 直接运行依赖从 12 项减至 8 项。旧 UI 导入、旧全局样式覆盖、五个旧包和 Base UI 已从 Web 的源码引用和锁文件中退出。Lucide 锁定版本由 1.63.0 变为 1.98.0，新增 Radix Dialog 和 Dropdown Menu，详见[迁移基准](./migration-baseline.md#阶段-6-douban-web)。
-- 最终 `pnpm lint` 退出码为 0，仍有 11 条警告，来自交付源码中的 React Hook 依赖、ref 读取、effect 更新、可变引用和组件导出。未关闭规则或在宿主修改分发文件。后续 One `d0ad7e8` 已调整源头实现。[隔离升级复验](./stage-6-acceptance.md#用当前-one-复装)中警告清零，交接分支仍锁定 `preview.3`。
+- 最终 `pnpm lint` 退出码为 0，仍有 11 条警告，来自交付源码中的 React Hook 依赖、ref 读取、effect 更新、可变引用和组件导出。未关闭规则或在宿主修改分发文件。后续 One `d0ad7e8` 已调整源头实现。[隔离升级复验](./stage-6-acceptance.md#用当前-one-复装)中警告清零，此处记录的是 `aca3274`。后续[升级到 preview.7](#douban-升级到-preview7)已消除警告。
 
 ## 生产构建与网络
 
@@ -77,7 +77,7 @@ pnpm dlx shadcn@4.24.1 add "$item"
 
 **恢复验证**　在额外的干净工作树中按 `22b7a55 → 5a68873 → 22b7a55` 切换。每次冻结安装、构建、18 项测试与 lint 均通过。旧版与原始对照目录、新版与首次迁移目录分别执行 `diff -qr`，两次都没有差异。再用只克隆原 main 的新仓库导入下述备份，构建结果仍与迁移版逐字节一致。完整浏览器验收直接使用回退的旧版和从备份重建的新版。
 
-**换机**　应用提交不随 One 下载。当前机器的增量备份位于 One 根目录下的 `test-results/stage-6/douban.bundle`，不纳入版本控制。换机前单独保存此文件及本地 One 验收提交。在新机器的 One 根目录放回备份，确认同级 Douban 已有基准 `5a68873` 且目标分支尚不存在，再执行以下命令。
+**恢复首次交接版**　以下命令针对 `aca3274`，新版使用[升级后的备份](#回退与备份)。应用提交不随 One 下载。当前机器的增量备份位于 One 根目录下的 `test-results/stage-6/douban.bundle`，不纳入版本控制。换机前单独保存此文件及本地 One 验收提交。在新机器的 One 根目录放回备份，确认同级 Douban 已有基准 `5a68873` 且目标分支尚不存在，再执行以下命令。
 
 ```sh
 bundle="$PWD/test-results/stage-6/douban.bundle"
@@ -102,3 +102,44 @@ review="$(mktemp -d)"
 ```
 
 [对照脚本](../scripts/trials/douban-compare.ts) 为每个场景创建独立目录，写入截图和 JSON。重复运行换用新的记录目录。记录检查完毕后，可通过 `git -C ../weimo-douban worktree remove "$review/old"` 和 `git -C ../weimo-douban worktree remove "$review/one"` 清理这两份临时检出。保留正式迁移工作树和备份。
+
+## Douban 升级到 preview.7
+
+2027-01-01，Douban 本地 `migration/one-stage6` 从 `aca3274` 升级至 `8570ab9`。撤回这次升级使用 `aca3274`，返回旧 UI 使用 `5a68873`。两款应用主线与 Biji 迁移分支保持原状。
+
+### 来源与焦点回归
+
+One 推送 `09014ea` 后，[GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53136795526) 五项任务、179 项测试全部通过。该提交只改文档，重新构建的 23 个公开条目和索引与归档的 `0.1.0-preview.6` 一致。随后本机升级验证发现一处回焦回归。以下修复和应用验收在本机完成，远端结果只覆盖 `09014ea`。
+
+在 699 × 390 的 WebKit 窗口用指针打开侧栏，按 Escape 关闭。开启减少动态效果时，`preview.3` 四次均回到打开按钮，`preview.6` 四次均失焦。普通动画下快速关闭也能复现。按钮的命令式引用曾在每次重新渲染时清空，而无退场过渡的抽屉会在同次布局阶段恢复焦点，此时还取不到触发器。
+
+[按钮](../registry/weimo/button.tsx)在 One `a835ab5` 改为直接转发原生引用，磨砂模式用稳定的回调绑定节点与清理函数。[回归测试](../tests/components/sites.test.ts)覆盖触发器未获焦且没有退场动画的情况，Chromium、WebKit 在修复前均失败，修复后均通过。真实 Douban 页面复验两个引擎、两种动态效果偏好，共 16 次快速或等待后关闭，均恢复焦点。
+
+One 另用本地工作副本复验格式、类型、构建和产物校验。Registry 30 项、组件和站点 66 项、迁移 6 项、消费者 30 项、升级 1 项、版本化交付与回退 2 项，加上 7 个受影响入口各两种预设，共 149 项通过。预设复验覆盖 button、site-shell、mini-site、image-viewer、image-uploader、document-card、composer。其他预设未在修复后重跑。
+
+### 安装与验收
+
+- 从干净的 `a835ab5` 生成并校验 `0.1.0-preview.7`。重新检出 `aca3274`，确认 38 个交付文件与 `preview.3` 完全一致后，按[迁移清单](#逐项验收与提交)的 12 个成品用官方 shadcn 4.24.1 组合安装。对照 `--dry-run` 和 `--diff`，仅对已核实无本地改动的隔离副本执行 `--overwrite`。重复普通安装未增加差异。另在临时副本给按钮与共享站点文件加入定制，两处均可预览差异，预览后内容保持不变。
+- 交付文件与 `preview.7` 逐字节匹配。只更新 button、dialog、heatmap、tree、sidebar、mini-site、site-shell 和共享的 `_internal/site.tsx`。宿主逻辑、样式、配置、依赖与锁文件未变。Oxlint 1.90.0 仍检查 56 个文件、116 条规则，警告 11 → 0。`pnpm exec oxlint --deny-warnings`、peer 检查、18 项应用测试、类型检查及 Vite 生产构建均通过。
+- 使用上文的生产构建对照脚本，分别对 `aca3274` 和 `8570ab9` 执行完整流程，共两套各 52 份报告、156 张截图。直接比较两版中相同的 32 份 One 页面报告，20 组常规操作与 12 组额外操作的业务请求、关键布局、动画参数一致。复查下载链接、受控分面、评分、嵌套弹窗回焦、CSV、分页失败重试与同步通知。触控行高 44px，中性底色且无左侧色条。另测热力图悬停、键盘提示与触摸，跨断点时保留分面展开状态，内层滚动区仍按原行为回到顶部。
+- 两版直接对照的 104 张截图中有 99 张一致，差异在 Chromium 的分面与登录框。等待字体就绪、有限动画结束并再等 1 秒，重新截取欢迎按钮、登录框及分面，12 张中 11 张一致，剩余一张仅登录框边缘 5 个像素相差 1 级 RGB。
+- 实际加载的 JS gzip 从 181,759 增至 182,180 字节，CSS 均为 12,003 字节。合计 194,183 字节，比升级前多 421 字节，比迁移前少 25,350 字节。JS 和 CSS 仍各两次请求。桌面新建浏览器上下文，两版交替各跑 8 次。欢迎页下载链接可聚焦的中位时间在 Chromium 为 98 → 107ms，WebKit 为 120 → 122ms。点击体验网页版到登录输入框可见分别为 99 → 101ms 和 68 → 70ms。仅为并行测试期间的本机样本，业务 API 为固定响应。
+
+如需重建安装源，先按[换机指南](./progress.md#阶段-6-交接)恢复 One 的本地提交。在 One 根目录执行以下命令，不在旧归档上覆盖写入。
+
+```sh
+work="$(mktemp -d)"
+git worktree add --detach "$work/one" a835ab5
+(
+  cd "$work/one" &&
+  pnpm install --frozen-lockfile &&
+  pnpm snapshot 0.1.0-preview.7 "$work/archive" &&
+  pnpm snapshot 0.1.0-preview.7 "$work/archive" --check
+)
+```
+
+### 回退与备份
+
+在只有 `5a68873` 前置历史的新仓库导入新版增量备份，按 `8570ab9 → aca3274 → 5a68873 → 8570ab9` 切换。每次按对应锁文件冻结安装，执行测试、lint 和构建。四次 `dist` 分别与对应版本的留样逐字节一致。回退恢复完整应用和锁文件，旧版本仍有其原始 lint 结果。
+
+旧的 `douban.bundle` 保留。要恢复本次升级，按上文恢复步骤将文件名换成 `douban-preview7.bundle`，并排复验时将 `aca3274` 换成 `8570ab9`。新版备份 SHA-256 为 `0d8f751ac99c447b9dababd7a2b5d6f7a2a802b8aa63fe6f12b2cfda75c84a7b`。One 的修复也需单独转移，见[换机指南](./progress.md#阶段-6-交接)。快照、终端日志、截图与请求报告保存在本机 `test-results/stage-6/douban-preview7/`，不纳入版本控制。

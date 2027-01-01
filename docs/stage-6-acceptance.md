@@ -2,6 +2,8 @@
 
 2027-01-01，One `3b9173f`、Douban Web 和 Biji Web 通过阶段 6 验收。两款应用的迁移代码和备份仍只保存在本机，未合并到应用主线。未公开发布 Registry，也未部署生产站点。实际后端、线上缓存、真机、桌面壳和读屏体验仍需在上线前验证。
 
+本页保留首次整体验收时的版本和实测结果。Douban 后续已从 `aca3274` 升至 `8570ab9`，见[升级记录与新备份](./stage-6.md#douban-升级到-preview7)。
+
 ## One 交付验证
 
 从 `78cbd26` 向 GitHub `main` 推送了 [Registry 修复](https://github.com/jiaowenjun/weimo-ui-one/commit/d0ad7e85b1125a5dcc2da398d241dc52c2a198d5)、[Biji 对照脚本](https://github.com/jiaowenjun/weimo-ui-one/commit/e1eaac46c0a2871f4b8fbf7a3ee8adc2556a9060) 和[迁移记录](https://github.com/jiaowenjun/weimo-ui-one/commit/3b9173f8b76b91a1acc60b25c56940c84c890db3)。[GitHub Actions 53134994519](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53134994519) 的五项任务一次通过。按各测试进程的结果汇总，共 179 项通过，零跳过。应用分支未上传，下文的真实应用验收在本机执行。
