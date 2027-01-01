@@ -1,3 +1,5 @@
+import type { AnimatedNumberProps } from '../registry/weimo/animated-number'
+import { Api } from './Api'
 import { useState, useEffect } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
@@ -72,6 +74,23 @@ export default function AnimatedNumberPage() {
           时，从当前帧继续，减少动态时直接显示目标值。
         </p>
       </Examples>
+      <Api<AnimatedNumberProps>
+        name="AnimatedNumber"
+        types={['AnimatedNumberProps']}
+        rows={[
+          [['value'], '必填目标数字。更新时从当前显示进度继续过渡，减少动态效果时直接显示目标值。'],
+          [
+            ['duration', 'easing'],
+            '默认 1000 毫秒，使用三次方缓出。可传接收进度并返回数值的缓动函数。非正或非有限时长直接到达目标。',
+          ],
+          [
+            ['format'],
+            '接收动画中的数值并返回字符串，默认用 Math.round 取整。显示小数或单位时提供格式函数。',
+          ],
+          [['animateOnMount'], '默认 false，首次直接显示目标值。设为 true 时从 0 开始。'],
+          [['className', 'ref'], '传给外层 span。显示内容由 value 和 format 生成。'],
+        ]}
+      />
     </>
   )
 }
