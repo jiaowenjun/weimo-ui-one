@@ -119,22 +119,16 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       assert(dependencies(host)[dialog])
       assert.deepEqual(dependencies(host), { ...deps, [dialog]: dependencies(host)[dialog] })
       const installed = packageSnapshot(host)
-      const beforeCard = sourceSnapshot(host)
-      await add('card')
-      checkInstallation(host, process.cwd(), parts, beforeCard, 'card')
-      assert.equal(sourceSnapshot(host).size - beforeCard.size, 2)
-      assert.deepEqual(packageSnapshot(host), installed)
-      const beforeGlassLabel = sourceSnapshot(host)
-      await add('glass-label')
-      checkInstallation(host, process.cwd(), parts, beforeGlassLabel, 'glass-label')
-      assert.equal(sourceSnapshot(host).size - beforeGlassLabel.size, hasSampler ? 3 : 4)
-      assert.deepEqual(packageSnapshot(host), installed)
-      const beforeAnimatedNumber = sourceSnapshot(host)
-      await add('animated-number')
-      checkInstallation(host, process.cwd(), parts, beforeAnimatedNumber, 'animated-number')
-      assert.equal(sourceSnapshot(host).size - beforeAnimatedNumber.size, 2)
-      assert.deepEqual(packageSnapshot(host), installed)
-      const entries = ['animated-number', 'glass-label', 'card', ...controls, 'menu', 'dialog']
+      const display = ['card', 'glass-label', 'animated-number', 'notice']
+      for (const name of display) {
+        const previous = sourceSnapshot(host)
+        await add(name)
+        checkInstallation(host, process.cwd(), parts, previous, name)
+        const added = name === 'glass-label' ? (hasSampler ? 3 : 4) : 2
+        assert.equal(sourceSnapshot(host).size - previous.size, added)
+        assert.deepEqual(packageSnapshot(host), installed)
+      }
+      const entries = [...display, ...controls, 'menu', 'dialog']
       for (const name of entries) {
         appendFileSync(join(host, 'src', parts, 'weimo', name + '.tsx'), '\n// custom-' + name + '\n')
       }

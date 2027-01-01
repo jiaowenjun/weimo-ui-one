@@ -89,7 +89,9 @@ function painted(node: Element) {
   if (weight) return luminance(r / weight, g / weight, b / weight)
 }
 
-export function watchGlass(element: HTMLElement) {
+export function watchGlass(node: HTMLElement | null) {
+  if (!node) return () => {}
+  const element = node
   const doc = element.ownerDocument
   let context: CanvasRenderingContext2D | null = null
   const blocked = new WeakMap<HTMLImageElement, string>()

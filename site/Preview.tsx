@@ -7,6 +7,7 @@ type PreviewProps = {
   hint: string
   glass?: 'dark' | 'light'
   toggle?: readonly [name: string, off: string, on: string] | false
+  footerExtra?: ReactNode
   children: (checked: boolean, brightness: number) => ReactNode
 }
 
@@ -38,7 +39,7 @@ function stripes(level: number) {
   }
 }
 
-export function Preview({ title, hint, glass, toggle, children }: PreviewProps) {
+export function Preview({ title, hint, glass, toggle, footerExtra, children }: PreviewProps) {
   const [checked, setChecked] = useState(toggle === undefined)
   const [gray, setGray] = useState<number>()
   useEffect(() => setGray(undefined), [glass])
@@ -73,6 +74,7 @@ export function Preview({ title, hint, glass, toggle, children }: PreviewProps) 
             value={level}
             onValueChange={setGray}
           />
+          {footerExtra}
         </div>
       )}
     </section>

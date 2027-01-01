@@ -129,3 +129,87 @@ for (const engine of [chromium, webkit]) {
     assert.equal(await live.isChecked(), false)
   })
 }
+
+for (const engine of [chromium, webkit]) {
+  test('顶栏通知 · 短驻消息、加载重启与完成退场 · ' + engine.name(), async (t) => {
+    const page = await preview(t, engine, 'notice')
+    const message = page.getByRole('status')
+    const short = page.getByRole('button', { name: '触发一条居中通知' })
+    const progress = page.getByRole('button', { name: '触发一条常驻加载通知' })
+    await short.waitFor()
+    const start = new Date('2026-01-01T00:00:00Z')
+    await page.clock.install({ time: start })
+    await page.clock.pauseAt(new Date(+start + 2000))
+    await short.dispatchEvent('click')
+    assert.equal(await message.textContent(), '已保存全部更改')
+    assert.deepEqual(
+      await message.evaluate((el) => {
+        const s = getComputedStyle(el)
+        return [
+          s.fontSize,
+          s.padding,
+          s.gap,
+          s.backdropFilter,
+          s.transitionProperty,
+          s.transitionDuration,
+          s.transitionTimingFunction,
+        ]
+      }),
+      [
+        '13px',
+        '6px 12px',
+        '6px',
+        'blur(14px)',
+        'opacity, transform',
+        '0.18s, 0.26s',
+        'ease, cubic-bezier(0.34, 1.56, 0.64, 1)',
+      ],
+    )
+    const width = await message.evaluate((el) => (el as HTMLElement).offsetWidth)
+    await page.setViewportSize({ width: 320, height: 785 })
+    const compact = await message.evaluate((el) => {
+      const box = el.getBoundingClientRect()
+      return {
+        width: (el as HTMLElement).offsetWidth,
+        center: box.left + box.width / 2,
+        icon: el.querySelector('svg')!.getBoundingClientRect().width,
+      }
+    })
+    assert.equal(compact.width, width)
+    assert(Math.abs(compact.center - 160) < 1)
+    assert(compact.icon > 0)
+    await page.clock.runFor(2390)
+    assert.equal(await message.getAttribute('data-visible'), 'true')
+    await page.clock.runFor(20)
+    assert.equal(await message.getAttribute('data-visible'), 'false')
+    assert.equal(await message.textContent(), '已保存全部更改')
+    await short.dispatchEvent('click')
+    assert.equal(await message.textContent(), '已复制到剪贴板')
+    await progress.dispatchEvent('click')
+    const ring = message.locator('svg')
+    const arc = ring.locator('circle').last()
+    await page.clock.runFor(1600)
+    assert.equal(await arc.getAttribute('stroke-dashoffset'), '18.85')
+    assert.equal(await arc.evaluate((e) => getComputedStyle(e).transitionDuration), '0.09s')
+    await progress.dispatchEvent('click')
+    assert.equal(await arc.getAttribute('stroke-dashoffset'), '37.7')
+    await page.clock.runFor(2800)
+    assert.equal(await message.textContent(), '加载中')
+    await page.clock.runFor(410)
+    assert.equal(await message.textContent(), '已完成')
+    assert.equal(await ring.getAttribute('data-done'), 'true')
+    assert.deepEqual(
+      await ring.evaluate((el) =>
+        [el, el.querySelector('path')!].map((n) => getComputedStyle(n).animationDuration),
+      ),
+      ['0.3s', '0.3s'],
+    )
+    await page.clock.runFor(2980)
+    assert.equal(await message.getAttribute('data-visible'), 'true')
+    await page.clock.runFor(20)
+    assert.equal(await message.getAttribute('data-visible'), 'false')
+    assert.equal(await ring.getAttribute('data-done'), 'true')
+    await page.clock.runFor(270)
+    assert.equal(await message.textContent(), '')
+  })
+}

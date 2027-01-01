@@ -71,6 +71,7 @@ test('控件仅导出成品与约定类型，单装只带本项源码、样式�
     ['card', ['Card', 'CardProps'], []],
     ['glass-label', ['GlassLabel', 'GlassLabelProps'], []],
     ['animated-number', ['AnimatedNumber', 'AnimatedNumberProps'], []],
+    ['notice', ['Notice', 'NoticeProps'], []],
     ['slider', ['Slider', 'SliderProps'], []],
     ['switch', ['Switch', 'SwitchProps'], []],
     ['dialog', ['Dialog', 'DialogProps'], ['@radix-ui/react-dialog@1.3.8']],

@@ -552,3 +552,46 @@ h2 {
   gap: 8px;
   justify-content: center;
 }
+.shade:has(button) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.canvas:has(.notice-preview) {
+  container-type: inline-size;
+}
+.notice-preview {
+  display: grid;
+  align-items: center;
+  width: min(592px, 100% - 24px);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+}
+.notice-preview > [role='status'] {
+  grid-column: 2;
+}
+.notice-preview > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.notice-preview > button {
+  justify-self: end;
+}
+.notice-preview input {
+  grid-column: 1/-1;
+  width: 100%;
+  padding: 4px 10px;
+}
+@container (max-width: 492px) {
+  .notice-preview > div:first-child > span {
+    display: none;
+  }
+}
+@container (max-width: 276px) {
+  .notice-preview > button,
+  .notice-preview > div:first-child {
+    display: none;
+  }
+}

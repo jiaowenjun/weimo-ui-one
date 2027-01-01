@@ -292,6 +292,39 @@
           "target": "@components/weimo/_internal/theme.css"
         }
       ]
+    },
+    {
+      "name": "notice",
+      "type": "registry:component",
+      "title": "顶栏通知",
+      "description": "可自动消退的磨砂通知，支持常驻消息、进度和完成动效。",
+      "files": [
+        {
+          "path": "registry/weimo/notice.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/notice.tsx"
+        },
+        {
+          "path": "registry/weimo/notice.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/notice.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        },
+        {
+          "path": "registry/weimo/_internal/glass.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/glass.ts"
+        },
+        {
+          "path": "registry/weimo/_internal/glass.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/glass.module.css"
+        }
+      ]
     }
   ]
 }

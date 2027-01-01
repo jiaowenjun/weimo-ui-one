@@ -1,12 +1,12 @@
 # 开发进度与 Mac 换机指南
 
-2027-01-01 · `main` · [阶段 4 控件与弹层验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
+2027-01-01 · `main` · [阶段 4 控件、弹层与展示验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**阶段 4 已完成滑块、开关、浮动工具栏、菜单和对话框，下一组是展示组件。** One 可独立构建、安装、升级与回退。Douban 和 Biji 只在本地试接分支修改，各自 main 继续使用原组件。版本化 Registry 只在隔离环境演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**阶段 4 已完成控件、弹层和展示共九项迁移，下一项为布局组的侧栏。** One 可独立构建、安装、升级与回退。Douban 和 Biji 只在本地试接分支修改，各自 main 继续使用原组件。版本化 Registry 只在隔离环境演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
-换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出八个成品。
+换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出十二个成品。
 
 **日常开发、构建和完整验收只需克隆 `weimo-ui-one`。** 对照原版组件时再克隆旧仓库 `weimo-ui`，其中已包含 Core、TagTree 等子项目。阶段 3 的真实应用试接另需 Douban 和 Biji，见文末。
 
@@ -25,7 +25,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 打开 [标签树](http://127.0.0.1:4173/components/tree/)、[标签面包屑](http://127.0.0.1:4173/components/breadcrumb/) 或 [按钮](http://127.0.0.1:4173/components/button/)。展开「按需安装」可复制当前站点的命令。试装时保持预览服务运行，在已初始化 shadcn 的**宿主项目**里执行命令。端口被占用时改用空闲端口，命令以站点显示为准。
 
-日常开发用 `pnpm dev`。本机开发服务使用 5173 端口时可直接打开[滑块](http://127.0.0.1:5173/components/slider/)、[开关](http://127.0.0.1:5173/components/switch/)、[浮动工具栏](http://127.0.0.1:5173/components/toolbar/)、[操作菜单](http://127.0.0.1:5173/components/menu/) 或[操作对话框](http://127.0.0.1:5173/components/dialog/)。站点热更新后，若要让安装结果也包含最新源码，在另一个终端执行 `pnpm build:registry`。生产预览读取 `dist/`，变更后重新 `pnpm build` 并刷新。切换机器时重新安装依赖和浏览器，构建产物由源码生成。
+日常开发用 `pnpm dev`。本机开发服务使用 5173 端口时可直接打开[滑块](http://127.0.0.1:5173/components/slider/)、[开关](http://127.0.0.1:5173/components/switch/)、[浮动工具栏](http://127.0.0.1:5173/components/toolbar/)、[操作菜单](http://127.0.0.1:5173/components/menu/)、[操作对话框](http://127.0.0.1:5173/components/dialog/)、[内容卡片](http://127.0.0.1:5173/components/card/)、[磨砂标签](http://127.0.0.1:5173/components/glass-label/)、[滚动数字](http://127.0.0.1:5173/components/animated-number/) 或[顶栏通知](http://127.0.0.1:5173/components/notice/)。站点热更新后，若要让安装结果也包含最新源码，在另一个终端执行 `pnpm build:registry`。生产预览读取 `dist/`，变更后重新 `pnpm build` 并刷新。切换机器时重新安装依赖和浏览器，构建产物由源码生成。
 
 ## 当前可用范围
 
@@ -42,17 +42,18 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 | `card` | [Card](../registry/weimo/card.tsx) · [示例](../site/examples/card.tsx) | 标题、操作、附加信息和底栏均可省略，支持受控折叠。 |
 | `glass-label` | [GlassLabel](../registry/weimo/glass-label.tsx) · [示例](../site/examples/glass-label.tsx) | 按底图切换前景，sm 用于工具栏，lg 用于页面标题。 |
 | `animated-number` | [AnimatedNumber](../registry/weimo/animated-number.tsx) · [示例](../site/examples/animated-number.tsx) | 实时更新、中断续滚、负数与小数格式。 |
+| `notice` | [Notice](../registry/weimo/notice.tsx) · [示例](../site/examples/notice.tsx) | 短消息定时收起、进度确认与常驻错误。 |
 
-仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、标签操作、弹层内部部件和共享主题随所属组件交付。独立命令使用 `menu`，无需为了标签树预装它。[阶段 4 首批三项](./stage-4.md)各自可以单装，无新增运行包。Agent、OCR 及下载的调研项目源码均不在交付范围。
+仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、标签操作、弹层内部部件、进度环、底图采样和共享主题随所属组件交付。独立命令使用 `menu`，无需为了标签树预装它。[阶段 4 的三项控件和四项展示组件](./stage-4.md)各自可以单装，无新增运行包。Agent、OCR 及下载的调研项目源码均不在交付范围。
 
 **视觉复核**　在深浅主题下选择「研究 / 论文 / 已发表」，移开指针。三级行缩进 42px，圆角 8px，只有一层中性底色，左侧无亮条。点击面包屑「研究」可返回上级。窗口宽度低于 700px 时检查侧栏与遮罩同步进退。站点沿用 Core 的简洁预览卡，说明和源码默认收起。
 
 ## 验收与定位
 
-- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。控件和弹层迁入后共 85 项。远端结果见 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。
-- 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查弹层时，构建后运行 `node --test tests/components/overlays.test.ts`，独立安装另跑 `node --test --test-name-pattern="menu|dialog" tests/consumer/controls.test.ts`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
+- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。展示组件迁入后共 105 项。远端结果见 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。
+- 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查弹层时，构建后运行 `node --test tests/components/overlays.test.ts`，独立安装另跑 `node --test --test-name-pattern="menu|dialog" tests/consumer/controls.test.ts`。展示组使用 `node --test tests/components/display.test.ts`，再用 `node --test --test-name-pattern="card|glass-label|animated-number|notice" tests/consumer/controls.test.ts` 测单装。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
 - Linux WebKit 冷启动时可能在第一次悬停前等待稳定帧超时。`test:site` 逐文件执行，首个文本按钮悬停最多等待 15 秒。Chromium 磨砂回归分别模拟「降低透明度」开启和关闭，核对不透明底色和正常磨砂前景。
-- CI 在 Linux 执行 `pnpm check:delivery`（79 项），在 macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
+- CI 在 Linux 执行 `pnpm check:delivery`（99 项），在 macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
 - [阶段 2 记录](./migration-baseline.md#阶段-2-的标签导航验收)与[阶段 3 记录](./stage-3.md)包含安装增量、行为差异与回退方式。[交付契约](./registry-delivery.md)说明如何核对实际落盘文件。CLI 退出成功后仍需确认文件和导入路径。
 - 仓库已包含[复验基准](../tests/migration/golden/)。原机的 `.backups/`、调研项目源码及应用构建未上传。
 
@@ -77,7 +78,7 @@ pnpm --filter weimo-ui-core-site... --filter weimo-ui-tagtree-site... build
 
 ## 复验升级、部署和回退
 
-在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。版本化快照取 `50cb37a` 的三个入口，与当前八个入口对照。若只检查本轮新增项，将快照基线换为 `dfa2bbe`（六项）或 `53162cd`（七项）。
+在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。版本化快照取 `50cb37a` 的三个入口，与当前十二个入口对照。若只检查展示组，可将快照基线换为 `92d843e`（八项）。只复查通知则换为 `9d2078e`（十一项）。
 
 ```sh
 pnpm build
@@ -115,4 +116,4 @@ node scripts/trials/baseline.ts "$trials"
 
 ## 下一阶段
 
-按[阶段 4 计划](./implementation-plan.md#阶段-4--core-其余成品)继续对照原 Core 的 `card`、`glass-label`、`animated-number`、`notice`，逐个迁移、验收和提交。随后再处理布局组的 `sidebar`。现有八个入口和两份预览回退演练保持启用。生产发布仍需单独确认。
+按[阶段 4 计划](./implementation-plan.md#阶段-4--core-其余成品)继续迁移 Core 布局组的 `sidebar`，复验 699、700、701px 断点、向左滑动关闭、焦点和滚动恢复。现有十二个入口和两份预览回退演练保持启用。生产发布仍需单独确认。

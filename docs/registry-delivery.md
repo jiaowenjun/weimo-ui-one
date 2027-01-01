@@ -1,6 +1,6 @@
 # 用 shadcn 安装与升级
 
-本地文档站提供[按钮](../README.md#安装按钮)、[标签导航](../README.md#安装标签导航)、[滑块、开关、浮动工具栏](../README.md#安装滑块开关和浮动工具栏)、[菜单](../README.md#安装操作菜单)与[对话框](../README.md#安装操作对话框)。在对应组件页展开「按需安装」即可复制完整的条目 URL 命令，无需配置命名空间。也可将 `@weimo` 配置为本站的 `/r/{name}.json` 完整地址。正式域名和版本尚未分配，`example.invalid` 仅为占位符。
+本地文档站提供[按钮](../README.md#安装按钮)、[标签导航](../README.md#安装标签导航)、[滑块、开关、浮动工具栏](../README.md#安装滑块开关和浮动工具栏)、[菜单](../README.md#安装操作菜单)、[对话框](../README.md#安装操作对话框)与[展示组件](../README.md#安装展示组件)。在对应组件页展开「按需安装」即可复制完整的条目 URL 命令，无需配置命名空间。也可将 `@weimo` 配置为本站的 `/r/{name}.json` 完整地址。正式域名和版本尚未分配，`example.invalid` 仅为占位符。
 
 ## 1. 用户只选成品
 
@@ -70,11 +70,12 @@ npx shadcn add @weimo/button --dry-run
 | `menu` | `menu.tsx`、`menu.module.css`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
 | `dialog` | `dialog.tsx`、`dialog.module.css`、`_internal/theme.css` | `@radix-ui/react-dialog` |
 | `menu` 与 `dialog` 合装 | 两个入口、两个 CSS Module、一份共享主题，共 5 份 | 两个 Radix 分包 |
-| `card` | 入口、CSS Module 与共享主题，共 3 份 | 无 |
-| `glass-label` | 入口、CSS Module、`_internal/glass.ts`、`_internal/glass.module.css` 和共享主题，共 5 份 | 无 |
+| `card`、`animated-number` 中任一项 | 入口、CSS Module 与共享主题，共 3 份 | 无 |
+| `glass-label`、`notice` 中任一项 | 入口、CSS Module、`_internal/glass.ts`、`_internal/glass.module.css` 和共享主题，共 5 份 | 无 |
+| 四个展示组件合装 | 四个入口、四个 CSS Module、共享主题、私有底图采样和磨砂材质，共 11 份 | 无 |
 | `button` 与 `tree` 合装 | 两个入口、两个 CSS Module、两个树私有文件、一份磨砂采样、一份共享主题，共 8 份 | 同单装 `tree` |
 
-从展示组的磨砂标签开始，按钮的采样逻辑从 `button.tsx` 移入 `_internal/glass.ts`。旧版按钮可继续与新版标签混装。升级按钮时请将入口与采样文件一起核对，避免只替换 TSX 后缺少导入。
+从展示组的磨砂标签开始，按钮的采样逻辑从 `button.tsx` 移入 `_internal/glass.ts`。标签与通知共用采样及磨砂材质。旧版按钮可继续与新版标签混装。升级按钮时请将入口与采样文件一起核对，避免只替换 TSX 后缺少导入。
 
 静态站点一项一份 JSON，各自包含所需文件的完整内容。主题会出现在多个下载响应中，宿主磁盘上只有一个目标路径。分开统计下载字节、落盘文件、npm 依赖和浏览器实际请求。`tree` 的纯导航用法也会安装菜单包，首屏是否请求由构建产物和用法决定。
 
@@ -139,7 +140,7 @@ npx shadcn add @weimo/button --dry-run
 npx shadcn add @weimo/button @weimo/tree --diff
 ```
 
-**超过五个文件时**，shadcn 4.24.1 的 `--diff` 默认只展示前五个。三个控件的组合预演有七个文件，实测第六个 `toolbar.tsx` 的本地修改不会出现在摘要里。再加菜单和对话框一共十一份文件。先列出文件，再按实际落盘路径补查未展示的文件。以下示例使用默认组件目录，别名不同请替换最后一项。该流程已在[升级回归](../tests/upgrade.test.ts)核对每个手改标记和预演前后的文件摘要。
+**超过五个文件时**，shadcn 4.24.1 的 `--diff` 默认只展示前五个。三个控件的组合预演有七个文件，实测第六个 `toolbar.tsx` 的本地修改不会出现在摘要里。再加菜单和对话框一共十一份文件。阶段 4 九个入口合装共 21 份文件，连同阶段 2 三个入口共 29 份。先列出文件，再按实际落盘路径补查未展示的文件。以下示例使用默认组件目录，别名不同请替换最后一项。该流程已在[升级回归](../tests/upgrade.test.ts)核对每个手改标记和预演前后的文件摘要。
 
 ```sh
 npx shadcn@4.24.1 add @weimo/slider @weimo/switch @weimo/toolbar --dry-run
@@ -166,7 +167,7 @@ pnpm snapshot 0.1.0-preview.2 "$archive" --check
 - `dist/` 只包含文档静态站与 `r/<版本>/`。站内完整命令和指南中的命名空间都使用这个固定版本。日常 `pnpm build` 继续使用无版本的本地 `/r/`。
 - `manifest.json` 在静态服务根目录之外，记录版本、干净工作区的 Git 提交、CLI 版本、锁文件 SHA-256、直接运行依赖和每一份静态文件的 SHA-256。无 Git 或有本地修改时 revision 为空，只作试验。校验模式按归档清单检查文件集合及内容，不重新构建。清单与验收结果应独立保管。
 
-运行 `pnpm test:release` 会在临时目录完成两次候选构建、HTTP 实装、独立静态目录部署、从部署地址复装以及文档推荐回切。默认使用临时构造的兼容上一版，浅克隆也可执行。要复现[阶段 4 对照](./stage-4.md)，将阶段 3 末的清单、源码和文档站一起导出。只复查新增对话框时，将下文的 `50cb37a` 换为 `53162cd`。版本路径只提供各自清单列出的条目。旧版没有的组件应返回 404。
+运行 `pnpm test:release` 会在临时目录完成两次候选构建、HTTP 实装、独立静态目录部署、从部署地址复装以及文档推荐回切。默认使用临时构造的兼容上一版，浅克隆也可执行。要复现[阶段 4 对照](./stage-4.md)，将阶段 3 末的清单、源码和文档站一起导出。只复查展示组件时，将下文的 `50cb37a` 换为 `92d843e`。版本路径只提供各自清单列出的条目。旧版没有的组件应返回 404。
 
 ```sh
 previous="$(mktemp -d)"

@@ -141,3 +141,16 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 1. 桌面视口 1100 × 850。用相同的 28px 更多操作按钮，固定到左 690px、上 210px。点击后移开指针，等待动画结束。主面板应位于 (538, 244)。悬停「更多」后子面板位于 (709, 320)。核对两级 Esc、选择持久化和实际链接，再在 320px 粗指针下检查点击与溢出。
 2. 点击「打开内部对话框」，截取带标题、说明和上下两个磨砂按钮的 `role=dialog` 面板。桌面版位于 (270, 334.25)，切至 375 × 720 后位于 (12, 507)。初始焦点为关闭按钮。原站鼠标打开后 WebKit 退出未稳定回焦，One 统一回到触发器。保存按钮在 One 中可实际提交。
 3. 为排除两站文档内容对磨砂层的影响，弹层打开后将背景页面主体透明化，背衬统一为白色或 #121212。Core 磨砂层的刷新位移回零后按元素边界采集静止帧。16 对 PNG 均逐字节相同。日常[站点测试](../tests/components/overlays.test.ts)保留实际页面背景，检查面板几何、材质、关键帧和时间。独立安装后分别检查[菜单](../tests/components/menu.checks.ts)、[对话框](../tests/components/dialog.checks.ts)及[二者嵌套](../tests/release.test.ts)。
+
+## 阶段 4 的展示基准
+
+对照同一份 Core `4ddb134` 生产构建和 One 生产页面。在 macOS 上使用 Chromium 与 WebKit，视口 1100 × 850、DPR 1，分别设置浅色和深色。定格对比和行为测试分开进行。宿主仅安装被测成品，文档站预览可组合已有成品。
+
+| Core 页面 | One 页面 | 复验方式 |
+| --- | --- | --- |
+| `components/base-card/` | `components/card/` | 使用相同正文、标题后缀、背衬与 700px 宽度，对比元信息展开前后。另测没有标题、操作或底栏时的布局 |
+| `components/bar/` | `components/glass-label/` | 比较两档文字和磨砂边框。等待 Core 的 WebKit 刷新位移归零。另测灰度滑块、画布、媒体降级与卸载 |
+| `components/magic-number/` | `components/animated-number/` | 比较 1,024 与 1,124 两个终值。另用浏览器时钟记录中间帧和动画中断的位置 |
+| `components/bar/` | `components/notice/` | 依次触发短消息和常驻加载，对比保存通知和已完成的进度环。另测时长、重启、状态语义和退场清理 |
+
+28 组中 25 组逐像素一致。Chromium 的深色卡片展开态与短通知明暗两态共 27 个圆角边缘像素相差 1 级 RGB。详见[逐项记录](./stage-4.md#46--内容卡片)。[站点测试](../tests/components/display.test.ts)校验实际布局和动画参数，[安装测试](../tests/consumer/controls.test.ts)按入口运行真实宿主。截图和对照站点只保留在本机。

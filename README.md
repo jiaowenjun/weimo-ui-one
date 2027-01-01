@@ -2,11 +2,11 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label` 和 `animated-number`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number` 和 `notice`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
-**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3 和[阶段 4 控件与弹层](./docs/stage-4.md)已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
+**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3 和[阶段 4 控件、弹层与展示组件](./docs/stage-4.md)已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
 
 ## 品牌主题
 
@@ -110,6 +110,7 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/card.json
 | [`card`](./site/examples/card.tsx) | 标题、操作、附加信息和底栏均可省略，支持受控折叠。 |
 | [`glass-label`](./site/examples/glass-label.tsx) | 按底图切换前景，sm 用于工具栏，lg 用于页面标题。 |
 | [`animated-number`](./site/examples/animated-number.tsx) | 实时更新、中断续滚、负数与小数格式。 |
+| [`notice`](./site/examples/notice.tsx) | 短消息定时收起、进度确认与常驻错误。 |
 
 ## 本地预览与验收
 

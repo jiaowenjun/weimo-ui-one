@@ -28,13 +28,15 @@ weimo-ui-one/
     glass-label.module.css
     animated-number.tsx
     animated-number.module.css
+    notice.tsx
+    notice.module.css
     tree.tsx
     tree.module.css
     breadcrumb.tsx
     breadcrumb.module.css
     _internal/
       theme.css                       全部成品共享
-      glass.ts                       按钮和标签的私有底图采样
+      glass.ts                       按钮、标签与通知的私有底图采样
       glass.module.css               磨砂胶囊材质
       tree-state.ts                   标签树纯计算
       tag-actions.tsx                  可选行内操作与 Radix 菜单
@@ -52,9 +54,10 @@ weimo-ui-one/
 
 | 位置 | 负责什么 | 不应依赖什么 |
 | --- | --- | --- |
-| `button.tsx`、`tree.tsx`、`breadcrumb.tsx`、`slider.tsx`、`switch.tsx`、`toolbar.tsx`、`menu.tsx`、`dialog.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
+| `button.tsx`、`tree.tsx`、`breadcrumb.tsx`、`slider.tsx`、`switch.tsx`、`toolbar.tsx`、`menu.tsx`、`dialog.tsx`、`card.tsx`、`glass-label.tsx`、`animated-number.tsx`、`notice.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
 | `_internal/tree-state.ts` | 索引、祖先、展开决策及选择意图的纯计算 | React 运行时、DOM、菜单库、网络 |
 | `_internal/tag-actions.tsx` | 菜单原语、动作展示、焦点恢复、Portal 目标 | 树组件本身、业务权限、路由、存储 |
+| `_internal/glass.ts` | 合并采样、判断底图明暗、释放媒体监听 | 任一成品的状态和布局 |
 | CSS Module | 组件布局、状态选择器、响应式细节 | 其他成品类名、宿主 DOM 顺序、品牌名 |
 | `_internal/theme.css` | 共享语义变量、明暗和系统偏好 | 具体组件布局、全局重置 |
 | 站点和测试 | 引入真实成品，复现用户任务 | 另一份示例实现、生产环境反向导入 |
@@ -217,7 +220,7 @@ export type TagTreeProps = {
 
 - 在当前工具栏的可见可用 `button` 和 `a[href]` 之间保留一个 Tab 停靠点。左右键循环，RTL 反转方向，Home / End 直达首尾。内部工具栏、输入框和滑块自己处理按键。
 - 聚焦操作移除或禁用时，优先选择同一位置的下一项，末项消失则退到前一项。焦点在外部时不抢焦点。卸载时断开观察并还原原先的 tabindex。
-- 空白区域默认让下层接收指针事件。内容超过可用宽度时本栏横向滚动，键盘切换会将目标带入视口。独立安装可直接放原生操作。[文档站](../site/ToolbarPage.tsx)另用 `button` 演示磨砂效果，预览标题仅供站点使用。
+- 空白区域默认让下层接收指针事件。内容超过可用宽度时本栏横向滚动，键盘切换会将目标带入视口。独立安装可直接放原生操作。[文档站](../site/ToolbarPage.tsx)另用 `button` 演示磨砂效果，预览标题使用独立的 `glass-label`。
 
 ## 6. 弹层
 
@@ -237,6 +240,8 @@ export type TagTreeProps = {
 - [编辑标题](../site/examples/dialog.tsx)使用内置表单。提供 `onSubmit` 时无需在内容中嵌套 form。原生约束通过后组件传入 `FormData`，同一轮请求未完成时锁定再次提交、内置关闭、Esc 和外部点击。业务拒绝应抛出异常或返回 rejected Promise。失败只展示调用方可控的提示。保存成功请求关闭，最终状态由受控宿主决定。
 - 宿主仍可通过受控状态主动关闭，包括自定义取消操作。关闭或卸载使上轮提交失效，避免旧响应关闭新打开的面板。实际网络请求的取消、写入权限和幂等性由应用负责。只需要组合布局时不传 `onSubmit`，可使用宿主自己的表单。
 
+## 7. 展示组件
+
 ### 内容卡片
 
 [Card](../registry/weimo/card.tsx) 沿用 BaseCard 的 title、actionSlot、meta、metaCollapsible 与 footerSlot。折叠状态可以用 defaultMetaExpanded 初始化，或由 metaExpanded 和 onMetaExpandedChange 控制。空字符串、布尔值、null 和 undefined 不留分区，数值零正常显示。折叠时通过 inert 阻止内部链接继续获得焦点，保留网格过渡。
@@ -249,7 +254,11 @@ export type TagTreeProps = {
 
 [AnimatedNumber](../registry/weimo/animated-number.tsx) 继承行内排版，启用等宽数字。默认按整数显示，格式化函数只改变文本，计算保留小数。value 是目标，animateOnMount 决定入场是否从零开始。duration 和 easing 在每次改值时读取，内联回调换引用不会重启动画。减少动态、无效时长或非有限端点直接到达目标，并在卸载时移除监听和动画帧。
 
-## 7. 后续成品沿用的边界
+### 顶栏通知
+
+[Notice](../registry/weimo/notice.tsx) 保留由宿主提供内容的用法。将组件常驻在顶栏中，`children` 置空后保留旧内容播放 260ms 退场。传 `duration` 时由 `onDismissed` 清空内容。省略时维持显示，如[常驻错误](../site/examples/notice.tsx)。默认使用 `role="status"` 和原子播报，紧急错误可以改用 `role="alert"`。传入 `progress` 后在文字后面附加私有进度环，数值范围为 0 到 100。默认满环后显示对勾，任务需要额外确认时可先传 `done={false}`。进度环对读屏隐藏，请在内容中提供加载与完成文案。
+
+## 8. 后续成品沿用的边界
 
 | 场景 | 留在组件内 | 留给应用 | 必须先验证的风险 |
 | --- | --- | --- | --- |

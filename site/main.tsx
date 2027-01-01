@@ -26,6 +26,8 @@ const GlassLabelPage = lazy(() => import('./GlassLabelPage'))
 
 const AnimatedNumberPage = lazy(() => import('./AnimatedNumberPage'))
 
+const NoticePage = lazy(() => import('./NoticePage'))
+
 const modes = {
   auto: { next: 'light', label: '切换到浅色主题', Icon: Monitor },
   light: { next: 'dark', label: '切换到深色主题', Icon: Sun },
@@ -185,6 +187,7 @@ function App() {
               {selected.name === 'card' && <CardPage />}
               {selected.name === 'glass-label' && <GlassLabelPage dark={dark} />}
               {selected.name === 'animated-number' && <AnimatedNumberPage />}
+              {selected.name === 'notice' && <NoticePage dark={dark} />}
             </Suspense>
           </>
         ) : (
