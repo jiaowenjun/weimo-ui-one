@@ -1,3 +1,5 @@
+import type { TagBreadcrumbProps } from '../registry/weimo/breadcrumb'
+import { Api } from './Api'
 import { Examples } from './Examples'
 import { TagCard, TagPreview } from './TagPreview'
 import Path from './examples/path'
@@ -33,6 +35,21 @@ export default function BreadcrumbPage() {
               </>
             ),
           },
+        ]}
+      />
+      <Api<TagBreadcrumbProps>
+        name="TagBreadcrumb"
+        types={['TagBreadcrumbProps']}
+        rows={[
+          [
+            ['tag', 'items'],
+            '必填其一。tag 按 / 分层，去除两端空格并忽略空段。也可传由 { tag, label } 组成的 items 数组。无层级时不渲染。',
+          ],
+          [['label'], '导航的可访问名称，默认“标签路径”。'],
+          [['onSelect'], '点击层级时收到该层的完整 tag。宿主更新路径或同步标签树选中项。'],
+          [['maxVisible'], '默认 4，向下取整且至少 2。超出时将中间层收进菜单。'],
+          [['prefix', 'separator'], '前缀默认为 #，层级分隔符默认为 /，可传自定义节点。'],
+          [['portalContainer'], '指定收纳菜单的挂载元素，使其继承当前主题。'],
         ]}
       />
     </>
