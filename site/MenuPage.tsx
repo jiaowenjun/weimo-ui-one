@@ -1,3 +1,5 @@
+import type { MenuProps } from '../registry/weimo/menu'
+import { Api } from './Api'
 import { useState } from 'react'
 import { Archive, Copy, Edit3, Ellipsis, Trash2 } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
@@ -84,6 +86,36 @@ export default function MenuPage() {
           按方向键切换选项，Esc 逐层返回。局部换肤时，把 portalContainer 指向同一主题区域内的挂载点。
         </p>
       </Examples>
+      <Api<MenuProps>
+        name="Menu"
+        types={['MenuProps', 'MenuItem']}
+        rows={[
+          [
+            ['ariaLabel', 'items'],
+            '必填触发器名称和 MenuItem 数组。每项提供稳定的 key。类型包括 item（默认命令）、link、checkbox、radio、sub、group、separator。普通操作需 label，链接需 href，分组与子菜单用 items 嵌套。',
+          ],
+          [
+            ['trigger', 'triggerIcon', 'disabled'],
+            '默认使用更多操作按钮，可换图标或传一个能接收事件和 ref 的触发元素。禁用或列表为空时无法打开。',
+          ],
+          [
+            ['open', 'defaultOpen', 'onOpenChange'],
+            '默认关闭。open 控制可见性，defaultOpen 仅设初值。回调收到请求的布尔值。',
+          ],
+          [
+            ['radioGroupProps'],
+            '用 value 或 defaultValue 匹配 radio 项的 value，onValueChange 收到字符串。复选项各自提供 checked、defaultChecked、onCheckedChange。单选、复选默认保持打开，命令和链接默认关闭，可逐项设置 closeOnClick。',
+          ],
+          [
+            ['side', 'align', 'sideOffset', 'dir'],
+            '默认在下方靠末端对齐，间距 6px。side 可选 top、bottom、left、right，align 可选 start、center、end，方向为 ltr（默认）或 rtl。',
+          ],
+          [
+            ['portalContainer', 'className'],
+            '指定弹层挂载元素和主菜单类名。省略容器使用默认挂载点，传 null 时等待容器就绪。',
+          ],
+        ]}
+      />
     </>
   )
 }
