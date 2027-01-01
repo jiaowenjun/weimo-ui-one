@@ -6,7 +6,6 @@
   --muted: light-dark(#757575, #aeaeae);
   --hover: light-dark(#eeece9, #303030);
   --stroke: light-dark(#e6e6e6, #343434);
-  --slider: light-dark(#474747, #d4d4d4);
   --shadow: light-dark(rgb(0 0 0 / 0.06), transparent);
   --gutter: 15px;
   font:
@@ -99,7 +98,6 @@ aside {
 .links a,
 .palette button,
 .tool,
-.toggle,
 .choices,
 header {
   display: flex;
@@ -319,40 +317,6 @@ h2 {
   min-height: 140px;
   grid-template-rows: 18px 1fr;
 }
-.toggle {
-  gap: 6px;
-  font-size: 12px;
-  cursor: pointer;
-  color: var(--secondary);
-  flex: none;
-}
-.toggle input {
-  appearance: none;
-  cursor: pointer;
-  margin: 0;
-  width: 34px;
-  height: 18px;
-  border-radius: 99px;
-  background: var(--stroke);
-  padding: 2px;
-}
-.toggle input::before {
-  content: '';
-  display: block;
-  width: 14px;
-  height: 14px;
-  background: var(--paper);
-  box-shadow: 0 1px 2px #0002;
-  border-radius: 50%;
-  transition: transform var(--wm-fast);
-}
-.toggle input:checked {
-  background: var(--slider);
-}
-.toggle input:checked::before {
-  background: var(--card);
-  transform: translateX(16px);
-}
 .canvas {
   display: flex;
   align-items: center;
@@ -363,7 +327,7 @@ h2 {
   min-height: 76px;
   flex-wrap: wrap;
 }
-.preview:has(.shade):not(:has(.toggle)) .canvas {
+.preview:has(.shade):not(:has([role='switch'])) .canvas {
   min-height: 60px;
   gap: 16px;
 }
@@ -429,9 +393,6 @@ h2 {
   }
 }
 @media (forced-colors: active) {
-  .toggle input {
-    appearance: auto;
-  }
   .surface,
   .tool {
     border-color: CanvasText;

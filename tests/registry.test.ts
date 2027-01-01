@@ -50,7 +50,10 @@ test('标签导航只导出成品与约定类型，两个入口可以独立安�
 test('控件仅导出成品与约定类型，单装只带本项源码、样式与主题', () => {
   const project = new Project({ skipAddingFilesFromTsConfig: true })
   const catalog = readRegistry(process.cwd())
-  for (const [name, symbols, deps] of [['slider', ['Slider', 'SliderProps'], []]] as const) {
+  for (const [name, symbols, deps] of [
+    ['slider', ['Slider', 'SliderProps'], []],
+    ['switch', ['Switch', 'SwitchProps'], []],
+  ] as const) {
     const entry = catalog.items.find((item) => item.name === name)
     assert(entry?.files)
     assert.deepEqual(entry.dependencies ?? [], deps)

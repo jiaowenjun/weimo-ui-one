@@ -110,6 +110,29 @@
           "target": "@components/weimo/_internal/theme.css"
         }
       ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:component",
+      "title": "开关",
+      "description": "切换设置并同步状态文字与表单值。",
+      "files": [
+        {
+          "path": "registry/weimo/switch.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/switch.tsx"
+        },
+        {
+          "path": "registry/weimo/switch.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/switch.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
     }
   ]
 }

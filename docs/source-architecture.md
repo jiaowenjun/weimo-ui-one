@@ -14,6 +14,8 @@ weimo-ui-one/
     button.module.css
     slider.tsx
     slider.module.css
+    switch.tsx
+    switch.module.css
     tree.tsx
     tree.module.css
     breadcrumb.tsx

@@ -22,7 +22,7 @@
     "test:release": "node --test tests/release.test.ts",
     "test:upgrade": "node --test tests/upgrade.test.ts",
     "test:consumer": "node --test tests/consumer/*.test.ts",
-    "test:presets": "node tests/consumer/install.test.ts --presets && node tests/consumer/tags.test.ts --presets",
+    "test:presets": "node tests/consumer/install.test.ts --presets && node tests/consumer/tags.test.ts --presets && node tests/consumer/controls.test.ts --presets",
     "test": "pnpm build && pnpm check:registry && pnpm test:registry && pnpm test:site && pnpm test:consumer",
     "check:delivery": "pnpm format:check && pnpm test && pnpm test:presets && pnpm test:upgrade && pnpm test:release",
     "check": "pnpm check:delivery && pnpm test:migration"

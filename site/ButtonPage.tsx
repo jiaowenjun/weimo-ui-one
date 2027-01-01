@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { Ellipsis, Menu, Share } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
 import { Slider } from '../registry/weimo/slider'
+import { Switch } from '../registry/weimo/switch'
 import { Examples } from './Examples'
 import { SaveButton } from './examples/save'
 import save from './examples/save.tsx?raw'
@@ -42,16 +43,13 @@ function Preview({ title, hint, glass, toggle, children }: PreviewProps) {
           {title} <code>{hint}</code>
         </h2>
         {toggle !== false && (
-          <label className="toggle">
-            {checked ? on : off}
-            <input
-              type="checkbox"
-              role="switch"
-              checked={checked}
-              aria-label={name}
-              onChange={(e) => setChecked(e.target.checked)}
-            />
-          </label>
+          <Switch
+            ariaLabel={name}
+            checked={checked}
+            labelOn={on}
+            labelOff={off}
+            onCheckedChange={setChecked}
+          />
         )}
       </div>
       <div className="canvas" style={glass ? { background: stripes(level) } : undefined}>

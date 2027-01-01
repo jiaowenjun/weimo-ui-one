@@ -1,0 +1,100 @@
+.root {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.label {
+  font-size: 12px;
+  line-height: 1.2;
+  color: light-dark(hsl(0 0% 28%), hsl(0 0% 64%));
+}
+.control {
+  display: grid;
+  position: relative;
+  flex: none;
+  place-items: center;
+}
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.track {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 34px;
+  height: 18px;
+  padding: 2px;
+  pointer-events: none;
+  border-radius: 999px;
+  background-color: light-dark(hsl(0 0% 90%), hsl(0 0% 20%));
+  transition: background-color 160ms ease;
+}
+.thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: inherit;
+  background-color: light-dark(hsl(40 16% 96%), hsl(0 0% 7%));
+  transform: translateX(0);
+  transition: transform 160ms ease;
+}
+.input:checked + .track {
+  /* Keep Core's fractional lightness until after the 15% mix, even in minified CSS. */
+  --wm-switch-light: 0 0% 15%;
+  --wm-switch-dark: 0 0% 96%;
+  --wm-switch-dark-card: 0 0% 12%;
+  --wm-switch-ink: light-dark(hsl(var(--wm-switch-light)), hsl(var(--wm-switch-dark)));
+  --wm-switch-card: light-dark(white, hsl(var(--wm-switch-dark-card)));
+  background-color: color-mix(in srgb, var(--wm-switch-ink), var(--wm-switch-card) 15%);
+}
+.input:checked + .track .thumb {
+  transform: translateX(16px);
+}
+.input:checked + .track:dir(rtl) .thumb {
+  transform: translateX(-16px);
+}
+.input:focus-visible + .track {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+.input:disabled {
+  cursor: not-allowed;
+}
+.input:disabled + .track {
+  opacity: 0.55;
+}
+@media (pointer: coarse) {
+  .control {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .track {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    box-shadow: inset 0 0 0 1px ButtonText;
+  }
+  .thumb {
+    background-color: ButtonText;
+  }
+  .input:checked + .track {
+    background-color: Highlight;
+  }
+  .input:checked + .track .thumb {
+    background-color: HighlightText;
+  }
+}
