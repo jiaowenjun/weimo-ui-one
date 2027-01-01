@@ -51,14 +51,27 @@
 | `test:examples` | 23 | 29 份示例源码，按页面共 30 次复制、编译和构建，双引擎共 60 次挂载 |
 | `test:upgrade` 与 `test:release` | 3 | 双向混装、本地修改保护、版本化地址、文档切换和回退 |
 | `test:migration` | 6 | 旧实现反例、磨砂采样、三类宿主的滑块基准 |
-| **合计** | **207** | 本地通过。新配置的 GitHub Actions 尚未运行。 |
+| **合计** | **207** | 本地与远端均通过，零失败、零跳过。 |
 
 ### 复审发现与处理
 
 - [站点测试](../tests/site.test.ts)读取源码的真实导出和本库声明的属性，包括站点共用选项及文档会话选项。按入口计有 23 个组件、43 个类型和 235 个自有属性。继承的原生属性由类型约束，页面说明常用项。各页在 1280px 与 320px 下用 Chromium 和 WebKit 展开安装区、示例和 API，检查整页宽度、字段和依赖列表。
 - [安装说明](../README.md)补齐 23 条单装命令，区分工具栏原生示例与按钮、磨砂标签的组合预览。更正[交付指南](./registry-delivery.md)中的图标依赖与按钮、树组合的 8 个文件。真实安装前后核对项目目录、依赖清单与锁文件。
 - `site-shell` 与 `mini-site` 的预览宽度从 1280px 视口切到 320px 时，两个引擎都出现 605px 的预览框超出 268px 容器。原模板的居中弹性布局允许框体收窄。One 在过渡期间加上 `max-width: 100%`，保留 180ms 宽度动画、滑块与重置行为。[逐帧回归](../tests/components/sites.test.ts)确认两页均无溢出。独立示例改用调整视口的提示。
-- [验证工作流](../.github/workflows/verify.yml)将示例实装设为独立的 Linux 任务，连同原有主任务、三个预设任务和 macOS 迁移基准共六项。已在本机解析任务配置。上一轮远端结果只适用于 [`8c569bc`](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53148069329)。
+- [验证工作流](../.github/workflows/verify.yml)将示例实装设为独立的 Linux 任务，连同原有主任务、三个预设任务和 macOS 迁移基准共六项。已核对[远端六项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53154577607)。
+
+### 7.1 远端复验
+
+2027-01-01，`8c569bc..fab98f7` 的 27 个提交已推送至 `main`。核对运行提交与各任务日志，实际计数与本地相同。
+
+| 任务 | 通过 |
+| --- | ---: |
+| [Ubuntu 主任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53154577607/job/164601191549) | 132 |
+| [核心预设](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53154577607/job/164601191631) | 8 |
+| [控件预设](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53154577607/job/164601191713) | 18 |
+| [业务预设](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53154577607/job/164601191257) | 20 |
+| [示例实装](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53154577607/job/164601191516) | 23 |
+| [macOS 迁移基准](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53154577607/job/164601191574) | 6 |
 
 ## 回退基准与下一步
 

@@ -2,7 +2,7 @@
 
 2027-01-01 · `main` · [阶段 7 发布准备](./stage-7.md) · [阶段 6 整体验收](./stage-6-acceptance.md) · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 7.1](./stage-7.md) 的 23 个入口已逐项通过本地复审。** 代码验收点 `7047662`。本轮分组运行完整检查，207 项通过。下一步为[阶段 7.2](./implementation-plan.md#阶段-7--正式发布准备)的使用环境验证。最近一次远端基准为阶段 6 的 `8c569bc`，通过 [GitHub Actions 五项任务、181 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53148069329)。阶段 7.1 新增的检查仍待远端验证。
+**[阶段 7.1](./stage-7.md) 已通过本地和远端验收。** `main` 上的 `fab98f7` 通过 [GitHub Actions 六项任务、207 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53154577607)。正在执行[阶段 7.2](./implementation-plan.md#阶段-7--正式发布准备)使用环境验证。
 
 [Douban](./stage-6.md#douban-升级到-preview7) 和 [Biji 普通版及 WDF 版](./stage-6-biji.md#biji-升级到-preview7) 的本地迁移分支均已升级到 `0.1.0-preview.7`。保留该版本为回退基准。换机时按[交接步骤](#阶段-6-交接)单独转移应用备份。One 可独立构建、安装、升级与回退。两个应用主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
