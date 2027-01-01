@@ -1,8 +1,6 @@
 import { watchGlass } from './_internal/glass'
 import {
-  useImperativeHandle,
-  useLayoutEffect,
-  useRef,
+  useCallback,
   useId,
   type ComponentPropsWithRef,
   type MouseEventHandler,
@@ -149,18 +147,32 @@ export function Button({
   const hasTip = tooltip && !disabled
   const pill = shape === 'pill'
   const glass = variant === 'glass'
-  const paired = !!onRemove
-  const target = useRef<HTMLButtonElement>(null)
-  // Toggling the independent remove action changes the main button's parent.
-  useImperativeHandle(ref, () => target.current!)
-  useLayoutEffect(() => {
-    if (glass && target.current) return attachGlass(target.current)
-  }, [glass, paired])
+  // Keep the DOM ref live while a sibling restores focus in its layout effect.
+  const glassRef = useCallback(
+    (button: HTMLButtonElement | null) => {
+      if (!button) return
+      const detach = attachGlass(button)
+      if (typeof ref === 'function') {
+        const cleanup = ref(button)
+        return () => {
+          detach()
+          if (typeof cleanup === 'function') cleanup()
+          else ref(null)
+        }
+      }
+      if (ref) ref.current = button
+      return () => {
+        detach()
+        if (ref) ref.current = null
+      }
+    },
+    [ref],
+  )
 
   const main = (
     <button
       {...props}
-      ref={target}
+      ref={glass ? glassRef : ref}
       data-wm-ui=""
       data-shape={shape}
       data-size={size}

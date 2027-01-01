@@ -4,6 +4,34 @@ import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
 
 for (const engine of [chromium, webkit]) {
+  test('应用布局 · 无过渡且触发器未获焦时关闭抽屉仍回焦 · ' + engine.name(), async (t) => {
+    const browser = await engine.launch()
+    t.after(() => browser.close())
+    const page = await browser.newPage({
+      reducedMotion: 'reduce',
+      viewport: { width: 1150, height: 820 },
+    })
+    page.setDefaultTimeout(6500)
+    await page.goto((await serve(t, process.cwd())) + '/components/site-shell/')
+    await page.getByRole('slider', { name: '调整预览宽度百分比' }).press('Home')
+    const frame = page.frameLocator('iframe')
+    const opener = frame.getByRole('button', { name: '打开侧边栏' })
+    const drawer = frame.getByRole('dialog')
+    await opener.waitFor()
+    // WebKit pointer activation can leave the document body focused. Exercise that path in both engines.
+    await opener.evaluate((button) => {
+      if (!(button instanceof HTMLButtonElement)) throw new Error('侧栏触发器应为原生按钮')
+      const doc = button.ownerDocument
+      if (doc.activeElement instanceof HTMLElement) doc.activeElement.blur()
+      button.click()
+    })
+    await drawer.waitFor()
+    assert.equal(await drawer.evaluate((el) => el.getAnimations().length), 0)
+    await page.keyboard.press('Escape')
+    await drawer.waitFor({ state: 'hidden' })
+    assert(await opener.evaluate((el) => el.ownerDocument.activeElement === el))
+  })
+
   test('应用布局 · 隔离预览、宽度重置与状态保留 · ' + engine.name(), async (t) => {
     const browser = await engine.launch()
     t.after(() => browser.close())
