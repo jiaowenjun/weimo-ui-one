@@ -57,7 +57,8 @@ code,
 pre {
   font-family: ui-monospace, Menlo, Consolas, monospace;
 }
-.sr-only {
+.sr-only,
+.tag-card .canvas p {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -88,7 +89,7 @@ aside {
   height: calc(100dvh - 32px);
   overflow: auto;
 }
-nav {
+:is(aside, .drawer) > nav {
   padding: 16px;
   display: grid;
   gap: 20px;
@@ -417,6 +418,13 @@ h2 {
   border-radius: 50%;
   background: var(--slider);
 }
+.example-switcher,
+.choices {
+  flex-wrap: wrap;
+}
+.example-switcher .copy {
+  white-space: nowrap;
+}
 .choices {
   gap: 6px;
 }
@@ -468,4 +476,66 @@ h2 {
   .tool {
     border-color: CanvasText;
   }
+}
+.tag-stage {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding-block: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tag-stage > div {
+  box-sizing: border-box;
+  width: min(100%, 380px);
+  border-radius: 8px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  padding: 12px;
+  font-size: 13px;
+}
+.tag-card .canvas > div {
+  max-width: 100%;
+}
+.tag-card .canvas > div:has(> [role='group']),
+.sample > div:has(> [role='group']) {
+  width: min(100%, 354px);
+}
+.restore {
+  display: grid;
+  place-items: center;
+  margin-inline-end: -6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.restore:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+:is(.sample, .tag-stage) p {
+  margin-top: 10px;
+  color: var(--secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+:is(.sample, .tag-stage) form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+:is(.sample, .tag-stage) form input {
+  min-width: 0;
+  flex: 1;
+}
+:is(.sample, .tag-stage) form :is(button, input),
+.tag-stage > div > button {
+  background: var(--paper);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.tag-stage > div > button {
+  margin-top: 8px;
 }

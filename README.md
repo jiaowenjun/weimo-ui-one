@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 当前可从本地文档站安装 `button`。文字、图标和可移除胶囊共用这一个入口。标签导航 `tree` 是下一项，尚未开放安装。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree` 和 `breadcrumb`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -10,7 +10,7 @@
 
 [打开交互预览](./docs/theme-preview.html) · [样式系统与换肤指南](./docs/style-system.md)
 
-橙蓝组合用橙色强调主操作，蓝色标记当前标签和焦点。可以切换单色橙、单色蓝，或自定义两种颜色。整站可在 `html` 上设 `data-wm-brand="orange-blue"` 和 `data-wm-mode="auto"` 跟随系统明暗变化。局部换肤时将弹层挂在同一个品牌区域。
+橙蓝组合用橙色强调主操作，蓝色标记菜单高亮和键盘焦点。标签树选中行沿用原站的中性底色。可以切换单色橙、单色蓝，或自定义两种颜色。整站可在 `html` 上设 `data-wm-brand="orange-blue"` 和 `data-wm-mode="auto"` 跟随系统明暗变化。局部换肤时将弹层挂在同一个品牌区域。
 
 [![橙蓝品牌主题预览](./docs/theme-preview.png)](./docs/theme-preview.html)
 
@@ -35,6 +35,33 @@ export function SaveNote({ save }: { save: () => void }) {
 默认文字按钮使用中性描边。品牌主操作用 `variant="solid"`，图标和胶囊分别用 `shape="icon"` 和 `shape="pill"`。详见[按钮样式与交互对照](./docs/style-system.md#按钮与-weimo-ui-core-的对照)。
 
 单装写入 `button.tsx`、`button.module.css` 和 `_internal/theme.css`，没有新增运行依赖。使用自定义目录时，把示例中的 `@/components` 改成项目的 `aliases.components`。同一页还提供[图标](./site/examples/star.tsx)和[可移除胶囊](./site/examples/tag.tsx)示例，完整选项见[按钮契约](./docs/source-architecture.md#2-button-的用户边界)。
+
+## 安装标签导航
+
+浏览与筛选多级标签选 `tree`。仅展示当前路径并返回上级选 `breadcrumb`。下面两条命令可以单独运行，地址以本地文档站显示的端口为准。
+
+```sh
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/tree.json
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/breadcrumb.json
+```
+
+```tsx
+import { TagTree } from "@/components/weimo/tree"
+
+export function Categories() {
+  return (
+    <TagTree
+      label="笔记分类"
+      nodes={[{ tag: "阅读", children: [{ tag: "阅读/日记", itemCount: 0 }] }]}
+      defaultSelectedTag="阅读/日记"
+    />
+  )
+}
+```
+
+`tree` 写入 5 个文件，`breadcrumb` 写入 3 个文件。两者使用相同的主题文件和 Radix 下拉菜单依赖。单装树且不提供操作时，浏览器不请求菜单脚本。示例包括[分类筛选](./site/examples/facets.tsx)、[笔记管理](./site/examples/notes.tsx)、[返回上级](./site/examples/path.tsx)和[两项联动](./site/examples/linked.tsx)。
+
+在标签树或标签面包屑页，依次选择「日记」「晨间」，再点击上方面包屑中的「写作」，可以查看路径与选中项如何同步。展开页面底部的「使用示例」即可切换示例、调整组件目录和复制代码。
 
 ## 本地预览与验收
 

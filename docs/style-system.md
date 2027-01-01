@@ -78,7 +78,8 @@
 | 页面和卡片 | `canvas`、`surface`、`subtle`、`line` | 中性底色保持稳定。`line` 只作分隔，交互边界用 `control` |
 | 正文与提示 | `text`、`muted` | 同层级内容使用同一文字色。不要靠降低透明度生成可读提示 |
 | 主操作 | `action`、`on-action`、`action-hover`、`action-pressed`、`action-ink` | 实心按钮用成对前景和背景，编辑等文字操作用 `action-ink` |
-| 标签与菜单 | `selected`、`selected-ink` | 选中同时显示浅底、强调文字和形状标志，当前标签使用 `aria-current` |
+| 菜单高亮 | `selected`、`selected-ink` | 菜单高亮项使用品牌辅助色与焦点轮廓 |
+| 标签树 | `tree-selected`、`tree-hover`、`tree-ink` | 沿用 TagTree 的单层圆角底色与正文色，当前标签使用 `aria-current`。键盘焦点独立显示 |
 | 键盘与输入 | `focus`、`control` | 键盘焦点使用 2px 外环和 3px 间隔。选中状态不能代替焦点 |
 | 统计图 | `data` | 活跃度用同一色相，零值用 `subtle`，其余四档用 `data` 与 `surface` 按 23%、46%、72%、100% 混合。提供日期和数值文本 |
 | 状态反馈 | `success`、`info`、`warning`、`danger` | 状态色只随明暗变化。搭配图标或明确文字，删除、失败始终保留危险语义 |

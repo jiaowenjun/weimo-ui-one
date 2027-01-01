@@ -4,7 +4,7 @@
 
 ## 1. 从安装结果反推目录
 
-使用单一私有 pnpm 工程和锁文件。以下是首批目标结构。已建立清单、共享主题、站点和验证工具。按钮已可独立安装，标签导航及其私有实现安排在迁移阶段 2。
+使用单一私有 pnpm 工程和锁文件。以下三个入口均可从本地文档站独立安装。
 
 ```text
 weimo-ui-one/
@@ -14,6 +14,8 @@ weimo-ui-one/
     button.module.css
     tree.tsx
     tree.module.css
+    breadcrumb.tsx
+    breadcrumb.module.css
     _internal/
       theme.css                       全部成品共享
       tree-state.ts                   标签树纯计算
@@ -29,8 +31,8 @@ weimo-ui-one/
 
 | 位置 | 负责什么 | 不应依赖什么 |
 | --- | --- | --- |
-| `button.tsx`、`tree.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
-| `_internal/tree-state.ts` | 索引、祖先、展开决策及选择意图的纯计算 | React、DOM、菜单库、网络 |
+| `button.tsx`、`tree.tsx`、`breadcrumb.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
+| `_internal/tree-state.ts` | 索引、祖先、展开决策及选择意图的纯计算 | React 运行时、DOM、菜单库、网络 |
 | `_internal/tag-actions.tsx` | 菜单原语、动作展示、焦点恢复、Portal 目标 | 树组件本身、业务权限、路由、存储 |
 | CSS Module | 组件布局、状态选择器、响应式细节 | 其他成品类名、宿主 DOM 顺序、品牌名 |
 | `_internal/theme.css` | 共享语义变量、明暗和系统偏好 | 具体组件布局、全局重置 |
@@ -102,7 +104,7 @@ export function PageControls({ back, next }: { back: () => void; next: () => voi
 
 `tree` 专用于 `weimo-ui-tagtree` 的标签导航与筛选。运行时仅导出 `TagTree`，公开类型仅 `TagNode` 和 `TagTreeProps`。行、箭头、计数、菜单、状态算法及样式均为实现细节。用有名称的嵌套列表和并列按钮表达选择、展开、菜单，遵循[折叠交互规范](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)，无需通用树引擎。
 
-### 计划公开的类型
+### 公开类型
 
 ```tsx
 import type { ReactNode } from "react"
@@ -169,9 +171,15 @@ export type TagTreeProps = {
 
 - **Biji 标签管理**。两组同名「日记」返回各自完整路径，选中祖先展开、分支恢复、零计数、「未标签」禁用菜单、受控重命名和删除后回焦。
 - **Douban 分面筛选**。实际层级、显示名与路径段数不同。切换分类或重复点击可清除筛选，无行内操作，不从展示文字反推业务值。
-- **与面包屑联动**。在下一批验证 `breadcrumb` 独立接收当前标签并返回完整前缀，普通标签按 `/` 分段，复杂筛选显式传入 `tag` 与 `label` 组成的层级。共享状态放在使用方。单装其中任意一个都不要求另一个存在。
+- **与面包屑联动**。`breadcrumb` 独立接收当前标签并返回完整前缀，普通标签按 `/` 分段，复杂筛选显式传入 `tag` 与 `label` 组成的层级。共享状态放在使用方。单装其中任意一个都不要求另一个存在。
 
-## 4. 后续成品沿用的边界
+## 4. TagBreadcrumb 的用户边界
+
+`breadcrumb` 公开 `TagBreadcrumb` 和 `TagBreadcrumbProps`。`tag` 与 `items` 二选一。`tag` 按斜杠分段，沿用 TagBread 的空段过滤与首尾空白处理，依次生成完整前缀。值本身包含特殊分隔符或实际层级不同时，传入与路径顺序一致的 `items`，每项提供唯一的 `tag` 和显示用的 `label`。当前项标记 `aria-current="page"`。空路径不显示导航。
+
+`maxVisible` 默认为 4，最少显示首尾两级。超出限制时将中间层级放进菜单。上级按钮和省略菜单都向 `onSelect` 回传完整值，由宿主更新路径。省略回调时仅展示路径。`label` 定义导航的可访问名称，`prefix`、`separator` 自定义前缀和分隔符。局部换肤的 `portalContainer` 语义与树一致。面包屑直接引入 Radix 菜单，单装无需树的私有状态与操作文件。见[独立示例](../site/examples/levels.tsx)和[联动示例](../site/examples/linked.tsx)。
+
+## 5. 后续成品沿用的边界
 
 | 场景 | 留在组件内 | 留给应用 | 必须先验证的风险 |
 | --- | --- | --- | --- |

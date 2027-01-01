@@ -148,14 +148,17 @@ export function checkInstallation(
   source: string,
   components: string,
   previous: Map<string, string>,
-  name: string,
+  ...names: string[]
 ) {
   const expected = new Map(previous)
-  const item = readRegistry(source).items.find((entry) => entry.name === name)
-  assert(item?.files)
-  for (const file of item.files) {
-    const relative = file.path.slice('registry/weimo/'.length)
-    expected.set(join('src', components, 'weimo', relative), digest(join(source, file.path)))
+  const items = readRegistry(source).items
+  for (const name of names) {
+    const item = items.find((entry) => entry.name === name)
+    assert(item?.files)
+    for (const file of item.files) {
+      const relative = file.path.slice('registry/weimo/'.length)
+      expected.set(join('src', components, 'weimo', relative), digest(join(source, file.path)))
+    }
   }
   assert.deepEqual(sourceSnapshot(root), expected, '宿主文件被改写、组件内容或安装位置不符')
 }

@@ -1,24 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { noteTags } from '../components/tag-scenarios.ts'
+import { expansionCases } from '../components/tag-scenarios.ts'
 import observed from './golden/observed.json' with { type: 'json' }
 import versions from './golden/versions.json' with { type: 'json' }
-
-// Stage 2 will supply the candidate browser trace to these same expectations.
-// Do not snapshot the legacy optimistic expansion as the new behavior.
-const [parent] = noteTags
-export const expansionCases = {
-  controlled: {
-    input: { expandedTags: [], selectedTag: null },
-    action: '展开 写作',
-    expected: { events: [['expand', [parent.tag]]], expanded: false },
-  },
-  held: {
-    input: { expandedTags: [], selectedTag: parent.children[0].tag },
-    action: '收起 写作',
-    expected: { events: [], expanded: true },
-  },
-} as const
 
 test('旧版反例 · 未确认的展开和受保护的祖先都必须被新契约拒绝', () => {
   for (const baseline of Object.values(observed)) {

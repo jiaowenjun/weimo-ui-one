@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChevronLeft, Menu, Monitor, Moon, Sun, X } from 'lucide-react'
 import catalog from '../registry.json'
-import { ButtonPage } from './ButtonPage'
 import { Guide, Install } from './Installation'
 import '../registry/weimo/_internal/theme.css'
 import './site.css'
+
+const ButtonPage = lazy(() => import('./ButtonPage'))
+const TreePage = lazy(() => import('./TreePage'))
+const BreadcrumbPage = lazy(() => import('./BreadcrumbPage'))
 
 const modes = {
   auto: { next: 'light', label: '切换到浅色主题', Icon: Monitor },
@@ -65,7 +68,7 @@ function App() {
           )}
         </div>
         <div className="links">
-          <p>weimo-ui-one</p>
+          <p>组件</p>
           {components.map((item) => (
             <a
               key={item.name}
@@ -154,7 +157,11 @@ function App() {
         {selected ? (
           <>
             <Install name={selected.name} />
-            {selected.name === 'button' && <ButtonPage dark={dark} />}
+            <Suspense fallback={<p role="status">正在加载示例…</p>}>
+              {selected.name === 'button' && <ButtonPage dark={dark} />}
+              {selected.name === 'tree' && <TreePage />}
+              {selected.name === 'breadcrumb' && <BreadcrumbPage />}
+            </Suspense>
           </>
         ) : (
           <Guide />

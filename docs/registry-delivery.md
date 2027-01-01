@@ -1,10 +1,10 @@
 # 用 shadcn 安装与升级
 
-当前可[从本地文档站安装按钮](../README.md#安装按钮)。在 `/components/button/` 展开「按需安装」即可复制完整的条目 URL 命令，无需配置命名空间。也可将 `@weimo` 配置为本站的 `/r/{name}.json` 完整地址。正式域名和版本尚未分配，`example.invalid` 仅为占位符。
+本地文档站提供[按钮](../README.md#安装按钮)和[标签导航](../README.md#安装标签导航)。在对应组件页展开「按需安装」即可复制完整的条目 URL 命令，无需配置命名空间。也可将 `@weimo` 配置为本站的 `/r/{name}.json` 完整地址。正式域名和版本尚未分配，`example.invalid` 仅为占位符。
 
 ## 1. 用户只选成品
 
-一次配置来源，之后按需添加。以下以迁移阶段 2 的标签导航为例说明发布后的用法，`tree` 尚未开放安装。无需先装 Weimo 基础包、主题、行、菜单或工具函数。
+一次配置来源，之后按需添加。以下以标签树为例。无需先装 Weimo 基础包、主题、行、菜单或工具函数。
 
 ```sh
 npx shadcn add @weimo/tree
@@ -64,7 +64,8 @@ npx shadcn add @weimo/button --dry-run
 | --- | --- | --- |
 | `button` | `button.tsx`、`button.module.css`、`_internal/theme.css` | 无 |
 | `tree` | `tree.tsx`、`tree.module.css`、`_internal/tree-state.ts`、`_internal/tag-actions.tsx`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
-| 两项合装 | 两个入口、两个 CSS Module、两个树私有文件、一份共享主题，共 7 份 | 同单装 `tree` |
+| `breadcrumb` | `breadcrumb.tsx`、`breadcrumb.module.css`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
+| `button` 与 `tree` 合装 | 两个入口、两个 CSS Module、两个树私有文件、一份共享主题，共 7 份 | 同单装 `tree` |
 
 静态站点一项一份 JSON，各自包含所需文件的完整内容。主题会出现在多个下载响应中，宿主磁盘上只有一个目标路径。分开统计下载字节、落盘文件、npm 依赖和浏览器实际请求。`tree` 的纯导航用法也会安装菜单包，首屏是否请求由构建产物和用法决定。
 

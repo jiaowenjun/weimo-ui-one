@@ -25,6 +25,68 @@
           "target": "@components/weimo/_internal/theme.css"
         }
       ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:component",
+      "title": "标签树",
+      "description": "筛选分类、浏览和管理多级标签。",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu@2.3.3"
+      ],
+      "files": [
+        {
+          "path": "registry/weimo/tree.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/tree.tsx"
+        },
+        {
+          "path": "registry/weimo/tree.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/tree.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/tree-state.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/tree-state.ts"
+        },
+        {
+          "path": "registry/weimo/_internal/tag-actions.tsx",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/tag-actions.tsx"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:component",
+      "title": "标签面包屑",
+      "description": "显示当前标签路径，返回上级或选择折叠层级。",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu@2.3.3"
+      ],
+      "files": [
+        {
+          "path": "registry/weimo/breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/breadcrumb.tsx"
+        },
+        {
+          "path": "registry/weimo/breadcrumb.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/breadcrumb.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
     }
   ]
 }

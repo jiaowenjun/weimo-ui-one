@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { Project } from 'ts-morph'
 import { buildRegistry } from '../scripts/build-registry.ts'
 import { checkOutput, readRegistry } from '../scripts/registry.ts'
 import { makeFixture, put } from './consumer/fixture.ts'
@@ -22,6 +23,28 @@ test('button 仅安装入口、样式与共享主题，且不附带运行依赖'
     '@components/weimo/button.module.css',
     '@components/weimo/button.tsx',
   ])
+})
+
+test('标签导航只导出成品与约定类型，两个入口可以独立安装', () => {
+  const project = new Project({ skipAddingFilesFromTsConfig: true })
+  const catalog = readRegistry(process.cwd())
+  for (const [name, symbols, count] of [
+    ['tree', ['TagNode', 'TagTree', 'TagTreeProps'], 5],
+    ['breadcrumb', ['TagBreadcrumb', 'TagBreadcrumbProps'], 3],
+  ] as const) {
+    const item = catalog.items.find((entry) => entry.name === name)
+    assert(item?.files)
+    assert.equal(item.files.length, count)
+    assert.deepEqual(item.dependencies, ['@radix-ui/react-dropdown-menu@2.3.3'])
+    const entry = project.addSourceFileAtPath('registry/weimo/' + name + '.tsx')
+    assert.deepEqual(
+      entry
+        .getExportSymbols()
+        .map((symbol) => symbol.getName())
+        .sort(),
+      symbols,
+    )
+  }
 })
 
 test('私有条目不能通过独立安装名发布', (t) => {

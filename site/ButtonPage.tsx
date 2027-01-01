@@ -1,7 +1,7 @@
 import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
 import { Ellipsis, Menu, Share } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
-import { Code } from './Installation'
+import { Examples } from './Examples'
 import { SaveButton } from './examples/save'
 import save from './examples/save.tsx?raw'
 import { StarButton } from './examples/star'
@@ -78,43 +78,6 @@ const samples = [
   { name: '胶囊', Demo: TagButton, source: tag },
 ] as const
 
-function Examples() {
-  const [sample, setSample] = useState<(typeof samples)[number]>(samples[0])
-  const [reset, setReset] = useState(0)
-  const [alias, setAlias] = useState('@/components')
-  const source = sample.source
-    .replace('../../registry/weimo/', alias.trim().replace(/\/+$/, '') + '/weimo/')
-    .trim()
-  return (
-    <section className="surface prose" id="examples">
-      <div className="row">
-        <h2>使用示例</h2>
-        <button className="copy" onClick={() => setReset(reset + 1)}>
-          重置示例
-        </button>
-      </div>
-      <div className="choices" role="group" aria-label="示例类型">
-        {samples.map((item) => (
-          <button key={item.name} aria-pressed={item === sample} onClick={() => setSample(item)}>
-            {item.name}
-          </button>
-        ))}
-      </div>
-      <div className="canvas">
-        <sample.Demo key={reset} />
-      </div>
-      <label className="alias">
-        组件目录 <input value={alias} onChange={(e) => setAlias(e.target.value)} />
-      </label>
-      <Code label="App.tsx" source={source} />
-      <p>
-        每种用法共用一个安装入口。默认按钮不提交表单，显式设置 <code>type="submit"</code>{' '}
-        才会提交。图标按钮需提供可访问名称，胶囊的移除操作有独立的名称和事件。
-      </p>
-    </section>
-  )
-}
-
 function RemovableLabel() {
   const [visible, setVisible] = useState(true)
   return visible ? (
@@ -156,7 +119,7 @@ function IconRow({ glass, disabled }: { glass?: boolean; disabled: boolean }) {
   ))
 }
 
-export function ButtonPage({ dark }: { dark: boolean }) {
+export default function ButtonPage({ dark }: { dark: boolean }) {
   const mode = dark ? 'dark' : 'light'
   return (
     <>
@@ -250,7 +213,11 @@ export function ButtonPage({ dark }: { dark: boolean }) {
           </Button>
         )}
       </Preview>
-      <Examples />
+      <Examples samples={samples}>
+        <p>
+          图标按钮需提供可访问名称。默认按钮不提交表单，显式设置 <code>type="submit"</code> 才会提交。
+        </p>
+      </Examples>
     </>
   )
 }

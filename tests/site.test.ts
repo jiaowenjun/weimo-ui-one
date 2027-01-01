@@ -11,6 +11,8 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
   assert.deepEqual(await (await fetch(origin + '/r/registry.json')).json(), manifest)
   for (const name of [
     'row',
+    'tree-state',
+    'tag-actions',
     'delivery-probe',
     'slider',
     'retired',
@@ -49,11 +51,14 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
     await button(name).getByText('已复制').waitFor()
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected)
   }
-  await page.locator('summary').click()
+  const examples = page.locator('#examples')
+  assert.equal(await examples.getAttribute('open'), null)
+  await page.locator('summary').filter({ hasText: '按需安装' }).click()
   const command = 'npx shadcn@' + pkg.devDependencies.shadcn + ' add ' + origin + '/r/button.json'
   assert.equal(await page.locator('.command').innerText(), command)
   await copy('复制命令', command)
   assert.equal((await fetch(origin + '/r/button.json')).status, 200)
+  await examples.locator('summary').click()
   await page.getByRole('textbox', { name: '组件目录' }).fill('@/parts')
   const code = page.locator('#examples pre code')
   for (const name of ['文字', '图标', '胶囊']) {
@@ -85,6 +90,11 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
     JSON.parse(await page.locator('pre').nth(1).innerText()).registries['@weimo'],
     origin + '/r/{name}.json',
   )
+  await page.getByRole('link', { name: '查看按钮用法' }).click()
+  await examples.locator('pre').waitFor()
+  const position = await examples.boundingBox()
+  assert(position && position.y >= 0 && position.y < page.viewportSize()!.height)
+  await page.goBack()
   await page.getByRole('link', { name: '返回组件目录' }).click()
   await page.waitForURL(origin + '/components/button/')
   await button('蓝色').click()
