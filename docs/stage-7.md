@@ -23,3 +23,4 @@
 | [`card`](../site/CardPage.tsx) | `Card` | 3 / 0 | 1 | 核对可选插槽、元信息折叠与受控状态。 |
 | [`glass-label`](../site/GlassLabelPage.tsx) | `GlassLabel` | 5 / 0 | 1 | 核对两种尺寸、底色识别和原生属性边界。 |
 | [`animated-number`](../site/AnimatedNumberPage.tsx) | `AnimatedNumber` | 3 / 0 | 1 | 核对中断续滚、首帧、格式化及减少动态效果。 |
+| [`notice`](../site/NoticePage.tsx) | `Notice` | 5 / 0 | 1 | 核对到期回调、进度确认和清空内容后的退场。 |

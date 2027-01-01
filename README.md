@@ -105,6 +105,7 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/dialog.json
 npx shadcn@4.24.1 add http://127.0.0.1:4173/r/card.json
 npx shadcn@4.24.1 add http://127.0.0.1:4173/r/glass-label.json
 npx shadcn@4.24.1 add http://127.0.0.1:4173/r/animated-number.json
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/notice.json
 ```
 
 | 入口 | 用法 |

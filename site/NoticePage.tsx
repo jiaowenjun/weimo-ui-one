@@ -1,3 +1,5 @@
+import type { NoticeProps } from '../registry/weimo/notice'
+import { Api } from './Api'
 import { Bell, Check, Copy, LoaderCircle, Moon, PanelLeft, Search } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '../registry/weimo/button'
@@ -124,6 +126,25 @@ export default function NoticePage({ dark }: { dark: boolean }) {
           延后显示对勾。
         </p>
       </Examples>
+      <Api<NoticeProps>
+        name="Notice"
+        types={['NoticeProps']}
+        rows={[
+          [
+            ['children', 'role'],
+            '传入消息即显示。保留组件并清空内容可播放退场动画。根元素为 div，默认角色 status，可用原生属性调整。',
+          ],
+          [
+            ['duration', 'onDismissed'],
+            '传有限正数设置毫秒计时，默认常驻。到期调用一次回调，宿主负责清空消息。更换消息会重新计时。',
+          ],
+          [
+            ['progress'],
+            '传数字显示进度环，范围 0 到 100。非有限值按 0 处理。进度环仅作装饰，消息中也应说明进度。',
+          ],
+          [['done'], '默认进度达到 100 时显示完成标记。可传 false 等待服务端确认，再设为 true。'],
+        ]}
+      />
     </>
   )
 }
