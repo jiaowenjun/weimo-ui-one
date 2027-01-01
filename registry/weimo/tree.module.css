@@ -1,5 +1,6 @@
 .tree {
   --wm-tree-tool: 28px;
+  --wm-tree-muted: light-dark(#636363, #a3a3a3);
   --wm-tree-height: var(--wm-control-height);
   --wm-tree-ink: light-dark(#171717, #fafafa);
   --wm-tree-selected: light-dark(#f1f0ee, #262626);
@@ -42,7 +43,7 @@
   position: absolute;
   inset-block: 0;
   inset-inline-start: calc(13px - var(--wm-tree-indent));
-  border-inline-start: 1px solid var(--wm-line);
+  border-inline-start: 1px solid light-dark(#e0e0e0, #474747);
 }
 .branch {
   display: grid;
@@ -100,7 +101,7 @@
   width: 20px;
   height: 20px;
   font-size: 1.05rem;
-  color: var(--wm-muted);
+  color: var(--wm-tree-muted);
 }
 .icon svg {
   width: 15px;
@@ -115,7 +116,7 @@
 }
 .count {
   padding-inline-end: 6px;
-  color: var(--wm-muted);
+  color: var(--wm-tree-muted);
   font-variant-numeric: tabular-nums;
 }
 .tree .tool,
@@ -126,7 +127,7 @@
   inline-size: var(--wm-tree-tool);
   block-size: var(--wm-tree-tool);
   border-radius: 50%;
-  color: var(--wm-muted);
+  color: var(--wm-tree-muted);
 }
 .tool svg {
   transition: transform var(--wm-motion) var(--wm-ease);

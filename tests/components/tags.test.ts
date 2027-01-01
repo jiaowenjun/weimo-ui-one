@@ -37,6 +37,29 @@ for (const engine of [chromium, webkit]) {
     }
   })
 
+  test(engine.name() + ' · 纯导航的图标、计数、箭头和层级线保持中性灰', async (t) => {
+    const origin = await serve(t, process.cwd())
+    const browser = await engine.launch()
+    t.after(() => browser.close())
+    const page = await browser.newPage({ reducedMotion: 'reduce' })
+    await page.goto(origin + '/components/tree/')
+    const tree = page.getByRole('group', { name: '标签导航' })
+    const parent = tree.locator('[data-tag="研究"]')
+    await parent.click()
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme })
+      const dark = colorScheme === 'dark'
+      const muted = dark ? 'rgb(163, 163, 163)' : 'rgb(99, 99, 99)'
+      const colors = await parent.evaluate((el) => [
+        getComputedStyle(el.querySelector('svg')!).color,
+        getComputedStyle(el.lastElementChild!).color,
+        getComputedStyle(el.nextElementSibling!).color,
+        getComputedStyle(el.closest('li')!.querySelector('ul')!, '::before').borderInlineStartColor,
+      ])
+      assert.deepEqual(colors, [muted, muted, muted, dark ? 'rgb(71, 71, 71)' : 'rgb(224, 224, 224)'])
+    }
+  })
+
   test(engine.name() + ' · 分面筛选、笔记管理、完整路径与标签联动', async (t) => {
     const origin = await serve(t, process.cwd())
     const browser = await engine.launch()

@@ -27,3 +27,13 @@ pnpm check
 | Biji | [c829820](https://github.com/jiaowenjun/weimo-biji/tree/c829820/frontend/web) | 0.3.0 / 0.5.0 | `b32174fa20f9` | 18 | 在仓库根用 pnpm 11.9.0，生产构建含预算检查、13 项行为测试、类型与契约检查通过 |
 
 用 `node scripts/trials/baseline.ts` 只读检查同级原版。工作树分别运行 `pnpm install --frozen-lockfile`，Douban 执行 `pnpm build && pnpm test`，Biji 执行 `pnpm --filter biji-react build && pnpm --filter biji-react test`。先把两份 frontend/web/dist 保存到仓库外，再在工作树中试装、检查新增依赖与文件、按新锁文件重装，重复原构建与测试。原有大分包提示、Biji 的 Vite 配置与旧包 source map 警告仍在。
+
+## Douban 分面与按钮
+
+在 `frontend/web` 补根 TS、应用 TS 和 Vite 的 `@/*` 映射以及 [components.json](./registry-delivery.md)。从 One 预览地址用官方 CLI 预演后先装树再装按钮，5 + 2 个文件，共享一份主题。保留原模板、对话框、其他 Core 消费者及顶栏 TagBread。试接只改变侧栏、欢迎与登录相关调用。工作树的首个本地回退点为 `8d985bf`。
+
+- 分面继续由 `byTag` 映射，`TagNode` 使用真实 children。省略操作回调，显式传 `null` 清空选择。展开集合复制后交回宿主。键盘与触摸均从全部标记展开影视、中国，激活剧情得到 `movie/country/中国/genre/剧情`，URL 的 facet 值为 `country=中国;genre=剧情`。重复选择清空，再切图书。未请求 tag-actions。
+- 登录模拟使用合成用户，检查空值禁用、验证、提交、Esc 返回侧栏触发器。保留原对话框布局。下载仍是可聚焦的原生链接，按 UA 分别核对 v0.5.5 的 Mac DMG 与 Windows EXE 地址，不下载文件。间距用应用类显式声明，CTA 与弹窗不再依赖旧按钮类。
+- Chromium 和 WebKit 桌面截图中 CTA 高 34px、间距 6px，三级行相对首级左移入 42px，宽 214px、高 40px，圆角 8px。触摸模式目标增至 44px。选中背景取旧版伪元素、新版行，分别验证浅色 #f1f0ee、深色 #262626，无左侧色条。
+- 截图发现图标、行尾计数及引导线偏蓝。原版依赖 Core 灰阶，One 使用带蓝相的共享 muted 和 line。新增[两条浏览器用例](../tests/components/tags.test.ts)在旧产物均失败。只在树内改回中性灰，线条沿用原 88% / 28% 灰。操作区与计数选用 #636363 / #a3a3a3，保留比旧占位文字更高的对比度。键盘焦点环独立显示。
+- 再装校验过的树，原 18 项应用测试、TS 和生产构建通过。此轮 Chromium 实际请求的 JS 从 208,667 B 增到 212,381 B，CSS 从 10,866 B 增到 14,284 B。JS 和 CSS 各增加一次请求，原因是 Vite 提取共享树样式模块。后续版本的复核见下文。
