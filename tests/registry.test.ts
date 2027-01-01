@@ -311,3 +311,19 @@ test('图片查看组合对话框、菜单与磨砂按钮，只公开成品和�
     'ImageViewerProps',
   ])
 })
+
+test('上传器完整复用图片查看，文件处理无独立入口', () => {
+  const items = readRegistry(process.cwd()).items
+  const uploader = items.find(({ name }) => name === 'image-uploader')!
+  const viewer = items.find(({ name }) => name === 'image-viewer')!
+  assert.deepEqual(uploader.dependencies, viewer.dependencies)
+  assert.deepEqual(
+    uploader.files!.map((file) => file.path).sort(),
+    [
+      ...viewer.files!.map((file) => file.path),
+      'registry/weimo/image-uploader.tsx',
+      'registry/weimo/image-uploader.module.css',
+      'registry/weimo/_internal/image-file.ts',
+    ].sort(),
+  )
+})

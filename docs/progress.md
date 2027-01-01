@@ -2,11 +2,11 @@
 
 2027-01-01 · `main` · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 5](./stage-5.md) 首组已通过验收，图片组件已完成 `image-viewer`。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**[阶段 5](./stage-5.md) 首组已通过验收，图片组件已完成 `image-viewer`、`image-uploader`。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
-换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出十八个成品。
+换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出十九个成品。
 
 **日常开发、构建和完整验收只需克隆 `weimo-ui-one`。** 对照原版组件时再克隆旧仓库 `weimo-ui`，其中已包含 Core、TagTree 等子项目。阶段 3 的真实应用试接另需 Douban 和 Biji，见文末。
 
@@ -51,6 +51,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 | `heatmap` | [Heatmap](../registry/weimo/heatmap.tsx) · [示例](../site/examples/heatmap.tsx) | 13 周本地日期、五档色阶、受控选择、悬停与键盘提示。 |
 | `stats` | [Stats](../registry/weimo/stats.tsx) · [示例](../site/examples/stats.tsx) | 按项格式化、滚动更新和调序，缺失值与零值分开显示。 |
 | `image-viewer` | [ImageViewer](../registry/weimo/image-viewer.tsx) · [示例](../site/examples/image-viewer.tsx) | 三种展示模式、指针平移、弹层、重试和键盘回焦。 |
+| `image-uploader` | [ImageUploader](../registry/weimo/image-uploader.tsx) · [示例](../site/examples/image-uploader.tsx) | 选择、粘贴、拖放、同名文件、取消重试、过期结果和预览释放。 |
 
 仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、标签操作、弹层内部部件、进度环、底图采样和共享主题随所属组件交付。独立命令使用 `menu`，无需为了标签树预装它。[阶段 4 的三项控件、四项展示组件和侧边栏](./stage-4.md)各自可以单装，无新增运行包。Agent、OCR 及下载的调研项目源码均不在交付范围。
 
@@ -87,7 +88,7 @@ pnpm --filter weimo-ui-core-site... --filter weimo-ui-tagtree-site... build
 
 ## 复验升级、部署和回退
 
-在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。阶段 5 的版本化快照取 `3621e39` 的十三个入口，与当前十八个入口对照。若只检查展示组，可将快照基线换为 `92d843e`（八项）。逐项对照时，通知的上一版为 `9d2078e`（十一项），侧栏的上一版为 `25e9502`（十二项）。
+在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。阶段 5 的版本化快照取 `3621e39` 的十三个入口，与当前十九个入口对照。若只检查展示组，可将快照基线换为 `92d843e`（八项）。逐项对照时，通知的上一版为 `9d2078e`（十一项），侧栏的上一版为 `25e9502`（十二项）。
 
 ```sh
 pnpm build
@@ -125,4 +126,4 @@ node scripts/trials/baseline.ts "$trials"
 
 ## 下一阶段
 
-[阶段 5](./implementation-plan.md#阶段-5--业务包)接下来迁移 `image-uploader`、`image-cutout`。每项对照旧版效果，核对安装范围、实装操作、升级保护和回退。生产发布仍需单独确认。
+[阶段 5](./implementation-plan.md#阶段-5--业务包)接下来迁移 `image-cutout`。每项对照旧版效果，核对安装范围、实装操作、升级保护和回退。生产发布仍需单独确认。

@@ -1,0 +1,107 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  place-items: center;
+  color: light-dark(hsl(0 0% 28%), hsl(0 0% 64%));
+  text-align: center;
+  isolation: isolate;
+  font:
+    400 16px/1.55 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.panel {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-height: 104px;
+  place-items: center;
+  gap: 6px;
+  padding: 15px;
+  cursor: pointer;
+  border: 1px dashed light-dark(hsl(0 0% 68%), hsl(0 0% 50%));
+  border-radius: 16px;
+  background: color-mix(in srgb, light-dark(hsl(40 16% 96%), hsl(0 0% 7%)) 58%, transparent);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+.root[data-state='initial'] .panel:hover,
+.root[data-drag-over] .panel {
+  border-color: light-dark(hsl(0 0% 35%), hsl(0 0% 75%));
+  background: light-dark(hsl(40 12% 92%/0.42), hsl(0 0% 19%/0.42));
+}
+.root[data-state='ready'] .panel {
+  padding: 0;
+  min-height: 0;
+  border-color: transparent;
+  cursor: default;
+}
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.panel:has(:focus-visible) {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+.panel .preview {
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+}
+.title,
+.name {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.title {
+  color: light-dark(#171717, #fafafa);
+  font-size: 16px;
+  font-weight: 650;
+}
+.root small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.root [role='alert'] {
+  color: var(--wm-danger);
+}
+.actions {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 12px;
+}
+.actions > button {
+  flex: none;
+}
+.name {
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}

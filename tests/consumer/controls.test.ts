@@ -8,6 +8,7 @@ import { checkMiniSite } from '../components/mini-site.checks.ts'
 import { checkHeatmap } from '../components/heatmap.checks.ts'
 import { checkStats } from '../components/stats.checks.ts'
 import { checkImageViewer } from '../components/image-viewer.checks.ts'
+import { checkImageUploader } from '../components/image-uploader.checks.ts'
 import { checkSiteShell } from '../components/site-shell.checks.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
@@ -45,6 +46,7 @@ const checks = {
   card: checkCard,
 }
 const business = {
+  'image-uploader': checkImageUploader,
   'image-viewer': checkImageViewer,
   stats: checkStats,
   heatmap: checkHeatmap,
@@ -52,6 +54,7 @@ const business = {
   'site-shell': checkSiteShell,
 }
 const fileCounts: Record<string, number> = {
+  'image-uploader': 13,
   'image-viewer': 10,
   stats: 5,
   heatmap: 4,
@@ -70,6 +73,7 @@ const packages: Record<string, Record<string, string>> = {
   menu,
   dialog,
   'image-viewer': viewerPackages,
+  'image-uploader': viewerPackages,
 }
 for (const profile of profiles) {
   const selected =
@@ -143,7 +147,13 @@ for (const profile of profiles) {
             const requests: string[] = []
             page.on('request', (request) => requests.push(request.url()))
             await check(page, touch)
-            if (dependencySpec || !['slider', 'switch', 'toolbar'].includes(name))
+            if (name === 'image-uploader') {
+              // A local preview triggers browser reads of object URLs, never a server request.
+              assert.deepEqual(
+                requests.filter((url) => !url.startsWith('blob:' + origin + '/')),
+                [],
+              )
+            } else if (dependencySpec || !['slider', 'switch', 'toolbar'].includes(name))
               assert.deepEqual(requests, [])
             assert.deepEqual(errors, [])
             await page.close()

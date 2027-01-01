@@ -165,6 +165,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     }
     put(host, 'src/save.tsx', sample('save'))
     const controls = [
+      'image-uploader',
       'image-viewer',
       'stats',
       'heatmap',
@@ -283,6 +284,13 @@ function NestedDrawer(){
     if (controls.includes('card')) {
       await page.getByRole('button', { name: '展开元信息' }).click()
       await page.getByText('更新于今天 14:06').waitFor()
+    }
+    if (controls.includes('image-uploader')) {
+      await page.locator('input[type=file]').setInputFiles('site/assets/image-view.png')
+      const preview = page.getByRole('img', { name: 'image-view.png' })
+      await preview.waitFor()
+      await page.getByRole('button', { name: '清除图片' }).click()
+      await preview.waitFor({ state: 'detached' })
     }
     if (controls.includes('image-viewer')) {
       await page.getByRole('img', { name: '示例文档' }).dblclick()

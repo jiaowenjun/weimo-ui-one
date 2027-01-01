@@ -68,3 +68,67 @@ for (const engine of [chromium, webkit]) {
     assert.equal(await dialog.evaluate((el) => getComputedStyle(el).animationName), 'none')
   })
 }
+
+for (const engine of [chromium, webkit]) {
+  test('图片上传 · 文件选择、剪贴板晚到、双击预览与取消重试 · ' + engine.name(), async (t) => {
+    const browser = await engine.launch()
+    t.after(() => browser.close())
+    const page = await browser.newPage({ viewport: { width: 390, height: 810 } })
+    page.setDefaultTimeout(8000)
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          read: () =>
+            new Promise((resolve) =>
+              document.addEventListener(
+                'release-paste',
+                () => {
+                  resolve([
+                    {
+                      types: ['image/svg+xml'],
+                      getType: async () =>
+                        new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'], {
+                          type: 'image/svg+xml',
+                        }),
+                    },
+                  ])
+                },
+                { once: true },
+              ),
+            ),
+        },
+      })
+    })
+    await page.goto((await serve(t, process.cwd())) + '/components/image-uploader/')
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    const panel = page.locator('[data-state=initial] > div').first()
+    await panel.waitFor()
+    assert.deepEqual(
+      await panel.evaluate((el) => {
+        const css = getComputedStyle(el)
+        return [css.minHeight, css.borderStyle, css.borderRadius, css.transitionDuration]
+      }),
+      ['104px', 'dashed', '16px', '0.16s, 0.16s'],
+    )
+    await button('粘贴图片').click()
+    const [picker] = await Promise.all([page.waitForEvent('filechooser'), button('选择文件').click()])
+    await picker.setFiles('site/assets/image-view.png')
+    const image = page.getByRole('img', { name: 'image-view.png' })
+    await image.waitFor()
+    await page.evaluate(() => document.dispatchEvent(new Event('release-paste')))
+    await image.dblclick()
+    const dialog = page.getByRole('dialog', { name: 'image-view.png' })
+    await dialog.waitFor()
+    await dialog.getByRole('button', { name: '关闭对话框' }).click()
+    await dialog.waitFor({ state: 'detached' })
+    assert.equal(await image.getAttribute('width'), '640')
+    await button('确认图片').click()
+    await button('取消上传').click()
+    await button('确认图片').click()
+    await page.getByText('上传成功').waitFor()
+    await button('清除图片').click()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.equal(await panel.evaluate((el) => getComputedStyle(el).transitionDuration), '0s')
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
+  })
+}

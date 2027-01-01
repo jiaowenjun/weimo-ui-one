@@ -167,7 +167,7 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       checkInstallation(host, process.cwd(), parts, merged, 'tree')
       assert.notDeepEqual(sourceSnapshot(host), merged)
       await operate(true)
-      const business = ['site-shell', 'image-viewer', 'stats', 'heatmap', 'mini-site']
+      const business = ['site-shell', 'image-uploader', 'image-viewer', 'stats', 'heatmap', 'mini-site']
       const prior = sourceSnapshot(host)
       await add(...business)
       checkInstallation(host, process.cwd(), parts, prior, ...business)
