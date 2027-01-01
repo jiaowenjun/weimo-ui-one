@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch` 和 `toolbar`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar` 和 `menu`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -80,6 +80,14 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/toolbar.json
 - [Toolbar](./site/examples/toolbar.tsx) 可直接放入原生按钮和链接。方向键在可用操作间切换，空间不足时横向滚动。若要复现[磨砂预览](./site/ToolbarPage.tsx)，另装 `button`。
 
 三者均无新增运行依赖。单装各写入 3 个文件，合装共 7 个文件，共用一份主题。升级前先[逐文件核对本地修改](./docs/registry-delivery.md)。
+
+## 安装操作菜单
+
+```sh
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/menu.json
+```
+
+[Menu](./site/examples/menu.tsx) 接收 `ariaLabel` 和 `items`。命令、链接、分组、复选、单选和子菜单都用数据描述。自带更多操作按钮，也能用 `trigger` 传入现有按钮。独立安装使用 `@radix-ui/react-dropdown-menu`，已装树或面包屑的项目可以复用相同版本。
 
 ## 本地预览与验收
 

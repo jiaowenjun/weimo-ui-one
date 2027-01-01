@@ -101,7 +101,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const original = sourceSnapshot(host)
     if (deployed && id === second) {
       const originalPackages = packageSnapshot(host)
-      for (const name of ['row', 'retired', 'slider-probe']) {
+      for (const name of ['row', 'menu-item', 'menu-trigger', 'retired', 'slider-probe']) {
         await assert.rejects(shadcn(host, 'add', '@weimo/' + name, '-y'), (error: Error) => {
           const cause = error.cause
           assert(cause instanceof Error && 'stdout' in cause && 'stderr' in cause)
@@ -130,7 +130,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const sample = (name: string) =>
       readFileSync('site/examples/' + name + '.tsx', 'utf8').replaceAll('../../registry/', '@/parts/')
     put(host, 'src/save.tsx', sample('save'))
-    const controls = ['slider', 'switch', 'toolbar'].filter((name) => names.includes(name))
+    const controls = ['slider', 'switch', 'toolbar', 'menu'].filter((name) => names.includes(name))
     for (const name of controls) put(host, 'src/' + name + '.tsx', sample(name))
     const imports = controls
       .map((name, i) => 'import { Example as Control' + i + ' } from "./' + name + '"')
@@ -163,6 +163,11 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
       const toggle = page.getByRole('switch', { name: '启用' })
       await toggle.press('Space')
       assert.equal(await toggle.isChecked(), false)
+    }
+    if (controls.includes('menu')) {
+      await page.getByRole('button', { name: '笔记命令' }).click()
+      await page.getByRole('menuitem', { name: '编辑笔记' }).click()
+      await page.getByText('正在编辑', { exact: true }).waitFor()
     }
     if (controls.includes('toolbar')) {
       const favorite = page
@@ -209,6 +214,8 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     for (const name of [
       ...absent,
       'row',
+      'menu-item',
+      'menu-trigger',
       'tag-actions',
       'tree-state',
       'theme',

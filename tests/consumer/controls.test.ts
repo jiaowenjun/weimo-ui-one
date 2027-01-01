@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
+import { checkMenu } from '../components/menu.checks.ts'
 import { checkToolbar } from '../components/toolbar.checks.ts'
 import { checkSwitch } from '../components/switch.checks.ts'
 import { checkSlider } from '../components/slider.checks.ts'
@@ -19,7 +21,8 @@ import {
 } from './host.ts'
 
 const profiles: Profile[] = process.argv.includes('--presets') ? ['base', 'radix'] : ['minimal']
-const checks = { slider: checkSlider, switch: checkSwitch, toolbar: checkToolbar }
+const checks = { slider: checkSlider, switch: checkSwitch, toolbar: checkToolbar, menu: checkMenu }
+const overlays: Record<string, [string, string]> = { menu: ['@radix-ui/react-dropdown-menu', '2.3.3'] }
 for (const profile of profiles) {
   for (const [name, check] of Object.entries(checks)) {
     // The three slider installations with golden screenshots run separately on macOS.
@@ -42,8 +45,21 @@ for (const profile of profiles) {
       checkInstallation(host, source, parts, snapshot, name)
       assert.equal(sourceSnapshot(host).size - snapshot.size, 3)
       assert.deepEqual(packageSnapshot(host), installed)
-      assert.deepEqual(dependencies(host), original)
-      assert.deepEqual(installed, locks)
+      const overlay = overlays[name]
+      if (overlay) {
+        const [dependency, version] = overlay
+        const current = dependencies(host)
+        assert(current[dependency])
+        assert.deepEqual(current, { ...original, [dependency]: current[dependency] })
+        assert.equal(
+          JSON.parse(readFileSync(join(host, 'node_modules', dependency, 'package.json'), 'utf8'))
+            .version,
+          version,
+        )
+      } else {
+        assert.deepEqual(dependencies(host), original)
+        assert.deepEqual(installed, locks)
+      }
       const sample = (path: string) =>
         readFileSync(path, 'utf8').replaceAll('../../registry/weimo/', '@/' + parts + '/weimo/')
       const size = await bundle(host, parts, sample('site/examples/' + name + '.tsx'))
@@ -63,7 +79,13 @@ for (const profile of profiles) {
             const errors: string[] = []
             page.on('pageerror', (e) => errors.push(e.message))
             await page.goto(origin)
+            await page.evaluate(async () => {
+              await document.fonts.ready
+            })
+            const requests: string[] = []
+            page.on('request', (request) => requests.push(request.url()))
             await check(page, touch)
+            if (overlay) assert.deepEqual(requests, [])
             assert.deepEqual(errors, [])
             await page.close()
           }

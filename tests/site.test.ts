@@ -11,6 +11,8 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
   assert.deepEqual(await (await fetch(origin + '/r/registry.json')).json(), manifest)
   for (const name of [
     'row',
+    'menu-item',
+    'menu-trigger',
     'tree-state',
     'tag-actions',
     'delivery-probe',

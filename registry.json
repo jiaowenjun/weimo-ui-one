@@ -156,6 +156,32 @@
           "target": "@components/weimo/_internal/theme.css"
         }
       ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:component",
+      "title": "操作菜单",
+      "description": "通过一组菜单项执行命令、跳转、选择或打开子菜单。",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu@2.3.3"
+      ],
+      "files": [
+        {
+          "path": "registry/weimo/menu.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/menu.tsx"
+        },
+        {
+          "path": "registry/weimo/menu.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/menu.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
     }
   ]
 }

@@ -18,6 +18,8 @@ weimo-ui-one/
     switch.module.css
     toolbar.tsx
     toolbar.module.css
+    menu.tsx
+    menu.module.css
     tree.tsx
     tree.module.css
     breadcrumb.tsx
@@ -40,7 +42,7 @@ weimo-ui-one/
 
 | 位置 | 负责什么 | 不应依赖什么 |
 | --- | --- | --- |
-| `button.tsx`、`tree.tsx`、`breadcrumb.tsx`、`slider.tsx`、`switch.tsx`、`toolbar.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
+| `button.tsx`、`tree.tsx`、`breadcrumb.tsx`、`slider.tsx`、`switch.tsx`、`toolbar.tsx`、`menu.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
 | `_internal/tree-state.ts` | 索引、祖先、展开决策及选择意图的纯计算 | React 运行时、DOM、菜单库、网络 |
 | `_internal/tag-actions.tsx` | 菜单原语、动作展示、焦点恢复、Portal 目标 | 树组件本身、业务权限、路由、存储 |
 | CSS Module | 组件布局、状态选择器、响应式细节 | 其他成品类名、宿主 DOM 顺序、品牌名 |
@@ -207,7 +209,17 @@ export type TagTreeProps = {
 - 聚焦操作移除或禁用时，优先选择同一位置的下一项，末项消失则退到前一项。焦点在外部时不抢焦点。卸载时断开观察并还原原先的 tabindex。
 - 空白区域默认让下层接收指针事件。内容超过可用宽度时本栏横向滚动，键盘切换会将目标带入视口。独立安装可直接放原生操作。[文档站](../site/ToolbarPage.tsx)另用 `button` 演示磨砂效果，预览标题仅供站点使用。
 
-## 6. 后续成品沿用的边界
+## 6. 弹层
+
+### 操作菜单
+
+[Menu](../registry/weimo/menu.tsx) 只导出 `Menu`、`MenuProps` 和 `MenuItem`。调用方传入 `ariaLabel` 与 `items`，为每个条目提供稳定且在菜单内唯一的 `key`。`trigger` 接受能透传属性和 ref 的单个按钮。无定制时使用内置图标，空列表或挂载点未就绪时禁用触发器。`open` 与 `onOpenChange` 支持受控开合。
+
+- 普通命令在 `onSelect` 中执行。`type: 'link'` 生成原生链接，`shortcut` 只展示按键提示。`variant: 'destructive'` 标记危险操作，权限判断由应用负责。
+- `group`、`separator` 和 `sub` 表示分组、分隔线与子菜单。采用同一个 `portalContainer`。Esc 在子菜单只返回上一级，主菜单关闭后还焦触发器。点击外部可交给外部目标接管焦点。
+- `checkbox` 可用 `checked`、`defaultChecked` 及 `onCheckedChange`。连续的 `radio` 项组成一组，排序值由菜单上的 `radioGroupProps` 统一管理。选择类操作默认保持打开，`closeOnClick` 可单独改变。示例见[笔记命令](../site/examples/menu.tsx)。
+
+## 7. 后续成品沿用的边界
 
 | 场景 | 留在组件内 | 留给应用 | 必须先验证的风险 |
 | --- | --- | --- | --- |

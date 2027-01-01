@@ -1,0 +1,279 @@
+.trigger {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: light-dark(#474747, #a3a3a3);
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+}
+.trigger:enabled:is(:hover, [data-state='open']) {
+  color: light-dark(#171717, #fafafa);
+  background: light-dark(hsl(40 12% 90%), hsl(0 0% 21%));
+}
+.trigger:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+.trigger:focus-visible {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+.trigger > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.popup {
+  --wm-menu-ink: light-dark(rgb(15 23 42 / 0.9), rgb(255 255 255 / 0.9));
+  --wm-menu-stroke: light-dark(transparent, var(--wm-menu-line, #636363));
+  --wm-menu-rule: light-dark(#e0e0e0, #474747);
+  --wm-menu-shadow: light-dark(rgb(0 0 0 / 0.04), transparent);
+  --wm-menu-halo: light-dark(rgb(0 0 0 / 0.06), transparent);
+  z-index: 90;
+  box-sizing: border-box;
+  min-width: min(180px, 100vw - 24px);
+  max-width: min(280px, 100vw - 24px);
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px 8px;
+  border: 1px solid var(--wm-menu-stroke);
+  border-radius: 16px;
+  outline: none;
+  font:
+    400 16px/1.55 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color: var(--wm-menu-ink);
+  background: light-dark(white, #1f1f1f);
+  box-shadow:
+    0 1px 2px var(--wm-menu-shadow),
+    0 2px 8px var(--wm-menu-halo);
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin, top right);
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .popup:not([data-wm-tone='opaque']) {
+    backdrop-filter: blur(14px);
+    background: transparent;
+  }
+  .popup[data-wm-tone='light'] {
+    --wm-menu-ink: rgb(15 23 42/0.9);
+    --wm-menu-stroke: transparent;
+    --wm-menu-rule: #e0e0e0;
+    --wm-menu-shadow: rgb(0 0 0/0.04);
+    --wm-menu-halo: rgb(0 0 0/0.06);
+  }
+  .popup[data-wm-tone='dark'] {
+    --wm-menu-ink: rgb(255 255 255/0.9);
+    --wm-menu-stroke: var(--wm-menu-line, #636363);
+    --wm-menu-rule: #474747;
+    --wm-menu-shadow: transparent;
+    --wm-menu-halo: transparent;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .popup[data-state] {
+    backdrop-filter: none;
+    background: light-dark(white, #1f1f1f);
+    color: light-dark(#171717, #fafafa);
+  }
+}
+/* Scale about the trigger edge, accounting for the gap on the resolved side. */
+.popup[data-align='start'] {
+  --wm-menu-pivot: 0%;
+}
+.popup[data-align='center'] {
+  --wm-menu-pivot: 50%;
+}
+.popup[data-align='end'] {
+  --wm-menu-pivot: 100%;
+}
+.popup[data-side='bottom'] {
+  transform-origin: var(--wm-menu-pivot) calc(-1 * var(--wm-menu-offset, 0px));
+}
+.popup[data-side='top'] {
+  transform-origin: var(--wm-menu-pivot) calc(100% + var(--wm-menu-offset, 0px));
+}
+.popup[data-side='right'] {
+  transform-origin: calc(-1 * var(--wm-menu-offset, 0px)) var(--wm-menu-pivot);
+}
+.popup[data-side='left'] {
+  transform-origin: calc(100% + var(--wm-menu-offset, 0px)) var(--wm-menu-pivot);
+}
+.popup[data-state='open'] {
+  animation:
+    fadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    grow 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.popup[data-state='closed'] {
+  pointer-events: none;
+  animation: leave 130ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scale(0.7);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes leave {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+.group {
+  display: grid;
+  gap: 2px;
+}
+.label,
+.shortcut {
+  color: light-dark(#bdbdbd, #595959);
+  font-size: 12px;
+}
+.label {
+  padding: 8px 12px 4px;
+  line-height: 1.25;
+}
+.item {
+  display: flex;
+  min-height: 38px;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.item[data-highlighted],
+.item[data-state='open'] {
+  background: color-mix(in srgb, var(--wm-menu-ink) 12%, transparent);
+}
+.item[data-disabled] {
+  cursor: default;
+  opacity: 0.56;
+}
+.item > svg,
+.content > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  opacity: 0.82;
+}
+.item[data-inset] {
+  padding-inline-start: 38px;
+}
+.item[data-destructive] {
+  color: light-dark(hsl(4 77% 40%), hsl(7 100% 74%));
+}
+.indicator,
+.chevron {
+  display: inline-grid;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  place-items: center;
+}
+.indicator svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.2;
+  display: block;
+}
+.content {
+  display: inline-flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+}
+.shortcut {
+  margin-inline-start: auto;
+  line-height: 1;
+}
+.rule {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--wm-menu-rule);
+}
+.item[data-sub] {
+  padding-inline-end: 8px;
+}
+.chevron {
+  width: 18px;
+  height: 18px;
+  opacity: 0.78;
+}
+.chevron svg {
+  width: 15px;
+  height: 15px;
+}
+.chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+@media (pointer: coarse) {
+  .trigger,
+  .item {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popup[data-state] {
+    animation: none;
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .popup:not([data-wm-tone='opaque']),
+  .popup {
+    color: CanvasText;
+    border-color: CanvasText;
+    background: Canvas;
+    backdrop-filter: none;
+  }
+  .item[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

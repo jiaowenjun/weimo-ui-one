@@ -67,6 +67,7 @@ npx shadcn add @weimo/button --dry-run
 | `breadcrumb` | `breadcrumb.tsx`、`breadcrumb.module.css`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
 | `slider`、`switch`、`toolbar` 中任一项 | 与安装名同名的 `.tsx`、`.module.css` 和 `_internal/theme.css` | 无 |
 | `slider`、`switch`、`toolbar` 合装 | 三个入口、三个 CSS Module、一份共享主题，共 7 份 | 无 |
+| `menu` | `menu.tsx`、`menu.module.css`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
 | `button` 与 `tree` 合装 | 两个入口、两个 CSS Module、两个树私有文件、一份共享主题，共 7 份 | 同单装 `tree` |
 
 静态站点一项一份 JSON，各自包含所需文件的完整内容。主题会出现在多个下载响应中，宿主磁盘上只有一个目标路径。分开统计下载字节、落盘文件、npm 依赖和浏览器实际请求。`tree` 的纯导航用法也会安装菜单包，首屏是否请求由构建产物和用法决定。
