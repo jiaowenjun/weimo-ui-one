@@ -1,4 +1,4 @@
-# 阶段 0 · 迁移基准与重放
+# 迁移基准与重放
 
 2027-01-01　[计划](./implementation-plan.md) · [来源和摘要](../tests/migration/golden/versions.json) · [旧版观察值](../tests/migration/golden/observed.json) · [对照截图](../tests/migration/golden/)
 
@@ -14,7 +14,7 @@
 | Douban | Core 0.4.0、TagTree 0.5.2。`site/facet-tree.tsx`、`site/pages/welcome-page.tsx`、`site/login-dialog.css` | `no-action` 纯导航，重复激活由 `onPathSelect` 清空分面。保留真实下载链接，迁出 `.text-button` 的 6px 间距、`.coss-dialog__*` 覆盖与 Esc 回焦 |
 | Home | Core 0.4.0。`App.tsx` 的 `topBarLeading` 与 `topBarActions` | 保留材质标签、图标链接、可访问名称、Tab、Enter 与新窗口语义。旧实现依赖 `icon-button-model`、`icon-button.css` 和背景钩子 |
 
-**数据边界。** 在无账号、拦截远端网络及 API 的浏览器中打开了原 Core 按钮和滑块页、标签树页以及 Biji 登录、Douban 欢迎与 Home 首页。已有静态产物可能滞后于应用源码，例如 Home 快照的导航内容与当前源文件不同。静态快照用于重放页面，不证明锁定依赖已在整站跑通。应用包对照只固定 Core 和 TagTree，复用本地 React 和原语。登录后流程、真实数据和页面级迁移属于阶段 3。
+**数据边界。** 在无账号、拦截远端网络及 API 的浏览器中打开了原 Core 按钮和滑块页、标签树页以及 Biji 登录、Douban 欢迎与 Home 首页。已有静态产物可能滞后于应用源码，例如 Home 快照的导航内容与当前源文件不同。静态快照用于重放页面，不证明锁定依赖已在整站跑通。应用包对照只固定 Core 和 TagTree，复用本地 React 和原语。阶段 3 在真实应用生产构建上检查登录后流程和页面迁移，采用可重放的合成数据，未接入线上用户数据。
 
 **Home 补充快照。** 使用本地已装依赖和原 Vite 配置，把当前源码另行构建到归档的 `home-current/`。以其为静态根目录，已在 Chromium 核对 GitHub 图标链接具有可访问名称、可聚焦且 `target="_blank"`。原样式压缩出现未识别 `@theme` 的警告，构建成功。此快照单独保存，不覆盖 `pages/` 下的历史首页。
 
@@ -110,3 +110,14 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 另验按钮与树同装、正序、倒序均写入 7 个文件，共享一份主题。树与面包屑同装后，五份文档样例在独立宿主通过类型检查，精简宿主 HTML 声明 `width=device-width, initial-scale=1` 后，在 Chromium 和 WebKit 的 320px 触摸模拟下，从「写作」进入「日记 / 晨间」再点击「写作」返回，路径和选中项双向更新，页面宽度维持 320px。行、状态、菜单和主题没有单独的 JSON。
 
 回退时在独立工作区检出 `c6eafe0`，用原锁文件重建站点与 Registry。已安装的宿主从自己的版本管理还原本次复制的源码及锁文件。保持已被其他入口使用的主题文件。跨版本演练与真实应用试接归入阶段 3。
+
+## 阶段 3 的真实应用基线
+
+应用源码与阶段 0 的锁文件、35 份入口摘要一致。使用 [baseline.ts](../scripts/trials/baseline.ts) 在试接前只读检查，不覆盖旧版截图或测量值。两个宿主分别在独立 Git 工作树接入，使用各自 pnpm 和生产构建。当前 One 可独立重放组件与分发测试。
+
+| 应用 | 原版 | 本机试接分支末次提交 | 验证重点 |
+| --- | --- | --- | --- |
+| Douban | `5a68873` | `06b9cd7` | byTag 逻辑、URL、选择清空、下载锚点、登录和回焦 |
+| Biji | `c829820` | `cdd3f37` | 受控展开、游客菜单、路径重映射、取消和确认删除、回焦、窄屏抽屉 |
+
+两条分支均名为 `trial/one-stage3`，只保存在各自本地仓库。应用原版仍在各自 main。复查旧版时从原版提交新建工作树，保留当前改动。验证脚本、增量、复现条件、实际差异和预览回退点见[阶段 3 验收记录](./stage-3.md)。版本化演练的旧 Registry 来自 One 的 `3cd7d33`，不要用滑块样例代替它。

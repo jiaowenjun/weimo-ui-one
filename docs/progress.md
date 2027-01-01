@@ -1,14 +1,14 @@
 # 开发进度与 Mac 换机指南
 
-2027-01-01 · `main` · 阶段 2 [9f321d7](https://github.com/jiaowenjun/weimo-ui-one/commit/9f321d7d9b0c31eb75e5c819be584e39f92273ee)
+2027-01-01 · `main` · [阶段 3 交付工具 34da77b](https://github.com/jiaowenjun/weimo-ui-one/commit/34da77baf632d356a48244802a8305c04989f08f) · [验收记录](./stage-3.md)
 
-**下一步从阶段 3 的 Douban 分面筛选开始。** 阶段 0–2 已通过本地验收。One 可以独立构建和试装，Douban、Biji 仍使用原组件。GitHub 存放源码，正式文档站和版本化 Registry 尚未部署。`example.invalid` 仅作占位。
+**阶段 3 已完成本地试接和发布演练，下一步是阶段 4 的 Core 其余成品。** One 可独立构建、安装、升级与回退。Douban 和 Biji 只在本地试接分支修改，各自 main 继续使用原组件。版本化 Registry 只在隔离环境演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
 **日常开发、构建和完整验收只需克隆 `weimo-ui-one`。** 对照原版组件时再克隆旧仓库 `weimo-ui`，其中已包含 Core、TagTree 等子项目。阶段 3 的真实应用试接另需 Douban 和 Biji，见文末。
 
-准备 Git、Node.js（含 npm）和 pnpm。以 [package.json](../package.json) 的版本声明为准。此次复验使用 Apple Silicon、Node.js 26.14.0、npm 11.21.3 和 pnpm 12.26.0。若未安装 pnpm，可用 `npm install --global pnpm@12.26.0`。
+准备 Git、Node.js（含 npm）和 pnpm。以 [package.json](../package.json) 的版本声明为准。阶段 3 在 Apple Silicon 上使用 Node.js 26.11.1、npm 11.20.0 和 pnpm 12.26.0，原阶段 2 的 Node.js 26.14.0 和 npm 11.21.3 也已通过当时的验收。若未安装 pnpm，可用 `npm install --global pnpm@12.26.0`。
 
 ```sh
 git clone https://github.com/jiaowenjun/weimo-ui-one.git
@@ -39,11 +39,11 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 ## 验收与定位
 
-- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 2 最终本机复验共 56 项通过。远端结果见 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。
+- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 3 的检查共 65 项。远端结果见 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
 - Linux WebKit 冷启动时可能在第一次悬停前等待稳定帧超时。`test:site` 逐文件执行，首个文本按钮悬停最多等待 15 秒。Chromium 磨砂回归分别模拟「降低透明度」开启和关闭，核对不透明底色和正常磨砂前景。
-- CI 在 Linux 执行 `pnpm check:delivery`（50 项），在 macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
-- [验收记录](./migration-baseline.md#阶段-2-的标签导航验收)包含安装增量、行为差异与回退方式。[交付契约](./registry-delivery.md)说明如何核对实际落盘文件。CLI 退出成功后仍需确认文件和导入路径。
+- CI 在 Linux 执行 `pnpm check:delivery`（59 项），在 macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
+- [阶段 2 记录](./migration-baseline.md#阶段-2-的标签导航验收)与[阶段 3 记录](./stage-3.md)包含安装增量、行为差异与回退方式。[交付契约](./registry-delivery.md)说明如何核对实际落盘文件。CLI 退出成功后仍需确认文件和导入路径。
 - 仓库已包含[复验基准](../tests/migration/golden/)。原机的 `.backups/`、调研项目源码及应用构建未上传。
 
 ## 对照原版 Core 和 TagTree（可选）
@@ -65,19 +65,42 @@ pnpm --filter weimo-ui-core-site... --filter weimo-ui-tagtree-site... build
 
 从公开仓库重新克隆后，已验证两个原站均可构建，Core 的 29 个条目通过校验，Core 与 TagTree 的 6 个文件摘要均与 [versions.json](../tests/migration/golden/versions.json) 中的 `sources` 一致。若要[完整复采](./migration-baseline.md#重放与复采)，还需按采集脚本约定准备同级 `weimo-ui`、`weimo-douban`、`weimo-biji`、`weimo` 及其构建产物。
 
-## 阶段 3 从哪里接手
+## 复验升级、部署和回退
 
-阶段 3 才需要应用源码。可从 One 根目录创建两个相互独立的试接副本。下面两个提交的锁文件和 35 份入口源码摘要与 [versions.json](../tests/migration/golden/versions.json) 一致。若应用已向前开发，先记录差异，保留现有工作区。
+在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。要复验本次两个真实版本，使用包含 `3cd7d33` 的完整 Git 历史。
 
 ```sh
-git clone https://github.com/jiaowenjun/weimo-douban.git ../weimo-douban-one-trial
-git -C ../weimo-douban-one-trial switch -c trial/one-tree 5a68873b677002b6452b901638eab5615e57a210
-git clone https://github.com/jiaowenjun/weimo-biji.git ../weimo-biji-one-trial
-git -C ../weimo-biji-one-trial switch -c trial/one-tree c8298205343ef35e13fedda77b82b36e29e84bc4
+pnpm build
+previous="$(mktemp -d)"
+archive="$(mktemp -d)"
+git archive 3cd7d33 registry registry.json | tar -xf - -C "$previous"
+WEIMO_PREVIOUS="$previous" pnpm test:upgrade
+WEIMO_PREVIOUS="$previous" WEIMO_ARCHIVE="$archive" pnpm test:release
+pnpm snapshot 0.1.0-preview.1 "$archive" --check
+pnpm snapshot 0.1.0-preview.2 "$archive" --check
 ```
 
-1. **先测 [Douban 5a68873](https://github.com/jiaowenjun/weimo-douban/tree/5a68873b677002b6452b901638eab5615e57a210/frontend/web)**。在 `frontend/web` 执行 `pnpm install --frozen-lockfile` 和 `pnpm build`，记录原版基线。在隔离页面试装 `tree`，从 `src/site/facet-tree.tsx` 开始。把 `TagTreeNode` 对应到 `TagNode`，用 `label` 命名，省略菜单回调即可纯导航。保留应用的 `byTag` 映射、重复选择清空和受控展开。另验欢迎页下载链接、登录弹窗及 Esc 回焦。
-2. **再测 [Biji c829820](https://github.com/jiaowenjun/weimo-biji/tree/c8298205343ef35e13fedda77b82b36e29e84bc4/frontend/web)**。在应用根目录使用该项目指定的 pnpm 11.9.0，执行 `pnpm install --frozen-lockfile` 和 `pnpm --filter biji-react build`。在 `frontend/web/src/components/biji-side-bar.tsx` 区分范围导航和标签管理，核对菜单权限、重命名后的后代路径、删除回焦和侧栏对齐。
-3. **记录和回退**。对两端分别保存生产构建结果、截图、键盘与触摸操作、请求和体积变化。按[阶段 3 计划](./implementation-plan.md)用两份候选版本演练升级、撤销条目、远端重装和回退。保留宿主改动，先预演再合并。上一阶段 One 基线为 `c6eafe0`，可用 `git worktree add --detach ../weimo-ui-one-stage1 c6eafe0` 单独复验。
+每次用新的归档目录。保留两版 dist 和各自的 manifest.json，勿提交构建结果。需要复现本轮构建工具与文档站时，检出 `34da77b`。常规开发以最新 main 为准。演练不向外部上传产物。完整分发与回退方式见[交付规则](./registry-delivery.md#6-版本快照与首次发布演练)。
 
-后续顺序、发布门槛和候选范围分别见[实施计划](./implementation-plan.md)、[源码架构](./source-architecture.md)与[组件清单](./component-inventory.md)。
+## 复查两个应用（可选）
+
+本机两条 `trial/one-stage3` 分支分别在 Douban 的 `06b9cd7` 与 Biji 的 `cdd3f37`。两端均未推送。可从 One 运行 `git -C ../weimo-douban worktree list` 和 `git -C ../weimo-biji worktree list` 查找工作树。应用的试接代码不随 One 下载。换机若要保留原试接改动，需另行转移这两条本地分支。只需复查基准时按下列步骤准备原版。
+
+在 One 根目录，仅对缺失的同级仓库执行 clone。已有仓库先检查分支、远端和未提交改动。下面在新目录检出原版，避免切换应用当前工作区。
+
+```sh
+git clone https://github.com/jiaowenjun/weimo-douban.git ../weimo-douban
+git clone https://github.com/jiaowenjun/weimo-biji.git ../weimo-biji
+trials="$(mktemp -d)"
+git -C ../weimo-douban worktree add --detach "$trials/weimo-douban" 5a68873b677002b6452b901638eab5615e57a210
+git -C ../weimo-biji worktree add --detach "$trials/weimo-biji" c8298205343ef35e13fedda77b82b36e29e84bc4
+node scripts/trials/baseline.ts "$trials"
+```
+
+1. Douban 在 frontend/web 使用 pnpm 12.5.1，冻结锁文件安装后运行 `pnpm build && pnpm test`。Biji 在仓库根使用 pnpm 11.9.0，冻结锁文件安装后运行 `pnpm --filter biji-react build && pnpm --filter biji-react test`。分开保存原版和试接版的生产目录。
+2. 新试接在独立分支进行。按[应用记录](./stage-3.md)设置别名和 components.json，用文档站复制的官方 CLI 命令先预演，再实装。两端都装树，Douban 再装按钮。保持现有控制器与布局，按各自新锁文件重装复测。要恢复原版可从上面两个基准提交另建工作树。
+3. 运行[生产页面对照脚本](./stage-3.md#同一操作的前后对照)，复核触摸、键盘、权限、请求、体积和焦点。接口由本地固定数据提供。正式发布前另验真实站点缓存与读屏体验。
+
+## 下一阶段
+
+先按[阶段 4 计划](./implementation-plan.md#阶段-4--core-其余成品)对照原 Core 的控件与现有试迁样例。每个成品独立验收，未通过者不进入公开清单。现有三个入口的回归和两份预览回退演练保持启用。未启动阶段 4 或生产发布。

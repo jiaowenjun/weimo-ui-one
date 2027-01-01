@@ -79,7 +79,7 @@
 | 正文与提示 | `text`、`muted` | 同层级内容使用同一文字色。不要靠降低透明度生成可读提示 |
 | 主操作 | `action`、`on-action`、`action-hover`、`action-pressed`、`action-ink` | 实心按钮用成对前景和背景，编辑等文字操作用 `action-ink` |
 | 菜单高亮 | `selected`、`selected-ink` | 菜单高亮项使用品牌辅助色与焦点轮廓 |
-| 标签树 | `tree-selected`、`tree-hover`、`tree-ink` | 沿用 TagTree 的单层圆角底色与正文色，当前标签使用 `aria-current`。键盘焦点独立显示 |
+| 标签树 | `tree-selected`、`tree-hover`、`tree-ink`、`tree-muted` | 沿用 TagTree 的单层圆角底色与正文色，当前标签使用 `aria-current`。键盘焦点独立显示 |
 | 键盘与输入 | `focus`、`control` | 键盘焦点使用 2px 外环和 3px 间隔。选中状态不能代替焦点 |
 | 统计图 | `data` | 活跃度用同一色相，零值用 `subtle`，其余四档用 `data` 与 `surface` 按 23%、46%、72%、100% 混合。提供日期和数值文本 |
 | 状态反馈 | `success`、`info`、`warning`、`danger` | 状态色只随明暗变化。搭配图标或明确文字，删除、失败始终保留危险语义 |
@@ -170,3 +170,9 @@ Chrome 和 Playwright WebKit 测得以上结果。六种组合下，焦点环与
 [三类临时宿主的实测](./technology-decision.md)还覆盖了真实 Radix 菜单在局部主题中切换品牌、明暗和 Esc 回焦。切换中树与菜单前景一致，外层按钮样式不变。该结果来自安装样例，预览页本身仍使用原生控件。
 
 当前目标为支持相对 OKLCH、`color-mix()` 和 `light-dark()` 的现代浏览器。预览中的对比度提示只涵盖主按钮和选中项。自定义颜色、透明背景、嵌套弹层、强制颜色和辅助技术仍需按成品复核。正式组件尚未发布。
+
+## 标签树与应用字号
+
+[阶段 3 对照](./stage-3.md)固定了标签树的中性灰阶。浅色和深色的选中行分别使用 #f1f0ee、#262626，圆角 8px。左侧不加色条。树的图标、箭头和计数使用 #636363、#a3a3a3，引导线为 #e0e0e0、#474747。品牌切换继续作用于焦点与菜单状态。灰阶只在树的 CSS Module 内声明。
+
+字号默认 1rem。宿主若有独立的导航字号，可在容器上设置 `--wm-tree-font-size: var(--font-size-base)`。Biji 由此沿用 15px，桌面行高保持 40px，模拟触摸目标为 44px。菜单可用宽高在 Radix 尚未计算时回退到视口内，局部主题与弹层规则不变。

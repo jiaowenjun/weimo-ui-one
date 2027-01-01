@@ -105,3 +105,9 @@ WEIMO_PREVIOUS="$previous" pnpm test:upgrade
 - 先从两版候选站点用完整 URL 安装。将原样文件复制至独立部署目录 `/r/<版本>/`，逐份下载对比 SHA-256。新版本安装操作通过前，文档仍推荐 A。部署端使用命名空间实装 B，随后切换文档至 B，再退回 A 并重新实装 A。每次均在新宿主合装、重复安装三项，检查 9 个文件、锁文件、TS 与生产构建，操作保存、选中子标签和面包屑返回。所有详情命令和接入指南与当前推荐一致。两个版本在回切后仍与各自源码相符。
 - 两个部署版本的 row、tag-actions、tree-state、theme、retired、slider 和未知名均为 404。CLI 从 B 安装 row、retired、slider 均明确报找不到条目，宿主源码、配置、依赖清单和锁文件未变。未暴露无版本入口、快照清单、package.json 或 Registry 原始目录。
 - 此次没有生产发布、公共域名或 CDN 变更。两应用原 main 保持原状。正式上线需另行确认并验证实际站点路由与缓存。
+
+## 最终复验
+
+2027-01-01 在 Apple Silicon 上运行 `pnpm check`，格式、类型、构建、清单和 65 项测试全部通过，无跳过。Registry 18 项、站点及组件 23 项、精简宿主 7 项、Base UI 与 Radix 预设各 4 项、升级 1 项、版本演练 2 项、迁移 6 项。另以旧版真实源码复跑升级、发布和回退。
+
+最后从干净提交 [34da77b](https://github.com/jiaowenjun/weimo-ui-one/commit/34da77baf632d356a48244802a8305c04989f08f) 保留两份预览归档，复验两版 manifest 和部署复装。逐文件核实 Douban 的 7 份和 Biji 的 5 份安装文件都与 preview.2 对应条目内容一致。截图、原始测量、对照页和归档只保留在本机被忽略的 `test-results/stage-3/`。跨平台结果按本次推送提交查看 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。

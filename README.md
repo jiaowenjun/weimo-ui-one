@@ -6,7 +6,7 @@
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
-**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–2 已通过本地验收，下一步在 Douban 和 Biji 的隔离页面验证迁移。
+**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3 已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
 
 ## 品牌主题
 
@@ -83,7 +83,7 @@ pnpm check
 
 `pnpm test` 执行类型检查、生产构建、清单与产物比对、浏览器测试，以及无 Tailwind 的 Vite 应用实装。`pnpm check` 还会检查格式，并通过官方 CLI 初始化 Base UI 和 Radix 两种预设再实装。独立应用均建在仓库外的临时目录中，实装需要访问 npm，预设初始化还需要访问 shadcn 官方服务。测试组件只在临时目录生成。
 
-`pnpm check` 还会执行 `pnpm test:migration`。单独运行迁移测试前先执行 `pnpm build`。测试读取审核过的旧版截图和事件，滑块只在仓库外试装。原仓库仅用于主动复采。
+`pnpm check` 还会执行跨版本升级、[版本化预览与回退](./docs/registry-delivery.md#6-版本快照与首次发布演练)以及 `pnpm test:migration`。单独运行迁移测试前先执行 `pnpm build`。测试读取审核过的旧版截图和事件，滑块只在仓库外试装。原仓库仅用于主动复采。
 
 ## 项目文档
 
