@@ -1,3 +1,5 @@
+import type { StatsProps } from '../registry/weimo/stats'
+import { Api } from './Api'
 import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
@@ -40,6 +42,21 @@ export default function StatsPage() {
           key，排序时保持动画连续。缺失值显示为长横线，零值正常显示。
         </p>
       </Examples>
+      <Api<StatsProps>
+        name="Stats"
+        types={['StatsProps', 'StatsItem']}
+        rows={[
+          [
+            ['items'],
+            '默认空数组。每项必填 label，可提供稳定的 key。数值 value 会过渡，默认取整。用 format(value) 返回格式化字符串。缺失或非有限数值显示破折号，其他节点原样渲染。',
+          ],
+          [['children'], '可在统计项后追加自定义内容。'],
+          [
+            ['role', 'aria-label', 'className'],
+            '外层 div 默认角色 group，接收原生属性。建议为一组指标提供可访问名称。',
+          ],
+        ]}
+      />
     </>
   )
 }
