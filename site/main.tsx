@@ -33,6 +33,7 @@ const HeatmapPage = lazy(() => import('./HeatmapPage'))
 const StatsPage = lazy(() => import('./StatsPage'))
 const ImageViewerPage = lazy(() => import('./ImageViewerPage'))
 const ImageUploaderPage = lazy(() => import('./ImageUploaderPage'))
+const ImageCutoutPage = lazy(() => import('./ImageCutoutPage'))
 const SitePage = lazy(() => import('./SitePage'))
 const SidebarPage = lazy(() => import('./SidebarPage'))
 
@@ -179,6 +180,7 @@ function App() {
               {selected.name === 'animated-number' && <AnimatedNumberPage />}
               {selected.name === 'notice' && <NoticePage dark={dark} />}
               {selected.name === 'site-shell' && <SitePage />}
+              {selected.name === 'image-cutout' && <ImageCutoutPage />}
               {selected.name === 'image-uploader' && <ImageUploaderPage />}
               {selected.name === 'image-viewer' && <ImageViewerPage />}
               {selected.name === 'stats' && <StatsPage />}

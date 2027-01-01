@@ -117,6 +117,9 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
         'heat-color',
         'heatmap-cell',
         'image-mode-menu',
+        'image-file',
+        'image-pixels',
+        'cutout-cache',
         'retired',
         'slider-probe',
       ]) {
@@ -165,6 +168,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     }
     put(host, 'src/save.tsx', sample('save'))
     const controls = [
+      'image-cutout',
       'image-uploader',
       'image-viewer',
       'stats',
@@ -284,6 +288,11 @@ function NestedDrawer(){
     if (controls.includes('card')) {
       await page.getByRole('button', { name: '展开元信息' }).click()
       await page.getByText('更新于今天 14:06').waitFor()
+    }
+    if (controls.includes('image-cutout')) {
+      const image = page.getByRole('img', { name: '几何图透明化结果' })
+      await image.waitFor()
+      assert.match((await image.getAttribute('src'))!, /^blob:/)
     }
     if (controls.includes('image-uploader')) {
       await page.locator('input[type=file]').setInputFiles('site/assets/image-view.png')
@@ -409,6 +418,9 @@ function NestedDrawer(){
       'heat-color',
       'heatmap-cell',
       'image-mode-menu',
+      'image-file',
+      'image-pixels',
+      'cutout-cache',
       'tag-actions',
       'tree-state',
       'theme',

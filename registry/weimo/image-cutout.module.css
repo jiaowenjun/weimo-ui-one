@@ -1,0 +1,37 @@
+.image {
+  max-width: 100%;
+}
+.image[data-natural] {
+  height: auto;
+}
+.loading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.error {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--wm-danger);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.error button {
+  appearance: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.error button:focus-visible {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}

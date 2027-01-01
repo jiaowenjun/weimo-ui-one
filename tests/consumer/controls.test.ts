@@ -9,6 +9,7 @@ import { checkHeatmap } from '../components/heatmap.checks.ts'
 import { checkStats } from '../components/stats.checks.ts'
 import { checkImageViewer } from '../components/image-viewer.checks.ts'
 import { checkImageUploader } from '../components/image-uploader.checks.ts'
+import { checkImageCutout } from '../components/image-cutout.checks.ts'
 import { checkSiteShell } from '../components/site-shell.checks.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
@@ -46,6 +47,7 @@ const checks = {
   card: checkCard,
 }
 const business = {
+  'image-cutout': checkImageCutout,
   'image-uploader': checkImageUploader,
   'image-viewer': checkImageViewer,
   stats: checkStats,
@@ -54,6 +56,7 @@ const business = {
   'site-shell': checkSiteShell,
 }
 const fileCounts: Record<string, number> = {
+  'image-cutout': 5,
   'image-uploader': 13,
   'image-viewer': 10,
   stats: 5,
@@ -146,13 +149,11 @@ for (const profile of profiles) {
             })
             const requests: string[] = []
             page.on('request', (request) => requests.push(request.url()))
-            await check(page, touch)
-            if (name === 'image-uploader') {
-              // A local preview triggers browser reads of object URLs, never a server request.
-              assert.deepEqual(
-                requests.filter((url) => !url.startsWith('blob:' + origin + '/')),
-                [],
-              )
+            const expectedRequests = await check(page, touch)
+            if (name === 'image-uploader' || name === 'image-cutout') {
+              // Only local object URLs and the explicit CORS retry fixture may be read.
+              const network = requests.filter((url) => !url.startsWith('blob:' + origin + '/'))
+              assert.deepEqual(network, expectedRequests ?? [])
             } else if (dependencySpec || !['slider', 'switch', 'toolbar'].includes(name))
               assert.deepEqual(requests, [])
             assert.deepEqual(errors, [])
@@ -167,26 +168,38 @@ for (const profile of profiles) {
 }
 
 if (profiles.includes('minimal')) {
-  test('应用布局、单页、热力图和统计组 · 合装与倒序逐项添加均写入 22 份文件', async (t) => {
-    const names = ['site-shell', 'mini-site', 'heatmap', 'stats']
-    const url = await serve(t, process.cwd())
-    const combined = temporaryDirectory(t)
-    const parts = await createHost(combined, 'minimal', url)
-    const before = sourceSnapshot(combined)
-    const add = (host: string, items: string[]) =>
-      shadcn(host, 'add', ...items.map((name) => '@weimo/' + name), '-y')
-    await add(combined, names)
-    checkInstallation(combined, process.cwd(), parts, before, ...names)
-    const installed = sourceSnapshot(combined)
-    assert.equal(installed.size - before.size, 22)
-    const reverse = temporaryDirectory(t)
-    await createHost(reverse, 'minimal', url)
-    for (const name of names.toReversed()) await add(reverse, [name])
-    assert.deepEqual(sourceSnapshot(reverse), installed)
-    assert.deepEqual(dependencies(reverse), dependencies(combined))
-    const locks = packageSnapshot(reverse)
-    await add(reverse, ['animated-number', 'button', 'glass-label', 'sidebar'])
-    assert.deepEqual(sourceSnapshot(reverse), installed)
-    assert.deepEqual(packageSnapshot(reverse), locks)
-  })
+  for (const { names, count, shared } of [
+    {
+      names: ['site-shell', 'mini-site', 'heatmap', 'stats'],
+      count: 22,
+      shared: ['animated-number', 'button', 'glass-label', 'sidebar'],
+    },
+    {
+      names: ['image-viewer', 'image-uploader', 'image-cutout'],
+      count: 17,
+      shared: ['button', 'menu', 'dialog', 'image-viewer'],
+    },
+  ]) {
+    test(names.join('、') + ' · 合装与倒序逐项添加均写入 ' + count + ' 份文件', async (t) => {
+      const url = await serve(t, process.cwd())
+      const combined = temporaryDirectory(t)
+      const parts = await createHost(combined, 'minimal', url)
+      const before = sourceSnapshot(combined)
+      const add = (host: string, items: string[]) =>
+        shadcn(host, 'add', ...items.map((name) => '@weimo/' + name), '-y')
+      await add(combined, names)
+      checkInstallation(combined, process.cwd(), parts, before, ...names)
+      const installed = sourceSnapshot(combined)
+      assert.equal(installed.size - before.size, count)
+      const reverse = temporaryDirectory(t)
+      await createHost(reverse, 'minimal', url)
+      for (const name of names.toReversed()) await add(reverse, [name])
+      assert.deepEqual(sourceSnapshot(reverse), installed)
+      assert.deepEqual(dependencies(reverse), dependencies(combined))
+      const locks = packageSnapshot(reverse)
+      await add(reverse, shared)
+      assert.deepEqual(sourceSnapshot(reverse), installed)
+      assert.deepEqual(packageSnapshot(reverse), locks)
+    })
+  }
 }

@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer` 和 `image-uploader`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader` 和 `image-cutout`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -167,11 +167,14 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/stats.json
 ```sh
 npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-viewer.json
 npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-uploader.json
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-cutout.json
 ```
 
 [ImageViewer](./site/examples/image-viewer.tsx) 输入 `src` 和 `alt`，双击或按 Enter 查看原图。提供 `imageWidth`、`imageHeight` 可提前留出位置。使用 `displayMode` 和 `onDisplayModeChange` 在页面内切换三种模式。错误时可原地址重试，也可通过 `onRetry` 更新图片地址。
 
 [ImageUploader](./site/examples/image-uploader.tsx) 支持选择、拖放和粘贴。传入 `upload(file, signal)` 执行提交，成功时调用 `onUploaded(file, result)`。取消会中止信号并保留文件。调用方应把信号传给实际请求。可以用 `file`、`onFileChange` 受控管理文件。提供 `onActionsChange` 时由应用接管操作栏。示例使用本地计时器模拟提交。
+
+[ImageCutout](./site/examples/image-cutout.tsx) 适合白底线稿等近似纯色背景的图片。传入 `src` 和 `alt`，组件从四角估算底色，随 One 明暗主题切换透明 PNG。可调节容差 `tolerance`（默认 18）与浅色图羽化宽度 `feather`（默认 42）。远程地址需允许跨域读取。通过 `onStateChange` 获取处理状态，结果需要长期保存时请使用 `asset.blob`，组件卸载后对象 URL 会失效。
 
 ## 本地预览与验收
 

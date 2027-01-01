@@ -1,3 +1,4 @@
+import { sampleCorners, separate } from '../../registry/weimo/_internal/image-pixels.ts'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
@@ -130,5 +131,47 @@ for (const engine of [chromium, webkit]) {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await panel.evaluate((el) => getComputedStyle(el).transitionDuration), '0s')
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
+  })
+}
+
+test('去底色 · 四角均值、容差、羽化、原始透明度与暗色笔画', () => {
+  const corners = new Uint8ClampedArray([
+    255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255, 255, 255, 255, 255,
+  ])
+  assert.deepEqual(sampleCorners(corners, 2, 2, 1), [128, 128, 128])
+  assert.deepEqual(sampleCorners(corners, 2, 2), [128, 128, 128])
+  const pixels = new Uint8ClampedArray([
+    255, 255, 255, 255, 250, 250, 250, 255, 213, 255, 255, 255, 0, 0, 0, 128,
+  ])
+  const { light, dark } = separate(pixels, [255, 255, 255], 18, 42)
+  assert.deepEqual([...light], [255, 255, 255, 0, 250, 250, 250, 0, 213, 255, 255, 146, 0, 0, 0, 128])
+  assert.deepEqual([...dark.slice(-4)], [245, 247, 246, 128])
+  assert.equal(
+    separate(new Uint8ClampedArray([254, 254, 254, 255]), [255, 255, 255], -5, 0).light[3],
+    255,
+  )
+  assert.equal(pixels[3], 255)
+})
+
+for (const engine of [chromium, webkit]) {
+  test('去底色 · 示例随文档站主题切换，窄屏保持比例 · ' + engine.name(), async (t) => {
+    const browser = await engine.launch()
+    t.after(() => browser.close())
+    const page = await browser.newPage({ viewport: { width: 320, height: 780 }, colorScheme: 'light' })
+    page.setDefaultTimeout(8000)
+    await page.goto((await serve(t, process.cwd())) + '/components/image-cutout/')
+    const image = page.getByRole('img', { name: '几何图透明化结果' })
+    await image.waitFor()
+    const light = await image.getAttribute('src')
+    assert.match(light!, /^blob:/)
+    await page.getByRole('button', { name: '切换到浅色主题' }).click()
+    await page.getByRole('button', { name: '切换到深色主题' }).click()
+    await page.waitForFunction(
+      (url) => document.querySelector<HTMLImageElement>('img[alt="几何图透明化结果"]')!.src !== url,
+      light,
+    )
+    const box = await image.boundingBox()
+    assert(box && Math.abs(box.width - 1.5 * box.height) < 1)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
   })
 }

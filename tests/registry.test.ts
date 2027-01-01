@@ -27,6 +27,9 @@ test('正式清单只允许成品，不暴露测试条目或私有入口', () =>
         'heat-color',
         'heatmap-cell',
         'image-mode-menu',
+        'image-file',
+        'image-pixels',
+        'cutout-cache',
         'tree-state',
         'tag-actions',
         'theme',
@@ -326,4 +329,24 @@ test('上传器完整复用图片查看，文件处理无独立入口', () => {
       'registry/weimo/_internal/image-file.ts',
     ].sort(),
   )
+})
+
+test('图片去底色可独立安装，采样和缓存仅作内部文件', () => {
+  const item = readRegistry(process.cwd()).items.find((item) => item.name === 'image-cutout')!
+  assert.deepEqual(item.dependencies ?? [], [])
+  assert.deepEqual(item.files!.map((file) => file.path).sort(), [
+    'registry/weimo/_internal/cutout-cache.ts',
+    'registry/weimo/_internal/image-pixels.ts',
+    'registry/weimo/_internal/theme.css',
+    'registry/weimo/image-cutout.module.css',
+    'registry/weimo/image-cutout.tsx',
+  ])
+  const file = new Project({ skipAddingFilesFromTsConfig: true }).addSourceFileAtPath(
+    'registry/weimo/image-cutout.tsx',
+  )
+  assert.deepEqual([...file.getExportedDeclarations().keys()].sort(), [
+    'ImageCutout',
+    'ImageCutoutProps',
+    'ImageCutoutState',
+  ])
 })

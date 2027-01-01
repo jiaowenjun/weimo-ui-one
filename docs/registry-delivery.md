@@ -80,6 +80,7 @@ npx shadcn add @weimo/button --dry-run
 | 四个业务组件合装 | 共 22 份，首组完成时 17 项合装共 42 份 | 本组仅 `lucide-react` |
 | `image-viewer` | 完整的 dialog、menu、button 与查看器源码和样式，共 10 份 | 两个 Radix 分包和 `lucide-react` |
 | `image-uploader` | 完整的 image-viewer、上传器、样式和文件处理逻辑，共 13 份 | 与 `image-viewer` 相同 |
+| `image-cutout` | 去底色组件、样式、处理算法、缓存和主题，共 5 份 | 无 |
 | 四个展示组件合装 | 四个入口、四个 CSS Module、共享主题、私有底图采样和磨砂材质，共 11 份 | 无 |
 | `button` 与 `tree` 合装 | 两个入口、两个 CSS Module、两个树私有文件、一份磨砂采样、一份共享主题，共 8 份 | 同单装 `tree` |
 
@@ -195,3 +196,5 @@ WEIMO_PREVIOUS="$previous" WEIMO_ARCHIVE="$(mktemp -d)" pnpm test:release
 ### 阶段 5 的组合安装
 
 `shadcn add @weimo/site-shell` 会一起安装完整的侧边栏、按钮和磨砂标签。无需先运行其他安装命令。文件清单明确列出共用路径，适用于 URL 与命名空间两种写法。与已安装的成品合用时，先对清单中每个本地定制文件单独执行 `--diff 文件路径`。保留用户修改并手动合并。安装名仍只给成品，顶栏、导航实现和共享主题没有单独的 JSON。见[逐项实装](./stage-5.md)。
+
+图片上传包含查看器、对话框、菜单、按钮和共用样式。去底色独立成项。三个入口共 17 个不同路径，除上述成品外没有文件读取、展示模式、像素处理或缓存的独立安装地址。查看器和上传器共享三个固定版本的直接依赖，去底色只使用浏览器 API。
