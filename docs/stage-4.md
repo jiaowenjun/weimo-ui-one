@@ -187,3 +187,11 @@
 - 除默认兼容样例外，用 `3cd7d33` 的真实差异复验新旧双向混装。给十个新增入口分别加本地标记，再用 `--dry-run`、`--diff` 和逐文件差异检查确认未覆盖，回退宿主 Git 版本与锁文件后复装、构建并操作。
 - 分别从 `50cb37a` 的 3 项、`25e9502` 的 12 项切换至 13 项。两次均在本地发布到独立静态目录，通过 HTTP 复装、切换文档推荐并回退，校验两版快照和私有路径 404。额外历史复验不重复计入 110 项。复验命令见[换机指南](./progress.md#复验升级部署和回退)。
 - [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml) 以本轮推送的提交为准。未发布生产 Registry，未改动 Douban 和 Biji 主线，尚未开始阶段 5。
+
+### 追加回归 · 触摸滚动与横滑衔接
+
+[首次全量运行](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53108197948/job/164456018734)中，Ubuntu 主任务的 Registry 19 项、站点 39 项通过。精简宿主在 Chromium 触摸长滑关闭后，再次点按触发器等待抽屉出现时超时。[预设任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53108197948/job/164456018752)的 Base UI 和 Radix 两组也在快速短滑之前的同一行超时。该次主任务未继续执行升级和发布回退。基础预设与 macOS 迁移任务均通过。
+
+在本地 Chromium 按常速、三倍和六倍 CPU 降速各跑 4 次，记录 `pointerdown`、`scroll`、`scrollend`、焦点和点击。12 次均未发生重开超时，但原检查只等到首次正滚动值，横滑均早于纵向 `scrollend` 15–17ms。这证实测试动作重叠，无法单独确定 Ubuntu 超时的原因。
+
+[触摸复验](../tests/components/sidebar.checks.ts)保留纵向滚动、长滑、单次点按重开、快速短滑和原 6500ms 超时。新增等待浏览器滚动完成、确认焦点回到触发器、核对重开前后滚动位置。若单次点按重开失败，输出指针、点击及关闭事件与目标以供定位。相同条件再跑 12 次，横滑均在滚动结束后开始，全部通过。精简、Base UI、Radix 三种宿主重新安装并复验通过。组件交付源码未修改。

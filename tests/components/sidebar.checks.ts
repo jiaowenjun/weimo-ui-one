@@ -50,11 +50,21 @@ export async function checkSidebar(page: Page, touch: boolean) {
       await page.waitForFunction(() => document.querySelector('dialog')!.getBoundingClientRect().x < 0)
       await finger('touchCancel', 0, 0)
       await waitOpen()
+      // A positive scrollTop can be just the first frame of a native fling. Starting
+      // the next stroke then can make Chromium consume it to stop the scroll.
+      await panel.evaluate((el) => {
+        el.addEventListener('scrollend', () => el.setAttribute('data-scrolled', ''), {
+          once: true,
+        })
+      })
       await finger('touchStart', 235, 440)
       await finger('touchMove', 232, 375)
       await finger('touchMove', 229, 230)
       await finger('touchEnd', 0, 0)
       await page.waitForFunction(() => document.querySelector('aside')!.scrollTop > 0)
+      await page.locator('aside[data-scrolled]').waitFor()
+      const afterScroll = await panel.evaluate((el) => el.scrollTop)
+      assert(afterScroll > 0)
       assert.equal(await count(), 1)
       await finger('touchStart', 255, 410)
       await finger('touchMove', 200, 410)
@@ -63,8 +73,33 @@ export async function checkSidebar(page: Page, touch: boolean) {
       await finger('touchEnd', 0, 0)
       await waitClosed()
       assert.equal(await count(), 2)
-      await trigger.tap()
-      await waitOpen()
+      await trigger.and(page.locator(':focus')).waitFor()
+      const tap = await page.evaluateHandle(() => {
+        const events: string[] = []
+        const listeners = new AbortController()
+        for (const type of ['pointerdown', 'pointercancel', 'pointerup', 'click', 'close']) {
+          document.addEventListener(
+            type,
+            (e) => {
+              const el = e.target as Element
+              events.push(type + ' ' + (el.id || el.tagName))
+            },
+            { capture: true, signal: listeners.signal },
+          )
+        }
+        return { events, listeners }
+      })
+      try {
+        await trigger.tap()
+        await waitOpen()
+      } catch (cause) {
+        const events = await tap.evaluate((log) => log.events)
+        throw new Error('长滑后单次点按重开失败 ' + JSON.stringify(events), { cause })
+      } finally {
+        await tap.evaluate((log) => log.listeners.abort())
+        await tap.dispose()
+      }
+      assert.equal(await panel.evaluate((el) => el.scrollTop), afterScroll)
       // A 64px flick in 80ms should dismiss without passing the half-width threshold.
       const now = Date.now() / 1000
       await finger('touchStart', 210, 380, now)
