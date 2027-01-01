@@ -1,0 +1,126 @@
+# 用 shadcn 安装与升级
+
+目前为发布前设计。域名和版本尚未分配，下面的 `example.invalid` 需要替换为正式文档提供的地址。首批只有 `button` 与 `tree` 两个候选，按验收结果逐个开放。
+
+## 1. 用户只选成品
+
+一次配置来源，之后按需添加。示例以标签导航为例，用户提供数据即可。无需先装 Weimo 基础包、主题、行、菜单或工具函数。
+
+```sh
+npx shadcn add @weimo/tree
+```
+
+```tsx
+import { TagTree } from "@/components/weimo/tree"
+
+export function Filter() {
+  return <TagTree label="标签" nodes={[{ tag: "读书", itemCount: 0 }]} />
+}
+```
+
+**已有 shadcn 项目**只在 `components.json` 的 `registries` 中增加 `"@weimo": "https://example.invalid/r/<版本>/{name}.json"`，保留其他来源、样式、别名和现有组件。若别名冲突，换一个本地命名空间并同步命令。站点提供完整、固定版本的地址供复制。品牌切换和宿主的 Base UI / Radix 风格都不改变下载地址。[命名空间规则](https://ui.shadcn.com/docs/registry/namespace)
+
+**没有 Tailwind 的 Vite 项目**需要 React 19、TypeScript、CSS Modules、可解析的路径别名和一个现有 CSS 入口。可手工建立以下 `components.json`。`style` 和 `tailwind` 供 CLI 读取配置，Weimo 源码不依赖 Tailwind 插件、`cn`、图标库或预先生成的 `ui/button.tsx`。任意示例地址均需替换后才能使用。[配置字段](https://ui.shadcn.com/docs/components-json)
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils"
+  },
+  "registries": {
+    "@weimo": "https://example.invalid/r/<版本>/{name}.json"
+  }
+}
+```
+
+使用此示例时，根 `tsconfig.json` 的 `compilerOptions.paths` 含 `"@/*": ["./src/*"]`。采用项目引用时，也让应用的 TS 配置和 Vite 指向相同的 `src`。不覆盖已有配置。已有自定义别名如 `@/parts` 可以保留，安装后从 `@/parts/weimo/tree` 导入。无别名项目先完成路径配置，单写 `"./src/components"` 在本次 CLI 验证中解析失败。
+
+### 安装前核对位置
+
+```sh
+npx shadcn add @weimo/tree --dry-run
+```
+
+- 预期目录是实际组件目录下的 `weimo/`。如预演直接显示 `@/components/…`，先检查根 TS 配置。我们在只有 `tsconfig.app.json` 定义别名的分拆配置里复现了磁盘上真的出现 `@` 目录。
+- 自定义目录请修改 `aliases.components`。不要对多文件条目使用 `--path`。在 CLI 4.24.1 中，预演显示常规路径，真实安装却把 `_internal/theme.css` 移到了指定目录根部，相对导入因此失效。[文件路径处理源码](https://github.com/shadcn-ui/ui/blob/00d00f6a6c64c5854dcfa5be1351d9f00c57383c/packages/registry/src/resolve-file-path.ts#L17-L49)
+- CLI 提示与已有文件冲突时，先查看差异。即使返回成功，也要确认页面实际导入了 Weimo 文件。安装中止后先查看工作区和锁文件，已写入的部分文件可能保留。[调研实验 B](./component-library-research.md)
+
+## 2. 一个公开名称包含哪些内容
+
+`registry.json` 是唯一正式清单。直接维护官方 [Registry 格式](https://ui.shadcn.com/docs/registry/registry-json)，不额外维护依赖映射表或自研安装器。站点列表、搜索和安装命令从**通过校验的正式清单**生成。候选在隔离预览中试装，未验收的名称不能出现在生产索引、详情页或静态目录。
+
+| 安装项 | 写入 `@components/weimo/` 下的文件 | 宿主新增直接运行依赖 |
+| --- | --- | --- |
+| `button` | `button.tsx`、`button.module.css`、`_internal/theme.css` | 无 |
+| `tree` | `tree.tsx`、`tree.module.css`、`_internal/tree-state.ts`、`_internal/tag-actions.tsx`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
+| 两项合装 | 两个入口、两个 CSS Module、两个树私有文件、一份共享主题，共 7 份 | 同单装 `tree` |
+
+静态站点一项一份 JSON，各自包含所需文件的完整内容。主题会出现在多个下载响应中，宿主磁盘上只有一个目标路径。分开统计下载字节、落盘文件、npm 依赖和浏览器实际请求。`tree` 的纯导航用法也会安装菜单包，首屏是否请求由构建产物和用法决定。
+
+### 发布端条目样例
+
+下面是可放入 `items` 的一项。版本沿用本次试验，正式发布前以通过 CI 的版本为准。实现使用相对导入，安装目标保留目录层级。[条目与目标路径](https://ui.shadcn.com/docs/registry/registry-item-json)
+
+```json
+{
+  "name": "tree",
+  "type": "registry:component",
+  "dependencies": ["@radix-ui/react-dropdown-menu@2.3.3"],
+  "files": [
+    { "path": "registry/weimo/tree.tsx", "type": "registry:component", "target": "@components/weimo/tree.tsx" },
+    { "path": "registry/weimo/tree.module.css", "type": "registry:file", "target": "@components/weimo/tree.module.css" },
+    { "path": "registry/weimo/_internal/tree-state.ts", "type": "registry:file", "target": "@components/weimo/_internal/tree-state.ts" },
+    { "path": "registry/weimo/_internal/tag-actions.tsx", "type": "registry:file", "target": "@components/weimo/_internal/tag-actions.tsx" },
+    { "path": "registry/weimo/_internal/theme.css", "type": "registry:file", "target": "@components/weimo/_internal/theme.css" }
+  ]
+}
+```
+
+- `dependencies` 只声明该入口实际引用的外部包。React 与 React DOM 由宿主提供。开发工具留在开发工程。分包按包名检查，`@radix-ui/react-dropdown-menu` 不能被未声明的间接依赖代替。
+- 首批不使用 `registryDependencies`。私有文件直接列入 `files`，不建立 `registry:internal` 条目。即使搜索不显示内部类型，存在单项 JSON 就可能被单独获取。这里的私有表示没有独立安装名和稳定导出，用户仍可阅读、修改复制到本地的文件。
+- `@components` 跟随宿主的 `aliases.components`。条目不写到 `@ui`、宿主 `lib/utils` 或全局样式文件。首批不提供 `css`、`cssVars`、环境变量或构建配置修改。每个相同目标必须来自相同源文件且内容一致。
+
+## 3. 从清单到可回退的发布
+
+| 顺序 | 操作 | 失败条件 |
+| --- | --- | --- |
+| 1 · 审核源码 | 从每个公开入口遍历静态引用、类型引用、字面量 `import()`、CSS 导入与本地资源。与 `files` 及依赖列表双向比较 | 缺件、多件、越界、循环、不可分析的动态路径、开发别名、未声明外部依赖、主入口泄漏内部类型 |
+| 2 · 构建候选 | 用工程锁文件中的 CLI，在**新建的空目录**执行 `pnpm exec shadcn build --output <暂存目录>`。只传递这个目录给下一步 | 不能复用上次目录。删掉条目再原地构建会留下旧 JSON |
+| 3 · 核对产物 | 递归枚举暂存目录。除了 `registry.json`，文件集合必须精确等于每个正式名称加 `.json`。比较索引、单项名称、目标、依赖、内容和站点公开列表 | 多出或缺失任何文件、名称重叠、大小写冲突、目标超出 `weimo/`、同路径内容不同 |
+| 4 · 消费者验收 | 仅通过本地 HTTP 服务提供候选目录。仓库外的临时应用使用官方 CLI 实装，运行下表检查 | 不能从开发仓库、工作区提升的依赖或测试别名取得任何组件文件 |
+| 5 · 发布 | 将同一份已验收产物和文档发布到不可变版本路径。再次用部署地址安装，核对内容后才更新站点推荐版本 | 未知、私有和已撤销名称在该版本路径均应返回 404。检查缓存与站点回退规则，不能返回 HTML 成功页 |
+
+暂存目录使用构建工具提供的临时目录或唯一运行标识。禁止把参考仓库、源目录、演示应用、测试文件或原始实验记录作为静态发布根目录。每次发布在构建记录中保留源码提交、CLI 版本、文件摘要、依赖版本和验证结果。
+
+## 4. 安装验证矩阵
+
+| 宿主或变更 | 必须证明的结果 |
+| --- | --- |
+| 精简 Vite 应用 | 无 Tailwind、无工具函数，空全局 CSS。默认与自定义别名分别安装，单项均能独立编译、打包并挂载 |
+| 已初始化的 shadcn 应用 | Base UI 与 Radix 两种预设各保留同名 `ui/button.tsx`。安装前后核对原文件、全局 CSS、`components.json`、TS 与 Vite 配置的摘要。页面显式导入并操作 Weimo 入口 |
+| 两项组合 | 同次安装、两个方向依次安装、重复安装。核对 7 个目标、共享主题摘要、CSS 构建结果、实际新增 npm 包和页面交互，不依赖某个命令的退出码 |
+| 升级与冲突 | 上一版按钮配新版树、上一版树配新版按钮。修改本地主题及入口后预演差异，检查原文件未变。冲突需人工合并，不能把保留的旧文件记成新版通过 |
+| 删除与拒绝 | 删除模拟条目再发布。旧的测试 URL、`row`、`tag-actions`、`tree-state`、`theme` 和未验收名称均不能从新版本安装。归档版本独立验证 |
+
+## 5. 用户升级与项目回退
+
+应用把安装结果纳入自己的版本管理。更新前在独立分支保存改动，查看发布说明，将 `@weimo` 指向目标版本，在同一分支对受影响的所有入口检查差异。
+
+```sh
+npx shadcn add @weimo/button @weimo/tree --diff
+```
+
+仅检查已使用的项。若没有本地改动，可按提示更新并运行宿主测试。已有定制则在临时工作副本试装后逐文件合并。不要默认强制覆盖。共享文件发生不兼容变更时，发布说明要列出受影响入口、成组升级步骤和迁移示例。删除旧文件前确认它不再被其他入口引用。
+
+Registry 版本固定源码快照，宿主锁文件固定最终 npm 解析结果。本次清单写 `@2.3.3`，npm 在宿主清单保存为 `^2.3.3`，因此需要同时检查锁文件和实际构建。服务端回退只撤回新版本推荐、恢复上一份文档与安装地址。已复制的源码由宿主回退对应文件、来源配置和锁文件。
