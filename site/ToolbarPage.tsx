@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Search, Check, X } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
+import { GlassLabel } from '../registry/weimo/glass-label'
 import { Toolbar } from '../registry/weimo/toolbar'
 import { Preview } from './Preview'
 import { Examples } from './Examples'
@@ -9,30 +10,16 @@ import source from './examples/toolbar.tsx?raw'
 
 const icon = { variant: 'glass', shape: 'icon', size: 'sm' } as const
 
-function Caption({ brightness, text }: { brightness: number; text: string }) {
-  const dark = brightness < 0.5
-  return (
-    <span
-      role="status"
-      className="toolbar-caption"
-      data-dark={dark}
-      style={dark ? { borderColor: 'hsl(0 0% ' + (38 + brightness * 120) + '%)' } : undefined}
-    >
-      {text}
-    </span>
-  )
-}
-
 export default function ToolbarPage({ dark }: { dark: boolean }) {
   const [title, setTitle] = useState('浮动栏')
   return (
     <>
       <Preview title="浮动工具栏" hint="toolbar" glass={dark ? 'dark' : 'light'} toggle={false}>
-        {(_, brightness) => (
+        {() => (
           <Toolbar
             aria-label="浮动工具栏预览"
             className="toolbar-preview"
-            leftSlot={<Caption brightness={brightness} text={title} />}
+            leftSlot={<GlassLabel role="status">{title}</GlassLabel>}
             rightSlot={
               <span className="toolbar-actions">
                 <Button {...icon} aria-label="搜索" onClick={() => setTitle('搜索中')}>
@@ -57,7 +44,7 @@ export default function ToolbarPage({ dark }: { dark: boolean }) {
             name: '翻页与收藏',
             source,
             Demo: Example,
-            note: '下面只需安装 toolbar。上方磨砂预览还使用了 button。',
+            note: '下面只需安装 toolbar。上方磨砂预览还使用了 button 和 glass-label。',
           },
         ]}
       >

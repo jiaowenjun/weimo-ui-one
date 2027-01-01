@@ -62,7 +62,7 @@ npx shadcn add @weimo/button --dry-run
 
 | 安装项 | 写入 `@components/weimo/` 下的文件 | 宿主新增直接运行依赖 |
 | --- | --- | --- |
-| `button` | `button.tsx`、`button.module.css`、`_internal/theme.css` | 无 |
+| `button` | `button.tsx`、`button.module.css`、`_internal/glass.ts`、`_internal/theme.css` | 无 |
 | `tree` | `tree.tsx`、`tree.module.css`、`_internal/tree-state.ts`、`_internal/tag-actions.tsx`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
 | `breadcrumb` | `breadcrumb.tsx`、`breadcrumb.module.css`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
 | `slider`、`switch`、`toolbar` 中任一项 | 与安装名同名的 `.tsx`、`.module.css` 和 `_internal/theme.css` | 无 |
@@ -70,7 +70,11 @@ npx shadcn add @weimo/button --dry-run
 | `menu` | `menu.tsx`、`menu.module.css`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
 | `dialog` | `dialog.tsx`、`dialog.module.css`、`_internal/theme.css` | `@radix-ui/react-dialog` |
 | `menu` 与 `dialog` 合装 | 两个入口、两个 CSS Module、一份共享主题，共 5 份 | 两个 Radix 分包 |
-| `button` 与 `tree` 合装 | 两个入口、两个 CSS Module、两个树私有文件、一份共享主题，共 7 份 | 同单装 `tree` |
+| `card` | 入口、CSS Module 与共享主题，共 3 份 | 无 |
+| `glass-label` | 入口、CSS Module、`_internal/glass.ts`、`_internal/glass.module.css` 和共享主题，共 5 份 | 无 |
+| `button` 与 `tree` 合装 | 两个入口、两个 CSS Module、两个树私有文件、一份磨砂采样、一份共享主题，共 8 份 | 同单装 `tree` |
+
+从展示组的磨砂标签开始，按钮的采样逻辑从 `button.tsx` 移入 `_internal/glass.ts`。旧版按钮可继续与新版标签混装。升级按钮时请将入口与采样文件一起核对，避免只替换 TSX 后缺少导入。
 
 静态站点一项一份 JSON，各自包含所需文件的完整内容。主题会出现在多个下载响应中，宿主磁盘上只有一个目标路径。分开统计下载字节、落盘文件、npm 依赖和浏览器实际请求。`tree` 的纯导航用法也会安装菜单包，首屏是否请求由构建产物和用法决定。
 

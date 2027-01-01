@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog` 和 `card`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card` 和 `glass-label`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -36,7 +36,7 @@ export function SaveNote({ save }: { save: () => void }) {
 
 默认文字按钮使用中性描边。品牌主操作用 `variant="solid"`，图标和胶囊分别用 `shape="icon"` 和 `shape="pill"`。详见[按钮样式与交互对照](./docs/style-system.md#按钮与-weimo-ui-core-的对照)。
 
-单装写入 `button.tsx`、`button.module.css` 和 `_internal/theme.css`，没有新增运行依赖。使用自定义目录时，把示例中的 `@/components` 改成项目的 `aliases.components`。同一页还提供[图标](./site/examples/star.tsx)和[可移除胶囊](./site/examples/tag.tsx)示例，完整选项见[按钮契约](./docs/source-architecture.md#2-button-的用户边界)。
+单装写入 `button.tsx`、`button.module.css`、`_internal/glass.ts` 和 `_internal/theme.css`，没有新增运行依赖。使用自定义目录时，把示例中的 `@/components` 改成项目的 `aliases.components`。同一页还提供[图标](./site/examples/star.tsx)和[可移除胶囊](./site/examples/tag.tsx)示例，完整选项见[按钮契约](./docs/source-architecture.md#2-button-的用户边界)。
 
 ## 安装标签导航
 
@@ -108,6 +108,7 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/card.json
 | 入口 | 用法 |
 | --- | --- |
 | [`card`](./site/examples/card.tsx) | 标题、操作、附加信息和底栏均可省略，支持受控折叠。 |
+| [`glass-label`](./site/examples/glass-label.tsx) | 按底图切换前景，sm 用于工具栏，lg 用于页面标题。 |
 
 ## 本地预览与验收
 

@@ -87,7 +87,9 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
     const before = sourceSnapshot(host)
     await add(second)
     checkInstallation(host, process.cwd(), parts, before, second)
-    assert.equal(sourceSnapshot(host).size - initial.size, 7)
+    // Early versions kept the sampler inline in button.tsx.
+    const hasSampler = sourceSnapshot(host).has('src/' + parts + '/weimo/_internal/glass.ts')
+    assert.equal(sourceSnapshot(host).size - initial.size, hasSampler ? 8 : 7)
     await operate(true)
     const merged = sourceSnapshot(host)
     const packages = packageSnapshot(host)
@@ -122,7 +124,12 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       checkInstallation(host, process.cwd(), parts, beforeCard, 'card')
       assert.equal(sourceSnapshot(host).size - beforeCard.size, 2)
       assert.deepEqual(packageSnapshot(host), installed)
-      const entries = ['card', ...controls, 'menu', 'dialog']
+      const beforeGlassLabel = sourceSnapshot(host)
+      await add('glass-label')
+      checkInstallation(host, process.cwd(), parts, beforeGlassLabel, 'glass-label')
+      assert.equal(sourceSnapshot(host).size - beforeGlassLabel.size, hasSampler ? 3 : 4)
+      assert.deepEqual(packageSnapshot(host), installed)
+      const entries = ['glass-label', 'card', ...controls, 'menu', 'dialog']
       for (const name of entries) {
         appendFileSync(join(host, 'src', parts, 'weimo', name + '.tsx'), '\n// custom-' + name + '\n')
       }

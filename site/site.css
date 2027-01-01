@@ -469,48 +469,6 @@ h2 {
   display: flex;
   gap: 6px;
 }
-.toolbar-caption {
-  display: inline-flex;
-  align-items: center;
-  text-rendering: optimizeLegibility;
-  padding: 6px 10px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: rgb(15 23 42 / 90%);
-  font:
-    400 13px / 1 'Segoe UI',
-    'SF Pro Text',
-    'Helvetica Neue',
-    Arial,
-    sans-serif;
-  backdrop-filter: blur(14px);
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 4%),
-    0 2px 8px rgb(0 0 0 / 6%);
-  transition:
-    color 160ms ease,
-    border-color 160ms ease,
-    box-shadow 160ms ease;
-}
-.toolbar-caption[data-dark='true'] {
-  color: rgb(255 255 255 / 90%);
-  box-shadow:
-    0 1px 2px transparent,
-    0 2px 8px transparent;
-}
-@media (prefers-reduced-motion: reduce) {
-  .toolbar-caption {
-    transition: none;
-  }
-}
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .toolbar-caption[data-dark] {
-    color: CanvasText;
-    background: Canvas;
-    backdrop-filter: none;
-  }
-}
-
 .card-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -560,4 +518,11 @@ h2 {
 .card-list[data-lines='true'] > [data-wm-ui] > :is(header, div) {
   outline: 1px solid var(--stroke);
   outline-offset: -1px;
+}
+.label-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }

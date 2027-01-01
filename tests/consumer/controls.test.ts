@@ -5,6 +5,7 @@ import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
 import { checkCard } from '../components/card.checks.ts'
+import { checkGlassLabel } from '../components/glass-label.checks.ts'
 import { checkDialog } from '../components/dialog.checks.ts'
 import { checkMenu } from '../components/menu.checks.ts'
 import { checkToolbar } from '../components/toolbar.checks.ts'
@@ -29,6 +30,7 @@ const checks = {
   toolbar: checkToolbar,
   menu: checkMenu,
   dialog: checkDialog,
+  'glass-label': checkGlassLabel,
   card: checkCard,
 }
 const overlays: Record<string, [string, string]> = {
@@ -55,7 +57,10 @@ for (const profile of profiles) {
       const installed = packageSnapshot(host)
       await add()
       checkInstallation(host, source, parts, snapshot, name)
-      assert.equal(sourceSnapshot(host).size - snapshot.size, 3)
+      assert.equal(
+        sourceSnapshot(host).size - snapshot.size,
+        ['glass-label', 'notice'].includes(name) ? 5 : 3,
+      )
       assert.deepEqual(packageSnapshot(host), installed)
       const overlay = overlays[name]
       if (overlay) {

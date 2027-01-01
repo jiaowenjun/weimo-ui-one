@@ -22,6 +22,8 @@ const DialogPage = lazy(() => import('./DialogPage'))
 
 const CardPage = lazy(() => import('./CardPage'))
 
+const GlassLabelPage = lazy(() => import('./GlassLabelPage'))
+
 const modes = {
   auto: { next: 'light', label: '切换到浅色主题', Icon: Monitor },
   light: { next: 'dark', label: '切换到深色主题', Icon: Sun },
@@ -179,6 +181,7 @@ function App() {
               {selected.name === 'menu' && <MenuPage />}
               {selected.name === 'dialog' && <DialogPage />}
               {selected.name === 'card' && <CardPage />}
+              {selected.name === 'glass-label' && <GlassLabelPage dark={dark} />}
             </Suspense>
           </>
         ) : (

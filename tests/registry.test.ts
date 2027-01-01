@@ -17,6 +17,9 @@ test('正式清单只允许成品，不暴露测试条目或私有入口', () =>
         'menu-trigger',
         'dialog-panel',
         'dialog-close',
+        'glass',
+        'card-header',
+        'notice-ring',
         'tree-state',
         'tag-actions',
         'theme',
@@ -27,11 +30,12 @@ test('正式清单只允许成品，不暴露测试条目或私有入口', () =>
   }
 })
 
-test('button 仅安装入口、样式与共享主题，且不附带运行依赖', () => {
+test('button 仅安装入口、样式、私有底图采样与共享主题，且不附带运行依赖', () => {
   const item = readRegistry(process.cwd()).items.find((entry) => entry.name === 'button')
   assert(item?.files)
   assert.deepEqual(item.dependencies ?? [], [])
   assert.deepEqual(item.files.map((file) => file.target).sort(), [
+    '@components/weimo/_internal/glass.ts',
     '@components/weimo/_internal/theme.css',
     '@components/weimo/button.module.css',
     '@components/weimo/button.tsx',
@@ -65,6 +69,7 @@ test('控件仅导出成品与约定类型，单装只带本项源码、样式�
   const catalog = readRegistry(process.cwd())
   for (const [name, symbols, deps] of [
     ['card', ['Card', 'CardProps'], []],
+    ['glass-label', ['GlassLabel', 'GlassLabelProps'], []],
     ['slider', ['Slider', 'SliderProps'], []],
     ['switch', ['Switch', 'SwitchProps'], []],
     ['dialog', ['Dialog', 'DialogProps'], ['@radix-ui/react-dialog@1.3.8']],
@@ -75,6 +80,9 @@ test('控件仅导出成品与约定类型，单装只带本项源码、样式�
     assert(entry?.files)
     assert.deepEqual(entry.dependencies ?? [], deps)
     assert.deepEqual(entry.files.map((f) => f.target).sort(), [
+      ...(['glass-label', 'notice'].includes(name)
+        ? ['@components/weimo/_internal/glass.module.css', '@components/weimo/_internal/glass.ts']
+        : []),
       '@components/weimo/_internal/theme.css',
       '@components/weimo/' + name + '.module.css',
       '@components/weimo/' + name + '.tsx',

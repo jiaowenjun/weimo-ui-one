@@ -1,0 +1,54 @@
+.surface {
+  box-sizing: border-box;
+  border: 1px solid light-dark(transparent, #616161);
+  border-radius: 999px;
+  background: light-dark(white, #1f1f1f);
+  color: light-dark(#171717, #fafafa);
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .surface:not([data-wm-tone='opaque']) {
+    --wm-glass-ink: light-dark(rgb(15 23 42 / 90%), rgb(255 255 255 / 90%));
+    --wm-glass-stroke: light-dark(transparent, #616161);
+    --wm-glass-shadow: light-dark(rgb(0 0 0 / 4%), transparent);
+    --wm-glass-halo: light-dark(rgb(0 0 0 / 6%), transparent);
+    border-color: var(--wm-glass-stroke);
+    color: var(--wm-glass-ink);
+    box-shadow:
+      0 1px 2px var(--wm-glass-shadow),
+      0 2px 8px var(--wm-glass-halo);
+    background: transparent;
+    backdrop-filter: blur(14px);
+  }
+  .surface[data-wm-tone='dark'] {
+    --wm-glass-ink: rgb(255 255 255 / 90%);
+    --wm-glass-stroke: var(--wm-glass-line, #616161);
+    --wm-glass-shadow: transparent;
+    --wm-glass-halo: transparent;
+  }
+  .surface[data-wm-tone='light'] {
+    --wm-glass-ink: rgb(15 23 42 / 90%);
+    --wm-glass-stroke: transparent;
+    --wm-glass-shadow: rgb(0 0 0 / 4%);
+    --wm-glass-halo: rgb(0 0 0 / 6%);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .surface:not([data-wm-tone='opaque']) {
+    background: Canvas;
+    color: CanvasText;
+    backdrop-filter: none;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .surface {
+    transition: none;
+  }
+}

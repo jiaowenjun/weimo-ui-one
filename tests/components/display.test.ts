@@ -55,3 +55,43 @@ for (const engine of [chromium, webkit]) {
     )
   })
 }
+
+for (const engine of [chromium, webkit]) {
+  test('磨砂标签 · 双尺寸、底图联动与实色回退 · ' + engine.name(), async (t) => {
+    const page = await preview(t, engine, 'glass-label')
+    const labels = page.locator('.label-preview > span')
+    const small = labels.first()
+    await small.waitFor()
+    assert.deepEqual(
+      await labels.evaluateAll((nodes) =>
+        nodes.map((n) => {
+          const s = getComputedStyle(n)
+          return [s.fontSize, s.fontWeight, s.padding, s.backdropFilter, s.transitionDuration]
+        }),
+      ),
+      [
+        ['13px', '400', '6px 10px', 'blur(14px)', '0.16s, 0.16s, 0.16s'],
+        ['18px', '600', '6px 10px', 'blur(14px)', '0.16s, 0.16s, 0.16s'],
+      ],
+    )
+    await page.getByRole('slider').fill('12')
+    await page.waitForFunction(
+      () => document.querySelectorAll('.label-preview [data-wm-tone=dark]').length === 2,
+    )
+    await page.getByRole('slider').fill('100')
+    await page.waitForFunction(
+      () => document.querySelectorAll('.label-preview [data-wm-tone=light]').length === 2,
+    )
+    if (engine === chromium) {
+      const cdp = await page.context().newCDPSession(page)
+      await cdp.send('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+      })
+      assert.equal(await small.evaluate((el) => getComputedStyle(el).backdropFilter), 'none')
+      assert.equal(
+        await small.evaluate((el) => getComputedStyle(el).backgroundColor),
+        'rgb(255, 255, 255)',
+      )
+    }
+  })
+}

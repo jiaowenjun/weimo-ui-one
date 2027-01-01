@@ -23,6 +23,11 @@
           "path": "registry/weimo/_internal/theme.css",
           "type": "registry:file",
           "target": "@components/weimo/_internal/theme.css"
+        },
+        {
+          "path": "registry/weimo/_internal/glass.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/glass.ts"
         }
       ]
     },
@@ -229,6 +234,39 @@
           "path": "registry/weimo/_internal/theme.css",
           "type": "registry:file",
           "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
+    },
+    {
+      "name": "glass-label",
+      "type": "registry:component",
+      "title": "磨砂标签",
+      "description": "根据底图明暗调整标题胶囊，支持工具栏与页面标题两种尺寸。",
+      "files": [
+        {
+          "path": "registry/weimo/glass-label.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/glass-label.tsx"
+        },
+        {
+          "path": "registry/weimo/glass-label.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/glass-label.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        },
+        {
+          "path": "registry/weimo/_internal/glass.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/glass.ts"
+        },
+        {
+          "path": "registry/weimo/_internal/glass.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/glass.module.css"
         }
       ]
     }

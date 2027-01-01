@@ -112,7 +112,7 @@ for (const profile of profiles) {
       const after = dependencies(host)
       if (isButton) {
         assert.deepEqual(packageSnapshot(host), packages)
-        assert.equal(sourceSnapshot(host).size - original.size, 3)
+        assert.equal(sourceSnapshot(host).size - original.size, 4)
       } else {
         assert.deepEqual(
           Object.keys(after).filter((k) => !(k in initial)),

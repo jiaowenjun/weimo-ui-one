@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "pnpm build:registry && vite",
     "preview": "vite preview",
-    "format:check": "prettier --check scripts site tests registry/weimo/*.* registry/weimo/_internal/*.ts* vite.config.ts",
+    "format:check": "prettier --check scripts site tests registry/weimo/*.* registry/weimo/_internal/*.ts* registry/weimo/_internal/*.module.css vite.config.ts",
     "typecheck": "tsc --noEmit",
     "build:registry": "node scripts/build-registry.ts",
     "snapshot": "node scripts/snapshot.ts",

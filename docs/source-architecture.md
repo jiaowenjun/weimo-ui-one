@@ -24,12 +24,16 @@ weimo-ui-one/
     dialog.module.css
     card.tsx
     card.module.css
+    glass-label.tsx
+    glass-label.module.css
     tree.tsx
     tree.module.css
     breadcrumb.tsx
     breadcrumb.module.css
     _internal/
       theme.css                       全部成品共享
+      glass.ts                       按钮和标签的私有底图采样
+      glass.module.css               磨砂胶囊材质
       tree-state.ts                   标签树纯计算
       tag-actions.tsx                  可选行内操作与 Radix 菜单
   site/                               Vite 使用指南与案例
@@ -234,6 +238,10 @@ export type TagTreeProps = {
 ### 内容卡片
 
 [Card](../registry/weimo/card.tsx) 沿用 BaseCard 的 title、actionSlot、meta、metaCollapsible 与 footerSlot。折叠状态可以用 defaultMetaExpanded 初始化，或由 metaExpanded 和 onMetaExpandedChange 控制。空字符串、布尔值、null 和 undefined 不留分区，数值零正常显示。折叠时通过 inert 阻止内部链接继续获得焦点，保留网格过渡。
+
+### 磨砂标签
+
+[GlassLabel](../registry/weimo/glass-label.tsx) 使用非交互 span，尺寸为 sm 或 lg。与按钮共享私有采样函数，自动处理纯色、渐变和可读媒体。已知底色可在祖先指定 data-wm-backdrop 为 light 或 dark。不可读取的跨域图与 CSS 背景图退回实色。
 
 ## 7. 后续成品沿用的边界
 

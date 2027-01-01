@@ -82,7 +82,7 @@ for (const profile of profiles) {
         const before = sourceSnapshot(host)
         await shadcn(host, 'add', '@weimo/button', '-y')
         checkInstallation(host, process.cwd(), parts, before, 'button')
-        assert.equal(sourceSnapshot(host).size - before.size, 2)
+        assert.equal(sourceSnapshot(host).size - before.size, 3)
         put(host, 'src/save.tsx', from('site/examples/save.tsx'))
         await bundle(
           host,
@@ -115,7 +115,7 @@ for (const profile of profiles) {
 }
 
 if (profiles.includes('minimal'))
-  test('按钮和标签树一次安装或先按钮后树均只写入七个文件', async (t) => {
+  test('按钮和标签树一次安装或先按钮后树均只写入八个文件', async (t) => {
     const url = await serve(t, process.cwd())
     const host = temporaryDirectory(t)
     const parts = await createHost(host, 'minimal', url)
@@ -123,7 +123,7 @@ if (profiles.includes('minimal'))
     const add = (...names: string[]) => shadcn(host, 'add', ...names.map((n) => '@weimo/' + n), '-y')
     await add('button', 'tree')
     checkInstallation(host, process.cwd(), parts, before, 'tree', 'button')
-    assert.equal(sourceSnapshot(host).size - before.size, 7)
+    assert.equal(sourceSnapshot(host).size - before.size, 8)
     const both = sourceSnapshot(host)
     const second = temporaryDirectory(t)
     await createHost(second, 'minimal', url)
