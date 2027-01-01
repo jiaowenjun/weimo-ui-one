@@ -2,8 +2,14 @@ import assert from 'node:assert/strict'
 import type { Page, Locator } from 'playwright'
 import { trial, measure } from './host.ts'
 
+const base = process.argv.includes('--wdf') ? 'biji-wdf' : 'biji'
+const legacy = process.argv.includes('--legacy')
+const full = process.argv.includes('--full')
 async function workspace(page: Page) {
-  await page.addInitScript(() => localStorage.setItem('biji-react.auth', 'trial'))
+  await page.addInitScript((base) => {
+    localStorage.setItem(base === 'biji' ? 'biji-wdf-react.auth' : 'biji-react.auth', 'other')
+    localStorage.setItem(base + '-react.auth', 'trial')
+  }, base)
   let branch = '日记'
   let deleted = false
   const node = (tag: string, children: object[] = []) => ({
@@ -12,9 +18,16 @@ async function workspace(page: Page) {
     children,
     item_count: 1,
   })
-  await page.route('https://weimo.ink/api/**', async (route) => {
+  const prefix = legacy ? 'https://weimo.ink/api/' : '**/' + base + '/api/'
+  await page.route(prefix + '**', async (route) => {
     const request = route.request()
-    const path = decodeURIComponent(new URL(request.url()).pathname.slice(4))
+    const url = new URL(request.url())
+    if (!legacy) {
+      assert.equal(url.origin, new URL(page.url()).origin)
+      assert.equal(request.headers().authorization, 'Bearer trial')
+      if (url.pathname.includes('/memo/')) assert.equal(request.headers()['x-biji-wdf'], '1')
+    }
+    const path = decodeURIComponent(url.pathname.slice(url.pathname.indexOf('/api/') + 4))
     const reply = (json: unknown) =>
       route.fulfill({
         json,
@@ -59,7 +72,7 @@ async function workspace(page: Page) {
 }
 
 await trial(
-  'biji',
+  base,
   async (page, touch, record, shot) => {
     const sidebar = page.locator('.biji-side-bar')
     const tags = sidebar.locator('.biji-side-bar__tags')
@@ -78,7 +91,21 @@ await trial(
     await activate(button('展开 写作'))
     await activate(button('展开 日记'))
     const leaf = tags.getByRole('button', { name: /^晨间/ }).first()
-    await activate(leaf)
+    if (full && touch) {
+      // 直接触摸可见行，避免 locator.tap 在展开动画期间将行滚动到中央。
+      await leaf.waitFor()
+      await tags.evaluate(async (el) => {
+        await Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished))
+      })
+      const body = sidebar.locator('.biji-side-bar__body')
+      const offset = await body.evaluate((el) => el.scrollTop)
+      const bounds = await measure(leaf)
+      assert(bounds.y > 0 && bounds.y + bounds.height < 850)
+      await page.touchscreen.tap(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+      await tags.locator('[data-selected] > button[data-tag="写作/日记/晨间"]').waitFor()
+      record.scrollAfterTouch = await body.evaluate((el) => el.scrollTop)
+      assert.equal(record.scrollAfterTouch, offset)
+    } else await activate(leaf)
     const selected = tags.locator(
       '.tag-tree__row[data-selected] .tag-tree__row-body, [data-selected]:has(>button[data-tag])',
     )
@@ -97,6 +124,27 @@ await trial(
       const first = await measure(section.locator('.tag-tree__select,button[data-tag]').first())
       assert.equal(first.x, left.x)
     }
+    if (full) {
+      const path = page.getByRole('navigation', { name: '当前标签' })
+      await path.getByText('晨间', { exact: true }).waitFor()
+      await activate(path.getByRole('button', { name: '日记' }))
+      await page.locator('[data-selected] > button[data-tag="写作/日记"]').waitFor()
+      await activate(leaf)
+      await path.getByText('晨间', { exact: true }).waitFor()
+    }
+    const stats = sidebar.getByRole('region', { name: '笔记统计' })
+    record.stats = await measure(stats)
+    if (full) {
+      for (const n of ['3', '10', '0']) await stats.getByText(n, { exact: true }).first().waitFor()
+    }
+    if (full) {
+      const grid = stats.getByLabel('日期热力图')
+      assert.equal(await grid.locator('[data-date]').count(), 91)
+      const today = grid.locator('[aria-current=date]')
+      await activate(today)
+      await activate(page.getByRole('button', { name: '清除日期筛选' }))
+      if (!(await selected.getByText('晨间', { exact: true }).isVisible())) await activate(leaf)
+    }
     const start = await page.evaluate(() => performance.now())
     await activate(menu('日记'))
     await page.getByRole('menuitem', { name: '重命名' }).waitFor()
@@ -113,7 +161,8 @@ await trial(
     assert.equal(await input.inputValue(), '写作/日记')
     await input.fill('写作/周记')
     await input.press('Enter')
-    await menu('周记').waitFor()
+    await input.waitFor({ state: 'hidden' })
+    await menu('周记').and(page.locator(':enabled')).waitFor()
     await tags.locator('[data-removing]').first().waitFor({ state: 'detached' })
     await selected.getByText('晨间', { exact: true }).waitFor()
     if (one) assert.equal(await leaf.getAttribute('data-tag'), '写作/周记/晨间')
@@ -130,11 +179,19 @@ await trial(
         else await d.dismiss()
       })
       await activate(menu('周记'))
-      await activate(page.getByRole('menuitem', { name: '删除' }))
+      const remove = page.getByRole('menuitem', { name: '删除' })
+      if (touch || !one) await activate(remove)
+      else {
+        await page.getByRole('menuitem', { name: '重命名' }).and(page.locator(':focus')).waitFor()
+        await page.keyboard.press('ArrowDown')
+        await remove.and(page.locator(':focus')).waitFor()
+        await page.keyboard.press('Enter')
+      }
       await page.getByRole('menu').waitFor({ state: 'hidden' })
       if (!confirm) {
         assert.equal(changes.length, 0)
         await menu('周记').waitFor()
+        if (one) await menu('周记').and(page.locator(':focus')).waitFor()
         await tags.locator('[data-removing]').first().waitFor({ state: 'detached' })
       }
     }
@@ -154,7 +211,7 @@ await trial(
 )
 
 await trial(
-  'biji',
+  base,
   async (page, touch, record, shot) => {
     const sidebar = page.locator('.biji-side-bar')
     const menu = sidebar.getByRole('button', { name: '文学 更多操作' }).and(page.locator(':enabled'))
@@ -174,7 +231,7 @@ await trial(
     await shot('guest', sidebar)
     if (touch) {
       await page.setViewportSize({ width: 390, height: 844 })
-      const open = page.locator('.weimo-site-template__sidebar-trigger')
+      const open = page.locator('.weimo-site-template__sidebar-trigger, button[aria-label="打开侧边栏"]')
       await open.tap()
       const drawer = page.getByRole('dialog')
       await drawer.waitFor()
@@ -188,9 +245,31 @@ await trial(
       await page.keyboard.press('Escape')
       await popup.waitFor({ state: 'hidden' })
       await trigger.and(page.locator(':focus')).waitFor()
+      if (full) {
+        await trigger.tap()
+        await popup.getByRole('menuitem', { name: '重命名' }).tap()
+        // 选中重命名时宿主收起原生抽屉，再由标签选择器接管焦点。
+        await page.locator('dialog[open]').waitFor({ state: 'detached' })
+        const rename = page.getByRole('textbox', { name: '编辑标签' })
+        assert.equal(await rename.inputValue(), '文集')
+        await rename.fill('文集新版')
+        await rename.press('Enter')
+        await rename.waitFor({ state: 'hidden' })
+        await open.tap()
+        await drawer.getByRole('button', { name: '文集新版 更多操作' }).waitFor()
+      }
       await drawer.getByRole('button', { name: /^文集/ }).first().tap()
       await drawer.waitFor({ state: 'hidden' })
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= 390))
+    }
+    if (full) {
+      await page.getByRole('button', { name: '新建笔记' }).click()
+      const editor = page.locator('[contenteditable=true]').first()
+      await editor.fill('游客本地草稿')
+      await page.getByRole('button', { name: '保存编辑' }).click()
+      await page.locator('[data-client-id]').waitFor({ state: 'detached' })
+      await page.getByText('游客本地草稿', { exact: true }).waitFor()
+      assert.equal(await page.getByText('游客本地草稿', { exact: true }).count(), 1)
     }
   },
   'guest',

@@ -54,8 +54,8 @@ pnpm check
 ```sh
 node scripts/trials/douban.ts "$DOUBAN_BEFORE" test-results/stage-3/douban-old-report
 node scripts/trials/douban.ts "$DOUBAN_AFTER" test-results/stage-3/douban-new-report --one
-node scripts/trials/biji.ts "$BIJI_BEFORE" test-results/stage-3/biji-old-report
-node scripts/trials/biji.ts "$BIJI_AFTER" test-results/stage-3/biji-new-report --one
+node scripts/trials/biji.ts "$BIJI_BEFORE" test-results/stage-3/biji-old-report --legacy
+node scripts/trials/biji.ts "$BIJI_AFTER" test-results/stage-3/biji-new-report --one --legacy
 ```
 
 每份生产包分别跑 Chromium 和 WebKit，桌面浅色与模拟触摸深色各一次。共 24 份 JSON 与 68 张截图，本地保留在被忽略的 test-results 下。使用真实页面、路由和请求代码，Playwright 提供固定 API 响应并阻止其他外链，未访问真实账号。等待列表响应再切换分面，排序后逐场景核对 API URL 列表完全一致。无未处理异常。按请求逐文件累计 gzip 9 字节，含实际触发的延迟分包，不含 HTTP 头和接口数据。

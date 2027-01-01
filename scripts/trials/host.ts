@@ -6,7 +6,7 @@ import { chromium, webkit, type Page, type Locator } from 'playwright'
 import { preview } from 'vite'
 
 export async function trial(
-  app: 'douban' | 'biji',
+  app: 'douban' | 'biji' | 'biji-wdf',
   scenario: (
     page: Page,
     touch: boolean,
