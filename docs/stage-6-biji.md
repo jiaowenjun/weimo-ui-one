@@ -7,7 +7,7 @@
 - One 的 [`5fe3b4c` 验证](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53125895369) 在 Ubuntu 业务预设中暴露了文档卡片弹出定位时序问题。延迟首帧时，检查读到了 56px，目标为 12px。Chromium、WebKit 都能复现。`d7b25e5` 调整首帧计时后远端仍失败，`78cbd26` 改为跟踪实际几何过渡并重算视口，保留定位断言，增加延迟首帧和慢过渡回归。经授权推送修复，[五项 Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53128834948) 全绿后才开始 Biji。
 - Biji 阶段 3 的基准 `c829820` 与独立试接 `cdd3f37` 保留。本机主线已有 4 个未推送的提交，包含 WDF v1、独立测试站和会话隔离。新工作树 `../weimo-biji-one` 从本机已提交的 `d262f61` 建立。原工作树的 `frontend/skyline/project.private.config.json` 有未提交修改，前后校验值一致，未带入迁移。
 - Node 26.11.1、应用 pnpm 11.9.0。先冻结安装、构建两个站点并留下原始浏览器记录。旧版 Web 有 15 项行为测试，另有契约脚本、类型检查和共享工作区的 6 项测试。原 ESLint 报告两个 TagBar Hook 依赖警告。旧 Template 0.4.5 要求 Core ~0.2.0，锁定值为 0.3.0。
-- One 本地 `d0ad7e8` 调整 React 引用读取、清理与状态派生，适配宿主的 React Hooks 和刷新规则。用这个提交制作并校验 `0.1.0-preview.5` 本地快照。该修订及后续 Biji 验收提交未推送。上述远端 CI 仅覆盖 `78cbd26`。
+- One `d0ad7e8` 调整 React 引用读取、清理与状态派生，适配宿主的 React Hooks 和刷新规则。用这个提交制作并校验 `0.1.0-preview.5` 本地快照。该修订、验收脚本 `e1eaac4` 和交接记录 `3b9173f` 已推送至 One 的 `main`。[本轮五项 Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53134994519) 全部通过。
 - 官方 shadcn 4.24.1 在真实 Web 工程安装到 `src/components/weimo`。配置为 `base-nova`、`rsc: false`、`tsx: true` 和 `@/components`。逐项先预演再安装，再次安装时对比源码、配置和锁文件。最终在独立副本组合安装全部 12 项，47 个文件与快照内容逐字节一致，重复安装后 Git 工作树干净。宿主只导入成品，保留 One 的品牌配置和系统配色。
 
 ## 应用提交与独立验收
@@ -33,7 +33,7 @@
 
 ## 实测差异
 
-One 本地格式、严格类型、构建与 Registry 产物校验均通过。Registry 30 项、站点和组件 64 项、消费者安装 30 项、迁移对照 6 项、升级 1 项、版本化交付与回退 2 项，共 133 项通过，零跳过。未重新跑本地所有预设矩阵。
+One 本地格式、严格类型、构建与 Registry 产物校验均通过。Registry 30 项、站点和组件 64 项、消费者安装 30 项、迁移对照 6 项、升级 1 项、版本化交付与回退 2 项，共 133 项通过，零跳过。本次单应用验收未跑全套预设，随后在[阶段 6 整体验收](./stage-6-acceptance.md)中补齐。
 
 普通版使用 `/biji/`、`/biji/api/` 与 `biji-react.auth`。独立 WDF 测试版使用 `/biji-wdf/`、`/biji-wdf/api/` 与 `biji-wdf-react.auth`。分别构建、打开对应生产页面，检查会话键、请求头、WDF v1 载荷和路径。Chromium 159、WebKit 27.2 各运行桌面浅色和模拟触摸深色。Playwright 只在本机为业务接口提供合成响应，阻止其他外部请求。未使用真实账号或生产数据，未验证实际后端、真机和线上缓存。
 
@@ -64,7 +64,7 @@ One 本地格式、严格类型、构建与 Registry 产物校验均通过。Reg
 
 本机 One 目录内的 `test-results/stage-6/biji.bundle` 是忽略跟踪的增量备份，SHA-256 为 `3da6e8978e11d83ed96fdfd3417b068530d8f4f2254c6017b85a355caf1f31cf`。它以 `c829820` 为前置，包含原应用本机领先的 4 个提交和迁移的 16 个提交。原工作树中的未提交文件不在其中。已在只有前置提交历史的新仓库中验证导入，检查祖先关系和 Git 对象，再次冻结安装、运行共享测试、Web 测试和 ESLint。两个生产目录与迁移工作树逐字节一致。
 
-换机时单独保管此备份和 One 本地提交。One 的备份与恢复见[交接指南](./progress.md#阶段-6-交接)。使用已有 `c829820`、尚无迁移分支的 Biji 克隆，从 One 根目录执行以下命令。若目标分支已存在，先核对其提交，不要覆盖。
+换机时单独保管此应用备份。重建快照所需的 One 提交已可从 GitHub 获取，见[交接指南](./progress.md#阶段-6-交接)。使用已有 `c829820`、尚无迁移分支的 Biji 克隆，从 One 根目录执行以下命令。若目标分支已存在，先核对其提交，不要覆盖。
 
 ```sh
 bundle="$PWD/test-results/stage-6/biji.bundle"

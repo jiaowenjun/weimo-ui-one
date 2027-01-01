@@ -210,4 +210,15 @@ React 和 React DOM 仍为 19.3.1，WDF 仍为 0.1.0。原应用主线、独立�
 | Editor 0.4.2 | document-card、composer。共享创建逻辑协调异步结果和动画，保留 WDF 与引用字段 |
 | Template 0.4.5 | site-shell。保留宿主标题、登录态与系统主题同步 |
 
-直接依赖新增 Radix Dialog 1.3.8、Dropdown Menu 2.3.3 和 Tiptap 3.32.2 的七个包。lucide-react 从 1.63.0 更新至 1.97.0。旧 UI 包、Base UI、过期 peer 处理及安装例外退出 Web 和根锁文件。业务接口在 16 组同路径浏览器对照中保持一致。完整[双构建、体积和回退记录](./stage-6-biji.md)对应本机 One `d0ad7e8`，生产站点未切换。
+直接依赖新增 Radix Dialog 1.3.8、Dropdown Menu 2.3.3 和 Tiptap 3.32.2 的七个包。lucide-react 从 1.63.0 更新至 1.97.0。旧 UI 包、Base UI、过期 peer 处理及安装例外退出 Web 和根锁文件。业务接口在 16 组同路径浏览器对照中保持一致。完整[双构建、体积和回退记录](./stage-6-biji.md)对应 One `d0ad7e8`，生产站点未切换。
+
+## 阶段 6 联合复验基准
+
+以 One `3b9173f` 和两条本地 `migration/one-stage6` 分支为准。[整体验收记录](./stage-6-acceptance.md)区分交接版本与临时升级结果。以下快照均为本地演练版本，换机时用对应提交重建。
+
+| 应用交接点 | 已安装来源 | 对照 `3b9173f` 的 `0.1.0-preview.6` |
+| --- | --- | --- |
+| Douban `aca3274` | `5c6bac5` · `0.1.0-preview.3` | 38 个文件中 8 个 TSX 有更新。临时复装后 lint 警告从 11 降为 0，JS gzip 增加 458 字节，CSS 与锁文件不变 |
+| Biji `3e6efc1` | `d0ad7e8` · `0.1.0-preview.5` | 47 个文件及根锁文件无变化。普通版和 WDF 版继续使用同一套组件 |
+
+两端均保留原有锁文件及整仓回退点。Biji 备份所需的前置提交 `c829820` 早于实际回退点 `d262f61`。

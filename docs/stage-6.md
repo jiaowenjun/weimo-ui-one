@@ -1,8 +1,8 @@
 # 阶段 6 · Douban Web 退出旧 UI 依赖
 
-另一条应用迁移线见 [Biji Web 的双路径验收和回退](./stage-6-biji.md)。
+[阶段 6 整体验收](./stage-6-acceptance.md) · [Biji Web 的双路径验收和回退](./stage-6-biji.md)
 
-2027-01-01。One 的 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53121814595) 在 `5c6bac5` 五项全过后，从 Douban 的 `5a68873` 新建同级工作树 `../weimo-douban-one`。迁移限于 `frontend/web`。本地分支 `migration/one-stage6` 的应用代码为 `22b7a55`，交接说明为 `aca3274`。原应用主线、阶段 3 的 `trial/one-stage3` 和生产环境保留。Biji 尚未进入阶段 6。
+2027-01-01。One 的 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53121814595) 在 `5c6bac5` 五项全过后，从 Douban 的 `5a68873` 新建同级工作树 `../weimo-douban-one`。迁移限于 `frontend/web`。本地分支 `migration/one-stage6` 的应用代码为 `22b7a55`，交接说明为 `aca3274`。原应用主线、阶段 3 的 `trial/one-stage3` 和生产环境保留。
 
 ## 逐项验收与提交
 
@@ -33,7 +33,7 @@
 - 原生抽屉位于浏览器顶层，挂在 body 的内层弹窗能显示但收不到指针。由宿主的 `use-dialog-container.ts` 跟踪打开的抽屉，将内层弹窗挂到其中，回到宽屏时恢复正常挂载。验证真实点击、模拟触摸、两次 Esc 分别回到内外触发器，另测开着弹窗跨断点返回、清除 ID 和返回主页。
 - 两个引擎的桌面欢迎页整页截图均与原版逐像素一致。桌面按钮高 34px，选中行 214 × 40px、8px 圆角、中性底色、无左边框和阴影。触摸模式沿用 One 的 44px 点击区，按钮和树行原高分别为 34 与 40px。首张卡片、统计和热力图的边界与原版相同。折叠动画通过浏览器实际动画参数与临时节点移除检查，截图只用于静态对照。
 - 直接运行依赖从 12 项减至 8 项。旧 UI 导入、旧全局样式覆盖、五个旧包和 Base UI 已从 Web 的源码引用和锁文件中退出。Lucide 锁定版本由 1.63.0 变为 1.98.0，新增 Radix Dialog 和 Dropdown Menu，详见[迁移基准](./migration-baseline.md#阶段-6-douban-web)。
-- 最终 `pnpm lint` 退出码为 0，仍有 11 条警告，来自交付源码中的 React Hook 依赖、ref 读取、effect 更新、可变引用和组件导出。未关闭规则或在宿主修改分发文件。后续应在 One 源头复核，按新快照升级。
+- 最终 `pnpm lint` 退出码为 0，仍有 11 条警告，来自交付源码中的 React Hook 依赖、ref 读取、effect 更新、可变引用和组件导出。未关闭规则或在宿主修改分发文件。后续 One `d0ad7e8` 已调整源头实现。[隔离升级复验](./stage-6-acceptance.md#用当前-one-复装)中警告清零，交接分支仍锁定 `preview.3`。
 
 ## 生产构建与网络
 
