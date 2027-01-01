@@ -91,20 +91,34 @@ function manageFocus(root: HTMLDivElement, frame: HTMLDivElement) {
     }
     root.toggleAttribute('data-overflow', frame.offsetWidth > root.clientWidth)
   }
+  function reveal(el: HTMLElement) {
+    if (!root.hasAttribute('data-overflow')) return
+    const box = el.getBoundingClientRect(),
+      view = root.getBoundingClientRect()
+    if (box.left < view.left + 6) root.scrollLeft += box.left - view.left - 6
+    else if (box.right > view.right - 6) root.scrollLeft += box.right - view.right + 6
+  }
+  // A final compositor scroll after a swipe can undo the keyboard focus adjustment.
+  // Check it once at scrollend, unless the user has started a new gesture.
+  let keyboardTarget: HTMLElement | undefined
+  function cancelReveal() {
+    keyboardTarget = undefined
+  }
+  function settle() {
+    const target = keyboardTarget
+    cancelReveal()
+    if (target && doc.activeElement === target) reveal(target)
+  }
   function onFocus(event: FocusEvent) {
     const el = event.target
     if (el instanceof HTMLElement && items.includes(el)) {
       inside = true
       select(el)
-      if (root.hasAttribute('data-overflow')) {
-        const box = el.getBoundingClientRect(),
-          view = root.getBoundingClientRect()
-        if (box.left < view.left + 6) root.scrollLeft += box.left - view.left - 6
-        else if (box.right > view.right - 6) root.scrollLeft += box.right - view.right + 6
-      }
+      reveal(el)
     } else inside = false
   }
   function onBlur(event: FocusEvent) {
+    cancelReveal()
     if (event.relatedTarget) inside = false
     else {
       // Chromium fires focusout before detaching a focused button. Wait until
@@ -145,7 +159,11 @@ function manageFocus(root: HTMLDivElement, frame: HTMLDivElement) {
         return
     }
     event.preventDefault()
-    items[(target + items.length) % items.length]?.focus({ preventScroll: true })
+    const item = items[(target + items.length) % items.length]
+    if (!item) return
+    if (doc.activeElement === item) reveal(item)
+    else item.focus({ preventScroll: true })
+    if (root.hasAttribute('data-overflow')) keyboardTarget = item
   }
   const resize = new ResizeObserver(refresh)
   resize.observe(frame)
@@ -166,6 +184,9 @@ function manageFocus(root: HTMLDivElement, frame: HTMLDivElement) {
       'style',
     ],
   })
+  root.addEventListener('pointerdown', cancelReveal)
+  root.addEventListener('wheel', cancelReveal, { passive: true })
+  root.addEventListener('scrollend', settle)
   root.addEventListener('keydown', onKey)
   root.addEventListener('focusin', onFocus)
   root.addEventListener('focusout', onBlur)
@@ -173,6 +194,9 @@ function manageFocus(root: HTMLDivElement, frame: HTMLDivElement) {
   return () => {
     changes.disconnect()
     resize.disconnect()
+    root.removeEventListener('pointerdown', cancelReveal)
+    root.removeEventListener('wheel', cancelReveal)
+    root.removeEventListener('scrollend', settle)
     root.removeEventListener('keydown', onKey)
     root.removeEventListener('focusin', onFocus)
     root.removeEventListener('focusout', onBlur)

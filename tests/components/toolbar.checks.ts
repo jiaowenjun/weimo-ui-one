@@ -59,6 +59,13 @@ export async function checkToolbar(page: Page, touch: boolean) {
     }
     await first.press('End')
     await checkEdge(last)
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    )
+    await checkEdge(last)
     await last.tap()
     assert.equal(await log(), '["新建","完成"]')
     return
@@ -113,6 +120,23 @@ export async function checkToolbar(page: Page, touch: boolean) {
   await checkEdge(last)
   await last.press('Home')
   await checkEdge(first)
+  // Reproduce a final scroll update arriving after End and before scrollend.
+  await first.evaluate((el) => {
+    const toolbar = el.closest<HTMLElement>('[role=toolbar]')!
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }))
+    toolbar.scrollLeft = 0
+    toolbar.dispatchEvent(new Event('scrollend'))
+  })
+  await checkEdge(last)
+  // A new user gesture must be allowed to move away from the focused control.
+  await last.evaluate((el) => {
+    const toolbar = el.closest<HTMLElement>('[role=toolbar]')!
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }))
+    toolbar.dispatchEvent(new Event('pointerdown'))
+    toolbar.scrollLeft = 0
+    toolbar.dispatchEvent(new Event('scrollend'))
+  })
+  assert.equal(await bar.evaluate((el) => el.scrollLeft), 0)
   await page.locator('section').evaluate((el) => (el.style.width = '592px'))
   await page.locator('[role="toolbar"][data-overflow]').waitFor({ state: 'detached' })
   assert(!(await overflow()))
