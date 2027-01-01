@@ -1,0 +1,93 @@
+.page {
+  --site-gutter: 12px;
+  --site-outer: 0px;
+  --site-ink: light-dark(#171717, #fafafa);
+  --site-secondary: light-dark(hsl(0 0% 28%), hsl(0 0% 64%));
+  box-sizing: border-box;
+  min-height: 100svh;
+  width: 100%;
+  padding-inline: var(--site-outer);
+  background: light-dark(hsl(40 16% 96%), hsl(0 0% 7%));
+  color: var(--site-ink);
+  font:
+    16px/1.55 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+.page > main {
+  box-sizing: border-box;
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--site-width, none);
+  min-height: 100svh;
+  padding: calc(56px + 2 * var(--site-gutter)) var(--site-gutter) var(--site-gutter);
+}
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--site-gutter);
+}
+.bar {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: var(--site-gutter) var(--site-outer) 0;
+}
+.frame {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 46px;
+  width: 100%;
+  max-width: var(--site-width, none);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 2px var(--site-gutter);
+}
+.slot {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+.slot[data-site-slot='leading'] {
+  margin-inline-start: var(--site-inset, 0px);
+}
+.slot[data-site-slot='actions'] {
+  justify-content: flex-end;
+}
+.center {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--site-inset, 0px) 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100% - var(--site-inset, 0px) - var(--site-gutter) * 2);
+}
+.slot > *,
+.center > * {
+  pointer-events: auto;
+}
+@media (min-width: 700px) {
+  .page {
+    --site-gutter: 15px;
+    --site-outer: 15px;
+  }
+}

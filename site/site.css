@@ -589,3 +589,38 @@ h2 {
     display: none;
   }
 }
+
+.site-demo {
+  width: 100%;
+  min-width: 0;
+}
+.site-viewport {
+  margin: auto;
+  height: 387px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--paper);
+  transition: width 180ms ease;
+}
+.site-viewport iframe {
+  display: block;
+  border: 0;
+  transform-origin: top left;
+  transition: opacity 240ms ease;
+}
+.site-viewport[data-resizing='true'] {
+  transition: none;
+}
+.site-size {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-viewport,
+  .site-viewport iframe {
+    transition: none;
+  }
+}

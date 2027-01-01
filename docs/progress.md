@@ -2,11 +2,11 @@
 
 2027-01-01 · `main` · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**阶段 4 的十个成品已逐项迁入，[本地整体验收](./stage-4.md#阶段-4-整体验收)通过。** One 可独立构建、安装、升级与回退。Douban 和 Biji 只在本地试接分支修改，各自 main 继续使用原组件。版本化 Registry 只在隔离环境演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**[阶段 5](./stage-5.md) 已完成 `site-shell` 的本地验收。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
-换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出十三个成品。
+换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出十四个成品。
 
 **日常开发、构建和完整验收只需克隆 `weimo-ui-one`。** 对照原版组件时再克隆旧仓库 `weimo-ui`，其中已包含 Core、TagTree 等子项目。阶段 3 的真实应用试接另需 Douban 和 Biji，见文末。
 
@@ -44,6 +44,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 | `animated-number` | [AnimatedNumber](../registry/weimo/animated-number.tsx) · [示例](../site/examples/animated-number.tsx) | 实时更新、中断续滚、负数与小数格式。 |
 | `notice` | [Notice](../registry/weimo/notice.tsx) · [示例](../site/examples/notice.tsx) | 短消息定时收起、进度确认与常驻错误。 |
 | `sidebar` | [Sidebar](../registry/weimo/sidebar.tsx) · [示例](../site/examples/sidebar.tsx) | 700px 切换布局、左滑、焦点与滚动恢复、嵌套菜单。 |
+| `site-shell` | [SiteShell](../registry/weimo/site-shell.tsx) · [示例](../site/examples/site-shell.tsx) | 自定义导航、三态主题、通知让位和跨断点保留草稿。 |
 
 仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、标签操作、弹层内部部件、进度环、底图采样和共享主题随所属组件交付。独立命令使用 `menu`，无需为了标签树预装它。[阶段 4 的三项控件、四项展示组件和侧边栏](./stage-4.md)各自可以单装，无新增运行包。Agent、OCR 及下载的调研项目源码均不在交付范围。
 
@@ -54,7 +55,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 - 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 4 共 110 项。远端结果见 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查弹层时，构建后运行 `node --test tests/components/overlays.test.ts`，独立安装另跑 `node --test --test-name-pattern="menu|dialog" tests/consumer/controls.test.ts`。展示组使用 `node --test tests/components/display.test.ts`，再用 `node --test --test-name-pattern="card|glass-label|animated-number|notice" tests/consumer/controls.test.ts` 测单装。只复验侧栏时，构建后执行 `node --test tests/components/sidebar.test.ts tests/site.test.ts` 和 `node --test --test-name-pattern=sidebar tests/consumer/controls.test.ts`。嵌套菜单另跑 `pnpm test:release`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
 - Linux WebKit 冷启动时可能在第一次悬停前等待稳定帧超时。`test:site` 逐文件执行，首个文本按钮悬停最多等待 15 秒。Chromium 磨砂回归分别模拟「降低透明度」开启和关闭，核对不透明底色和正常磨砂前景。
-- CI 将 Linux 的 `pnpm check:delivery` 拆成 3 个独立任务。主任务执行 `pnpm check:main`（78 项），两个预设任务分别在 `pnpm build` 后运行 `pnpm test:presets:core`（8 项）和 `pnpm test:presets:controls`（18 项）。macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
+- CI 将 Linux 的 `pnpm check:delivery` 拆成 4 个独立任务。主任务执行 `pnpm check:main`，三个预设任务分别在 `pnpm build` 后运行 `pnpm test:presets:core`、`pnpm test:presets:controls` 和 `pnpm test:presets:business`。macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
 - [阶段 2 记录](./migration-baseline.md#阶段-2-的标签导航验收)与[阶段 3 记录](./stage-3.md)包含安装增量、行为差异与回退方式。[交付契约](./registry-delivery.md)说明如何核对实际落盘文件。CLI 退出成功后仍需确认文件和导入路径。
 - 仓库已包含[复验基准](../tests/migration/golden/)。原机的 `.backups/`、调研项目源码及应用构建未上传。
 
@@ -79,7 +80,7 @@ pnpm --filter weimo-ui-core-site... --filter weimo-ui-tagtree-site... build
 
 ## 复验升级、部署和回退
 
-在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。版本化快照取 `50cb37a` 的三个入口，与当前十三个入口对照。若只检查展示组，可将快照基线换为 `92d843e`（八项）。逐项对照时，通知的上一版为 `9d2078e`（十一项），侧栏的上一版为 `25e9502`（十二项）。
+在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。版本化快照取 `50cb37a` 的三个入口，与当前十四个入口对照。若只检查展示组，可将快照基线换为 `92d843e`（八项）。逐项对照时，通知的上一版为 `9d2078e`（十一项），侧栏的上一版为 `25e9502`（十二项）。
 
 ```sh
 pnpm build
@@ -117,4 +118,4 @@ node scripts/trials/baseline.ts "$trials"
 
 ## 下一阶段
 
-[阶段 5](./implementation-plan.md#阶段-5--业务包)将进入业务包迁移。首组候选是 `site-shell`、`mini-site`、`heatmap`、`stats`。接入前先核实真实调用方式与依赖，单页版保持不带抽屉。保留现有十三个入口和版本回退演练。生产发布仍需单独确认。
+[阶段 5](./implementation-plan.md#阶段-5--业务包)接下来迁移 `mini-site`、`heatmap`、`stats`。每项对照旧版效果，核对安装范围、实装操作、升级保护和回退。生产发布仍需单独确认。

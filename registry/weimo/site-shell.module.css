@@ -1,0 +1,99 @@
+.shell {
+  --site-width: 1044px;
+  --site-hover: light-dark(hsl(40 12% 90%), hsl(0 0% 21%));
+}
+.shell > main {
+  display: flex;
+}
+.leading {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+}
+.title > span {
+  /* Keep descenders outside the 1em line box visible when truncating. */
+  padding-block: 3px;
+  margin-block: -3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.navigation {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.identity strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+.navigation nav {
+  display: grid;
+  gap: 7px;
+}
+.navigation p {
+  margin: 0;
+  color: var(--site-secondary);
+  font-size: 0.72rem;
+}
+.navigation a {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 9px;
+  color: var(--site-ink);
+  text-decoration: none;
+  border-radius: 8px;
+}
+.navigation a[aria-current] {
+  background: color-mix(in srgb, var(--site-hover) 78%, transparent);
+}
+.navigation a:focus-visible {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .navigation a:hover {
+    background: var(--site-hover);
+  }
+}
+@media (min-width: 700px) {
+  .shell {
+    --site-inset: 314px;
+  }
+  .shell > main::before {
+    content: '';
+    flex: none;
+    width: var(--site-inset);
+  }
+  .shell button.trigger {
+    display: none;
+  }
+}
+.shell[data-overlap] [data-site-slot]:not([data-site-slot='center']) > * {
+  transition: opacity 240ms ease 320ms;
+}
+.shell[data-overlap] [data-site-slot]:not([data-site-slot='center']) > [data-site-yield] {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell[data-overlap] [data-site-slot]:not([data-site-slot='center']) > * {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+}

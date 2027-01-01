@@ -348,6 +348,82 @@
           "target": "@components/weimo/_internal/theme.css"
         }
       ]
+    },
+    {
+      "name": "site-shell",
+      "type": "registry:component",
+      "title": "应用布局",
+      "description": "把分组导航、侧边栏和顶栏组合为响应式站点，保留页面状态并支持三态主题。",
+      "dependencies": [
+        "lucide-react@1.97.0"
+      ],
+      "files": [
+        {
+          "path": "registry/weimo/site-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/site-shell.tsx"
+        },
+        {
+          "path": "registry/weimo/site-shell.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/site-shell.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        },
+        {
+          "path": "registry/weimo/_internal/site.tsx",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/site.tsx"
+        },
+        {
+          "path": "registry/weimo/_internal/site.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/site.module.css"
+        },
+        {
+          "path": "registry/weimo/sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/sidebar.tsx"
+        },
+        {
+          "path": "registry/weimo/sidebar.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/sidebar.module.css"
+        },
+        {
+          "path": "registry/weimo/button.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/button.tsx"
+        },
+        {
+          "path": "registry/weimo/button.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/button.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/glass.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/glass.ts"
+        },
+        {
+          "path": "registry/weimo/glass-label.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/glass-label.tsx"
+        },
+        {
+          "path": "registry/weimo/glass-label.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/glass-label.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/glass.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/glass.module.css"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,43 @@
+main section {
+  box-sizing: border-box;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  min-width: 0;
+  min-height: 140px;
+  align-content: start;
+  border-radius: 16px;
+  border: 1px solid light-dark(transparent, #333);
+  background: light-dark(white, #1f1f1f);
+  box-shadow:
+    0 1px 2px light-dark(rgb(0 0 0 / 4%), transparent),
+    0 2px 8px light-dark(rgb(0 0 0 / 6%), transparent);
+}
+main h2 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 560;
+}
+main p,
+main label {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: light-dark(#474747, #a3a3a3);
+}
+main input {
+  font: inherit;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  color: inherit;
+  padding: 7px;
+  border: 1px solid light-dark(#ccc, #505050);
+  border-radius: 8px;
+}
+
+main input::placeholder {
+  color: color-mix(in srgb, currentColor 50%, transparent);
+  opacity: 1;
+}

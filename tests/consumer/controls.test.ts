@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
+import { checkSiteShell } from '../components/site-shell.checks.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
 import { checkAnimatedNumber } from '../components/animated-number.checks.ts'
@@ -39,12 +40,23 @@ const checks = {
   'glass-label': checkGlassLabel,
   card: checkCard,
 }
-const overlays: Record<string, [string, string]> = {
+const business = {
+  'site-shell': checkSiteShell,
+}
+const fileCounts: Record<string, number> = { 'glass-label': 5, notice: 5, 'site-shell': 13 }
+const packages: Record<string, [string, string]> = {
+  'site-shell': ['lucide-react', '1.97.0'],
   menu: ['@radix-ui/react-dropdown-menu', '2.3.3'],
   dialog: ['@radix-ui/react-dialog', '1.3.8'],
 }
 for (const profile of profiles) {
-  for (const [name, check] of Object.entries(checks)) {
+  const selected =
+    profile === 'minimal'
+      ? { ...checks, ...business }
+      : process.argv.includes('--business')
+        ? business
+        : checks
+  for (const [name, check] of Object.entries(selected)) {
     // The three slider installations with golden screenshots run separately on macOS.
     if (name === 'slider' && profile !== 'minimal') continue
     test('控件实装 · ' + name + ' · ' + profile, { timeout: 300000 }, async (t) => {
@@ -63,14 +75,11 @@ for (const profile of profiles) {
       const installed = packageSnapshot(host)
       await add()
       checkInstallation(host, source, parts, snapshot, name)
-      assert.equal(
-        sourceSnapshot(host).size - snapshot.size,
-        ['glass-label', 'notice'].includes(name) ? 5 : 3,
-      )
+      assert.equal(sourceSnapshot(host).size - snapshot.size, fileCounts[name] ?? 3)
       assert.deepEqual(packageSnapshot(host), installed)
-      const overlay = overlays[name]
-      if (overlay) {
-        const [dependency, version] = overlay
+      const dependencySpec = packages[name]
+      if (dependencySpec) {
+        const [dependency, version] = dependencySpec
         const current = dependencies(host)
         assert(current[dependency])
         assert.deepEqual(current, { ...original, [dependency]: current[dependency] })
@@ -108,7 +117,7 @@ for (const profile of profiles) {
             const requests: string[] = []
             page.on('request', (request) => requests.push(request.url()))
             await check(page, touch)
-            if (overlay || !['slider', 'switch', 'toolbar'].includes(name))
+            if (dependencySpec || !['slider', 'switch', 'toolbar'].includes(name))
               assert.deepEqual(requests, [])
             assert.deepEqual(errors, [])
             await page.close()

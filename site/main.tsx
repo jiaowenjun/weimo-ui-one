@@ -29,6 +29,7 @@ const AnimatedNumberPage = lazy(() => import('./AnimatedNumberPage'))
 
 const NoticePage = lazy(() => import('./NoticePage'))
 
+const SitePage = lazy(() => import('./SitePage'))
 const SidebarPage = lazy(() => import('./SidebarPage'))
 
 const modes = {
@@ -173,6 +174,7 @@ function App() {
               {selected.name === 'glass-label' && <GlassLabelPage dark={dark} />}
               {selected.name === 'animated-number' && <AnimatedNumberPage />}
               {selected.name === 'notice' && <NoticePage dark={dark} />}
+              {selected.name === 'site-shell' && <SitePage />}
               {selected.name === 'sidebar' && <SidebarPage />}
             </Suspense>
           </>

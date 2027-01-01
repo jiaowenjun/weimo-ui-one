@@ -79,6 +79,15 @@ export function checkImports(root: string, entry: string, files: Set<string>, pa
         const local = posix.join(posix.dirname(file), specifier)
         const resolved = [local, local + '.ts', local + '.tsx'].find((candidate) => files.has(candidate))
         assert(resolved, file + ' 缺少本地文件或越界引用 ' + specifier)
+        if (resolved !== entry && !resolved.includes('/_internal/')) {
+          const style = file.replace(/\.tsx$/, '.module.css')
+          assert(
+            resolved === style ||
+              resolved === entry.replace(/\.tsx$/, '.module.css') ||
+              (resolved.endsWith('.tsx') && !file.includes('/_internal/')),
+            '禁止直接引用其他成品的样式或从私有模块导入成品 ' + specifier,
+          )
+        }
         visit(resolved)
       } else {
         const dependency = specifier

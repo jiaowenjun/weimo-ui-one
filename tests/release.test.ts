@@ -112,6 +112,8 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
         'notice-ring',
         'sidebar-panel',
         'sidebar-drawer',
+        'site-bar',
+        'site-navigation',
         'retired',
         'slider-probe',
       ]) {
@@ -142,6 +144,19 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     assert.deepEqual(packageSnapshot(host), locks)
     const sample = (name: string) =>
       readFileSync('site/examples/' + name + '.tsx', 'utf8').replaceAll('../../registry/', '@/parts/')
+    // Full-page layouts each own their document title, top bar and focus scope.
+    for (const name of ['site-shell'].filter((entry) => names.includes(entry))) {
+      await bundle(host, parts, sample(name))
+      const layout = await browser.newPage()
+      await layout.goto(await serve(t, host))
+      await layout.getByRole('button', { name: '切换到浅色主题' }).click()
+      await layout.getByRole('button', { name: '切换到深色主题' }).waitFor()
+      if (name === 'site-shell') {
+        await layout.getByRole('link', { name: '设计令牌' }).click()
+        await layout.getByRole('heading', { name: '设计令牌' }).waitFor()
+      }
+      await layout.close()
+    }
     put(host, 'src/save.tsx', sample('save'))
     const controls = [
       'sidebar',
@@ -351,6 +366,8 @@ function NestedDrawer(){
       'notice-ring',
       'sidebar-panel',
       'sidebar-drawer',
+      'site-bar',
+      'site-navigation',
       'tag-actions',
       'tree-state',
       'theme',

@@ -41,6 +41,8 @@ export function readRegistry(cwd: string): Registry {
         'notice-ring',
         'sidebar-panel',
         'sidebar-drawer',
+        'site-navigation',
+        'site-bar',
         'tree-state',
         'tag-actions',
         'theme',
@@ -49,6 +51,15 @@ export function readRegistry(cwd: string): Registry {
     )
     names.add(item.name)
     const entry = source + item.name + '.tsx'
+    // A composed item can include another complete public component. Every file
+    // must keep the original type and target, including the component's own CSS.
+    const included = new Map<string, NonNullable<typeof item.files>[number]>()
+    for (const file of item.files ?? []) {
+      if (file.type !== 'registry:component' || file.path === entry) continue
+      const dependency = registry.items.find((other) => file.path === source + other.name + '.tsx')
+      assert(dependency, '未知成品 ' + file.path)
+      for (const part of dependency.files ?? []) included.set(part.path, part)
+    }
     const paths = new Set<string>()
     for (const file of item.files ?? []) {
       onlyKeys(file, ['type', 'path', 'target'])
@@ -65,13 +76,18 @@ export function readRegistry(cwd: string): Registry {
       assert(
         file.path === entry ||
           file.path === source + item.name + '.module.css' ||
-          file.path.startsWith(source + '_internal/'),
+          file.path.startsWith(source + '_internal/') ||
+          included.has(file.path),
         '越界或引用其他入口 ' + file.path,
       )
       assert.equal(file.target, target + file.path.slice(source.length), '安装目标错误 ' + file.path)
-      assert.equal(file.type, file.path === entry ? 'registry:component' : 'registry:file')
+      assert.equal(
+        file.type,
+        file.path === entry ? 'registry:component' : (included.get(file.path)?.type ?? 'registry:file'),
+      )
       paths.add(file.path)
     }
+    for (const part of included.keys()) assert(paths.has(part), '缺少组合文件 ' + part)
     assert(paths.has(entry) && paths.has(theme), item.name + ' 缺少入口或共享主题')
     const packages = new Set<string>()
     for (const specifier of item.dependencies ?? []) {

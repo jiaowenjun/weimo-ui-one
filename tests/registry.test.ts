@@ -192,3 +192,42 @@ test('检测残留和内容漂移，重新构建移除旧条目', async (t) => {
   put(output, 'delivery-probe.json', '{}')
   assert.throws(() => checkOutput(root, output), /条目与源码不符/)
 })
+
+test('应用布局完整复用侧栏、按钮和标签，只导出站点 API', () => {
+  const items = readRegistry(process.cwd()).items
+  const shell = items.find((item) => item.name === 'site-shell')!
+  assert.deepEqual(shell.dependencies, ['lucide-react@1.97.0'])
+  for (const name of ['sidebar', 'button', 'glass-label']) {
+    for (const file of items.find((item) => item.name === name)!.files!) {
+      assert.deepEqual(
+        shell.files!.find((part) => part.path === file.path),
+        file,
+      )
+    }
+  }
+  const source = new Project({ skipAddingFilesFromTsConfig: true }).addSourceFileAtPath(
+    'registry/weimo/site-shell.tsx',
+  )
+  assert.deepEqual(
+    source
+      .getExportSymbols()
+      .map((s) => s.getName())
+      .sort(),
+    ['SiteNavigationGroup', 'SiteNavigationItem', 'SiteShell', 'SiteShellProps', 'ThemeMode'],
+  )
+})
+
+test('组合入口拒绝只复制局部文件和私有模块反向引用', (t) => {
+  const { root, probe, retired, publish, prepend } = makeFixture(t)
+  const [entry, style] = retired.files
+  assert(entry && style)
+  prepend('delivery-probe.tsx', 'import "./retired"')
+  probe.files.push(entry)
+  publish(probe, retired)
+  assert.throws(() => readRegistry(root), /缺少组合文件/)
+  probe.files.push(style)
+  publish(probe, retired)
+  readRegistry(root)
+  prepend('_internal/next.ts', 'import "../retired"')
+  assert.throws(() => readRegistry(root), /从私有模块导入成品/)
+})

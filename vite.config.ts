@@ -50,6 +50,12 @@ export default defineConfig({
     },
   ],
   build: {
-    rolldownOptions: { input: ['index.html', 'docs/theme-preview.html'] },
+    rolldownOptions: {
+      input: [
+        'index.html',
+        'docs/theme-preview.html',
+        ...(catalog.items.some((item) => item.name === 'site-shell') ? ['site/preview.html'] : []),
+      ],
+    },
   },
 })

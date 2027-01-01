@@ -2,7 +2,7 @@
 
 **首个发布目标是让用户在自己的应用里独立装好、用好并安全升级一个成品。** 先用 `button` 验证最小安装，再用 `tree` 验证复杂交互与私有依赖。先通过验收的成品可以独立发布，未成熟的功能继续留在候选中。
 
-**当前进度**　已采纳 [One 渐进迁移](./core-migration-assessment.md)。阶段 0 至 3 已通过本地验收，已完成[应用试接与预览回退](./stage-3.md)。[阶段 4 控件、弹层、展示与布局](./stage-4.md)已通过本地验收，文档站可独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice` 和 `sidebar`。尚未向外部发布。[23 个候选入口](./component-inventory.md)覆盖 25 个使用场景，agent 与 OCR 排除在外。设计依据见[三库源码调研](./component-library-research.md)与[品牌交互预览](./theme-preview.html)。
+**当前进度**　已采纳 [One 渐进迁移](./core-migration-assessment.md)。阶段 0 至 3 已通过本地验收，已完成[应用试接与预览回退](./stage-3.md)。[阶段 4 控件、弹层、展示与布局](./stage-4.md)已通过本地验收。阶段 5 的[进度与可安装清单](./progress.md)随每项验收更新。尚未向外部发布。[23 个候选入口](./component-inventory.md)覆盖 25 个使用场景，agent 与 OCR 排除在外。设计依据见[三库源码调研](./component-library-research.md)与[品牌交互预览](./theme-preview.html)。
 
 ## 一、这次调整了什么
 
@@ -102,9 +102,11 @@
 
 **布局验收**　[侧边栏](./stage-4.md#410--侧边栏)已接入文档站和三个独立宿主，保留 700px 断点、300ms 进退及左滑手势。跨断点保留草稿、子组件状态和滚动位置，嵌套菜单与侧栏逐层关闭并回焦。
 
-**阶段 4 整体验收**　[四组共 110 项](./stage-4.md#阶段-4-整体验收)本地通过。十个成品各自可按需安装，连同先前的三个入口合装共 31 个文件。完成真实历史升级、手改保护、预览版部署和回退。阶段 5 尚未开始。
+**阶段 4 整体验收**　[四组共 110 项](./stage-4.md#阶段-4-整体验收)本地通过。十个成品各自可按需安装，连同先前的三个入口合装共 31 个文件。完成真实历史升级、手改保护、预览版部署和回退。
 
 ### 阶段 5 · 业务包
+
+[逐项验收](./stage-5.md)已完成 `site-shell`。
 
 - `site-shell`、`mini-site`、`heatmap`、`stats` 验证页面状态、单页不带抽屉、日期边界和缺失值。
 - `image-viewer`、`image-uploader`、`image-cutout` 验证缩放、取消、资源释放、晚到响应和跨域失败。

@@ -167,11 +167,29 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       checkInstallation(host, process.cwd(), parts, merged, 'tree')
       assert.notDeepEqual(sourceSnapshot(host), merged)
       await operate(true)
-      for (const path of ['button.tsx', '_internal/theme.css']) {
+      const business = ['site-shell']
+      const prior = sourceSnapshot(host)
+      await add(...business)
+      checkInstallation(host, process.cwd(), parts, prior, ...business)
+      await operate(true)
+      for (const path of [
+        'button.tsx',
+        '_internal/theme.css',
+        ...business.map((name) => name + '.tsx'),
+      ]) {
         appendFileSync(join(host, 'src', parts, 'weimo', path), '\n/* local-customization */\n')
       }
       const customized = sourceSnapshot(host)
       const lock = packageSnapshot(host)
+      for (const name of business) {
+        const file = 'src/' + parts + '/weimo/' + name + '.tsx'
+        const plan = await shadcn(host, 'add', '@weimo/' + name, '--dry-run')
+        assert(plan.includes(file), plan)
+        const report = await shadcn(host, 'add', '@weimo/' + name, '--diff', file)
+        assert.match(report, /local-customization/)
+        assert.deepEqual(sourceSnapshot(host), customized)
+        assert.deepEqual(packageSnapshot(host), lock)
+      }
       for (const flag of ['--dry-run', '--diff']) {
         const report = await shadcn(host, 'add', '@weimo/button', '@weimo/tree', flag)
         assert.match(report, /button\.tsx/)

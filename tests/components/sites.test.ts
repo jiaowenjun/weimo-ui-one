@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { chromium, webkit } from 'playwright'
+import { serve } from '../browser.ts'
+
+for (const engine of [chromium, webkit]) {
+  test('应用布局 · 隔离预览、宽度重置与状态保留 · ' + engine.name(), async (t) => {
+    const browser = await engine.launch()
+    t.after(() => browser.close())
+    const page = await browser.newPage({ viewport: { width: 1150, height: 820 }, colorScheme: 'light' })
+    page.setDefaultTimeout(6500)
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    await page.goto((await serve(t, process.cwd())) + '/components/site-shell/')
+    const frame = page.frameLocator('iframe')
+    const draft = frame.getByLabel('页面草稿')
+    await draft.fill('移动中的文字')
+    const title = await page.title()
+    await frame.getByRole('link', { name: '组件', exact: true }).click()
+    const slider = page.getByRole('slider', { name: '调整预览宽度百分比' })
+    assert.equal(await draft.evaluate((el) => el.ownerDocument.defaultView!.innerWidth), 990)
+    await slider.press('Home')
+    const opener = frame.getByRole('button', { name: '打开侧边栏' })
+    await opener.waitFor()
+    assert.equal(await draft.evaluate((el) => el.ownerDocument.defaultView!.innerWidth), 297)
+    const heading = frame.getByText('SiteTemplate', { exact: true })
+    const text = await heading.evaluate((el) => {
+      const bounds = el.getBoundingClientRect()
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      const glyphs = range.getBoundingClientRect()
+      el.textContent = 'SiteTemplate'.repeat(20)
+      const clipped = el.scrollWidth > el.clientWidth && getComputedStyle(el).textOverflow === 'ellipsis'
+      const fits =
+        el.ownerDocument.documentElement.scrollWidth === el.ownerDocument.documentElement.clientWidth
+      el.textContent = 'SiteTemplate'
+      return { fits, clipped, room: bounds.height > glyphs.height }
+    })
+    assert.deepEqual(text, { fits: true, clipped: true, room: true })
+    await opener.click()
+    await frame.getByRole('dialog').getByRole('link', { name: '组件' }).waitFor()
+    assert.equal(await frame.locator('a[aria-current=page]').innerText(), '组件')
+    await page.getByRole('button', { name: '重置预览宽度百分比' }).click()
+    await frame.getByRole('complementary').waitFor()
+    assert.equal(await slider.inputValue(), '100')
+    assert.equal(await draft.inputValue(), '移动中的文字')
+    // A click inside the scaled frame is relative to its parent’s animated left edge.
+    await page.locator('.site-viewport').evaluate(async (el) => {
+      await Promise.all(el.getAnimations().map((animation) => animation.finished))
+    })
+    await frame.getByRole('button', { name: '切换到浅色主题' }).click()
+    await frame.getByRole('button', { name: '切换到深色主题' }).click()
+    await frame.getByRole('button', { name: '切换到跟随系统主题' }).waitFor()
+    assert.equal(await page.title(), title)
+    assert.notEqual(await page.locator('html').getAttribute('data-wm-mode'), 'dark')
+    assert.equal(
+      await page.locator('.site-viewport').evaluate((el) => getComputedStyle(el).transitionDuration),
+      '0.18s',
+    )
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.equal(
+      await page.locator('iframe').evaluate((el) => getComputedStyle(el).transitionDuration),
+      '0s',
+    )
+    assert.deepEqual(errors, [])
+  })
+}
