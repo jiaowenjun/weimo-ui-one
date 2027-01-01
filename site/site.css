@@ -217,6 +217,7 @@ main > header {
   grid-template-columns: minmax(0, 1fr);
 }
 .instructions {
+  overflow-wrap: anywhere;
   margin-top: 12px;
 }
 .instructions p,
