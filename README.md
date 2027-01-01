@@ -99,7 +99,7 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/dialog.json
 
 ## 安装展示组件
 
-按需选择下表中的入口，例如安装卡片。
+每行可独立执行，按需选择下表中的入口。
 
 ```sh
 npx shadcn@4.24.1 add http://127.0.0.1:4173/r/card.json

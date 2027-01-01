@@ -1,3 +1,5 @@
+import type { CardProps } from '../registry/weimo/card'
+import { Api } from './Api'
 import { useState } from 'react'
 import { Copy, Edit3, Ellipsis, Trash2 } from 'lucide-react'
 import { Card } from '../registry/weimo/card'
@@ -101,6 +103,23 @@ export default function CardPage() {
           metaExpanded 和 onMetaExpandedChange 可以从外部控制。
         </p>
       </Examples>
+      <Api<CardProps>
+        name="Card"
+        types={['CardProps']}
+        rows={[
+          [['children', 'title'], '正文与标题均可省略。title 接收 React 节点，显示为卡片标题。'],
+          [['actionSlot', 'footerSlot'], '分别放置头部操作与底栏内容。'],
+          [
+            ['meta', 'metaCollapsible'],
+            '提供元信息时默认常显。将 metaCollapsible 设为 true 才提供折叠按钮。',
+          ],
+          [
+            ['metaExpanded', 'defaultMetaExpanded', 'onMetaExpandedChange'],
+            '可折叠时默认收起。非受控时可指定初值，受控时根据回调收到的布尔值更新 metaExpanded。',
+          ],
+          [['className', 'ref'], '外层 div 接收原生属性与引用，title 用于卡片标题。'],
+        ]}
+      />
     </>
   )
 }
