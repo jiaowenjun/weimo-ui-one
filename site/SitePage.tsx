@@ -1,3 +1,4 @@
+import type { MiniSiteProps } from '../registry/weimo/mini-site'
 import type { SiteShellProps } from '../registry/weimo/site-shell'
 import { Api } from './Api'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -128,6 +129,34 @@ export default function SitePage({ mini = false }: { mini?: boolean }) {
             [
               ['children', 'mainClassName', 'contentClassName', 'contentProps'],
               '传入正文，分别设置 main 和内容容器的类名。contentProps 接收内容容器的其他 div 属性。',
+            ],
+          ]}
+        />
+      )}
+      {mini && (
+        <Api<MiniSiteProps>
+          name="MiniSite"
+          types={['MiniSiteProps', 'ThemeMode']}
+          rows={[
+            [
+              ['siteName', 'pageTitle', 'manageDocumentTitle'],
+              '站名必填。默认将浏览器标题设为“页名 - 站名”，无页名时只显示站名。传 false 可交给宿主管理。',
+            ],
+            [
+              ['headline', 'subheadline'],
+              '可选主标题和副标题。两者都省略时不生成标题区，正文紧接顶栏。',
+            ],
+            [
+              ['theme', 'defaultTheme', 'onThemeChange', 'showThemeToggle'],
+              '局部主题有 system（默认）、light、dark。非受控时可设初值。传入 theme 后由宿主响应回调更新。默认显示切换按钮。',
+            ],
+            [
+              ['topBarLeading', 'topBarCenter', 'topBarActions'],
+              '分别设置顶栏前部、中间和操作区的内容。',
+            ],
+            [
+              ['children', 'mainClassName', 'contentClassName', 'contentProps'],
+              '传入正文，分别设置 main 和内容容器的类名。contentProps 可传其余 div 属性。',
             ],
           ]}
         />
