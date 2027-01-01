@@ -34,7 +34,7 @@ export default function ImageUploaderPage() {
           [['onCheck'], '未提供 upload 时可用此无参回调处理确认。两者都省略时只选择与预览。'],
           [
             ['onActionsChange'],
-            '接收外部工具栏接口。hasFile、canPasteClipboardImage、canCheck 表示可用状态。select 选择，paste 粘贴，check 确认，cancel 中止，close 中止并清空。',
+            '提供回调会隐藏内置操作栏，宿主通过接口接管操作。hasFile、canPasteClipboardImage、canCheck 表示可用状态。select 选择，paste 粘贴，check 确认，cancel 中止，close 中止并清空。',
           ],
           [
             ['title', 'description', 'clipboardSourceLabel'],

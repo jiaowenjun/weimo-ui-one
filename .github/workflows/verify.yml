@@ -23,6 +23,8 @@ jobs:
             suite: presets-controls
           - os: ubuntu-latest
             suite: presets-business
+          - os: ubuntu-latest
+            suite: examples
           - os: macos-latest
             suite: macos-latest
     runs-on: ${{ matrix.os }}
@@ -37,7 +39,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium webkit
-      # Split the four parts of check:delivery. Each runner builds its own registry.
+      # Split the five parts of check:delivery. Each runner builds its own registry.
       - if: matrix.suite == 'ubuntu-latest'
         run: pnpm check:main
       - if: matrix.suite == 'presets-core'
@@ -46,6 +48,8 @@ jobs:
         run: pnpm build && pnpm test:presets:controls
       - if: matrix.suite == 'presets-business'
         run: pnpm build && pnpm test:presets:business
+      - if: matrix.suite == 'examples'
+        run: pnpm build && pnpm test:examples
       # The reviewed WebKit and Chromium screenshots were captured on macOS.
       - if: runner.os == 'macOS'
         run: pnpm build && pnpm test:migration

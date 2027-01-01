@@ -90,9 +90,10 @@ export default function MenuPage() {
         name="Menu"
         types={['MenuProps', 'MenuItem']}
         rows={[
+          [['ariaLabel'], '必填。为菜单触发按钮提供可访问名称。'],
           [
-            ['ariaLabel', 'items'],
-            '必填触发器名称和 MenuItem 数组。每项提供稳定的 key。类型包括 item（默认命令）、link、checkbox、radio、sub、group、separator。普通操作需 label，链接需 href，分组与子菜单用 items 嵌套。',
+            ['items'],
+            '必填 MenuItem 数组。每项提供稳定的 key。类型包括 item（默认命令）、link、checkbox、radio、sub、group、separator。普通操作需 label，链接需 href，分组与子菜单用 items 嵌套。命令通过 onSelect 接收事件。可用 disabled 禁用操作，用 variant 为 destructive 标记危险操作。shortcut 仅显示提示，快捷键由宿主绑定。',
           ],
           [
             ['trigger', 'triggerIcon', 'disabled'],

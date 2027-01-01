@@ -16,6 +16,14 @@
 
 [![橙蓝品牌主题预览](./docs/theme-preview.png)](./docs/theme-preview.html)
 
+## 使用文档站
+
+每个组件页都有三个可展开的区域。
+
+1. 「按需安装」提供当前地址的完整命令、文件数和直接依赖。遇到已有同名文件时先在命令末尾加 `--dry-run` 核对改动。
+2. 「使用示例」按 `aliases.components` 填写组件目录，可直接复制为 `App.tsx`。示例默认导出，已安装的组件仍用具名导入。树与面包屑的「路径联动」需同时安装两个入口。
+3. 「API」列出组件及类型的公开名称、必填属性、默认值、事件与受控方式。下文的源码链接保留仓库内相对路径，实际接入优先使用文档站生成的代码。
+
 ## 安装按钮
 
 在文档站的「按钮」页展开「按需安装」，复制当前地址对应的命令，在已初始化 shadcn 的项目中运行。如果本地预览端口是 4173，可直接使用下面的命令。
@@ -211,10 +219,11 @@ pnpm check
 
 `pnpm test` 执行类型检查、生产构建、清单与产物比对、浏览器测试，以及无 Tailwind 的 Vite 应用实装。`pnpm check` 还会检查格式，并通过官方 CLI 初始化 Base UI 和 Radix 两种预设再实装。独立应用均建在仓库外的临时目录中，实装需要访问 npm，预设初始化还需要访问 shadcn 官方服务。测试组件只在临时目录生成。
 
-`pnpm check` 还会执行跨版本升级、[版本化预览与回退](./docs/registry-delivery.md#6-版本快照与首次发布演练)以及 `pnpm test:migration`。单独运行迁移测试前先执行 `pnpm build`。测试读取审核过的旧版截图和事件，滑块从正式 Registry 在仓库外试装。原仓库仅用于主动复采。
+`pnpm check` 还会执行跨版本升级、[版本化预览与回退](./docs/registry-delivery.md#6-版本快照与首次发布演练)以及 `pnpm test:migration`。新增的 `pnpm test:examples` 逐页将 30 份示例用法复制到独立宿主，严格检查、构建并用 Chromium 和 WebKit 挂载。单独运行示例或迁移测试前先执行 `pnpm build`。测试读取审核过的旧版截图和事件，滑块从正式 Registry 在仓库外试装。原仓库仅用于主动复采。
 
 ## 项目文档
 
+- [阶段 7 发布准备](./docs/stage-7.md)记录逐项 API、安装与可运行示例复审。
 - [迁移基准](./docs/migration-baseline.md)记录旧版调用、输入、差异与复采方法。
 - [组件清单](./docs/component-inventory.md)列出 23 个可在本地安装的成品与验收场景。
 - [分步实施计划](./docs/implementation-plan.md)列出首批工作、后续顺序与发布条件。

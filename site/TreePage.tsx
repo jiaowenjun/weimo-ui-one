@@ -44,7 +44,7 @@ export default function TreePage() {
         rows={[
           [
             ['label', 'nodes'],
-            '必填导航名称和 TagNode 数组。每个节点用全树唯一的 tag 标识，用 children 表达层级。可单独指定 label 和 icon。',
+            '必填导航名称和 TagNode 数组。用非空、全树唯一的 tag 标识节点，重复或空白值会抛错。children 表达层级。可指定 label、icon 和 itemCount，计数为 0 也会显示。',
           ],
           [['emptyLabel', 'defaultIcon'], '空树默认显示“暂无标签”。可替换空态和节点的默认图标。'],
           [
@@ -64,7 +64,10 @@ export default function TreePage() {
             ['onMenuAction', 'extraActions'],
             '内置回调收到 (rename 或 delete, tag)。可按节点返回带 key、label、onAction(tag) 的额外操作。节点 menuEnabled 为 false 时不提供菜单。',
           ],
-          [['portalContainer'], '可指定菜单挂载元素，便于继承局部主题。'],
+          [
+            ['portalContainer'],
+            '指定菜单挂载元素以继承局部主题。省略时使用默认挂载点，传 null 时等待容器就绪。',
+          ],
         ]}
       />
     </>

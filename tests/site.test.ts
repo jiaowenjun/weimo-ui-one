@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { Project } from 'ts-morph'
 import { chromium, webkit } from 'playwright'
 import { openBrowser, serve } from './browser.ts'
 import { readRegistry } from '../scripts/registry.ts'
@@ -236,5 +238,48 @@ test('移动侧栏支持 Esc 和焦点恢复，启用开关与背景灰度各自
   for (const target of await page.locator('.preview .canvas button').all()) {
     const box = await target.boundingBox()
     assert(box && box.height >= 44 && box.width >= 44)
+  }
+})
+
+test('逐页核对公开导出、组件自有属性、安装命令与依赖', async (t) => {
+  const origin = await serve(t, process.cwd())
+  const browser = await openBrowser(t)
+  const page = await browser.newPage({ viewport: { width: 320, height: 860 } })
+  const project = new Project({ tsConfigFilePath: 'tsconfig.json', skipAddingFilesFromTsConfig: true })
+  project.addSourceFilesAtPaths('registry/weimo/*.tsx')
+  const readme = readFileSync('README.md', 'utf8').split('\n')
+  const cli = 'npx shadcn@' + pkg.devDependencies.shadcn + ' add '
+  for (const { name, dependencies, files } of readRegistry(process.cwd()).items) {
+    const path = '/r/' + name + '.json'
+    assert(readme.includes(cli + 'http://127.0.0.1:4173' + path), name)
+    await page.goto(origin + '/components/' + name + '/')
+    const api = page.locator('#api')
+    await api.locator('summary').click()
+    const entry = project.getSourceFileOrThrow('registry/weimo/' + name + '.tsx')
+    const component = await api.locator('summary code').innerText()
+    const types = await api.locator('.api-types code').allTextContents()
+    assert.deepEqual(
+      [component, ...types].sort(),
+      [...entry.getExportedDeclarations().keys()].sort(),
+      name,
+    )
+    const props = entry.getTypeAliasOrThrow(component + 'Props').getType()
+    const documented = await api.locator('dt code').allTextContents()
+    assert.equal(documented.length, new Set(documented).size, name)
+    // Include shared options such as SiteProps and SessionOptions, excluding inherited JSX attributes.
+    for (const property of props.getProperties()) {
+      if (
+        property
+          .getDeclarations()
+          .some((d) => d.getSourceFile().getFilePath().includes('/registry/weimo/'))
+      ) {
+        assert(documented.includes(property.getName()), name + ' 缺少属性 ' + property.getName())
+      }
+    }
+    await page.locator('summary').filter({ hasText: '按需安装' }).click()
+    assert.equal(await page.locator('.command').innerText(), cli + origin + path)
+    assert.deepEqual(await page.locator('.packages code').allTextContents(), dependencies ?? [], name)
+    assert((await page.locator('body').innerText()).includes('写入 ' + files!.length + ' 个文件'), name)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, name)
   }
 })

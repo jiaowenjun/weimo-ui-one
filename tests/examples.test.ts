@@ -44,6 +44,7 @@ for (const { name } of readRegistry(process.cwd()).items) {
     assert.deepEqual(packageSnapshot(host), initial)
     assert.deepEqual(sourceSnapshot(host), before)
     await add()
+    checkInstallation(host, process.cwd(), parts, before, name)
     const installed = packageSnapshot(host)
     await add()
     assert.deepEqual(packageSnapshot(host), installed)
@@ -59,8 +60,8 @@ for (const { name } of readRegistry(process.cwd()).items) {
       const code = await source.innerText()
       assert(code.includes('@/' + parts + '/weimo/' + name))
       assert.doesNotMatch(code, /\.\.\/\.\.\/registry\/|@\/components\//)
-      const linked = (await choice.innerText()) === '路径联动'
-      samples.push({ code, linked, title: await choice.innerText() })
+      const title = await choice.innerText()
+      samples.push({ code, linked: title === '路径联动', title })
     }
     assert(samples.length)
     const second = await webkit.launch()

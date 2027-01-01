@@ -7,7 +7,7 @@
 一次配置来源，之后按需添加。以下以标签树为例。无需先装 Weimo 基础包、主题、行、菜单或工具函数。
 
 ```sh
-npx shadcn add @weimo/tree
+npx shadcn@4.24.1 add @weimo/tree
 ```
 
 ```tsx
@@ -20,7 +20,7 @@ export function Filter() {
 
 **已有 shadcn 项目**只在 `components.json` 的 `registries` 中增加 `"@weimo": "https://example.invalid/r/<版本>/{name}.json"`，保留其他来源、样式、别名和现有组件。若别名冲突，换一个本地命名空间并同步命令。站点提供完整、固定版本的地址供复制。品牌切换和宿主的 Base UI / Radix 风格都不改变下载地址。[命名空间规则](https://ui.shadcn.com/docs/registry/namespace)
 
-**没有 Tailwind 的 Vite 项目**需要 React 19、TypeScript、CSS Modules、可解析的路径别名和一个现有 CSS 入口。可手工建立以下 `components.json`。`style` 和 `tailwind` 供 CLI 读取配置，Weimo 源码不依赖 Tailwind 插件、`cn`、图标库或预先生成的 `ui/button.tsx`。任意示例地址均需替换后才能使用。[配置字段](https://ui.shadcn.com/docs/components-json)
+**没有 Tailwind 的 Vite 项目**需要 React 19、TypeScript、CSS Modules、可解析的路径别名和一个现有 CSS 入口。可手工建立以下 `components.json`。`style` 和 `tailwind` 供 CLI 读取配置，Weimo 源码不依赖 Tailwind 插件、`cn` 或预先生成的 `ui/button.tsx`。有些入口会由 CLI 安装 `lucide-react` 等直接依赖，具体版本见组件页。任意示例地址均需替换后才能使用。[配置字段](https://ui.shadcn.com/docs/components-json)
 
 ```json
 {
@@ -46,10 +46,12 @@ export function Filter() {
 
 使用此示例时，根 `tsconfig.json` 的 `compilerOptions.paths` 含 `"@/*": ["./src/*"]`。采用项目引用时，也让应用的 TS 配置和 Vite 指向相同的 `src`。不覆盖已有配置。已有自定义别名如 `@/parts` 可以保留，安装后从 `@/parts/weimo/tree` 导入。无别名项目先完成路径配置，单写 `"./src/components"` 在本次 CLI 验证中解析失败。
 
+组件页默认展示 `@/components/weimo/<安装名>`。在「使用示例」中输入项目实际的 `aliases.components` 即可同步所有导入路径，留空恢复默认值。示例是可直接运行的 `App.tsx`，默认导出示例函数。安装到项目的成品继续使用具名导出。可在同页「API」区核对当前入口的公开类型与调用方式。
+
 ### 安装前核对位置
 
 ```sh
-npx shadcn add @weimo/button --dry-run
+npx shadcn@4.24.1 add @weimo/button --dry-run
 ```
 
 - 预期目录是实际组件目录下的 `weimo/`。如预演直接显示 `@/components/…`，先检查根 TS 配置。我们在只有 `tsconfig.app.json` 定义别名的分拆配置里复现了磁盘上真的出现 `@` 目录。
@@ -134,7 +136,8 @@ npx shadcn add @weimo/button --dry-run
 | --- | --- |
 | 精简 Vite 应用 | 无 Tailwind、无工具函数，空全局 CSS。默认与自定义别名分别安装，单项均能独立编译、打包并挂载 |
 | 已初始化的 shadcn 应用 | Base UI 与 Radix 两种预设各保留同名 `ui/button.tsx`。安装前后核对原文件、全局 CSS、`components.json`、TS 与 Vite 配置的摘要。页面显式导入并操作 Weimo 入口 |
-| 两项组合 | 同次安装、两个方向依次安装、重复安装。核对 7 个目标、共享主题摘要、CSS 构建结果、实际新增 npm 包和页面交互，不依赖某个命令的退出码 |
+| 组件文档 | 对照实际导出及组件自有属性、README 命令、写入文件数和直接依赖。用 `pnpm test:examples` 原样编译页面示例并在双浏览器挂载 |
+| `button` 和 `tree` 组合 | 同次安装、两个方向依次安装、重复安装。核对 8 个目标、共享主题摘要、CSS 构建结果、实际新增 npm 包和页面交互，不依赖某个命令的退出码 |
 | 升级与冲突 | 上一版按钮配新版树、上一版树配新版按钮。修改本地主题及入口后预演差异，检查原文件未变。冲突需人工合并，不能把保留的旧文件记成新版通过 |
 | 删除与拒绝 | 删除模拟条目再发布。旧的测试 URL、`row`、`tag-actions`、`tree-state`、`theme` 和未验收名称均不能从新版本安装。归档版本独立验证 |
 
@@ -149,7 +152,7 @@ npx shadcn add @weimo/button --dry-run
 应用把安装结果纳入自己的版本管理。更新前在独立分支保存改动，查看发布说明，将 `@weimo` 指向目标版本，在同一分支对受影响的所有入口检查差异。
 
 ```sh
-npx shadcn add @weimo/button @weimo/tree --diff
+npx shadcn@4.24.1 add @weimo/button @weimo/tree --diff
 ```
 
 **超过五个文件时**，shadcn 4.24.1 的 `--diff` 默认只展示前五个。三个控件的组合预演有七个文件，实测第六个 `toolbar.tsx` 的本地修改不会出现在摘要里。再加菜单和对话框一共十一份文件。阶段 4 十个入口合装共 23 份文件，连同阶段 2 三个入口共 31 份。先列出文件，再按实际落盘路径补查未展示的文件。以下示例使用默认组件目录，别名不同请替换最后一项。该流程已在[升级回归](../tests/upgrade.test.ts)核对每个手改标记和预演前后的文件摘要。

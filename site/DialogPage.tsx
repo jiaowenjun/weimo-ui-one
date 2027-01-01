@@ -68,7 +68,7 @@ export default function DialogPage() {
           ],
           [
             ['submitLabel', 'errorMessage'],
-            '保存按钮名称默认“保存”。失败提示默认“保存失败，请重试。”。',
+            '保存按钮名称默认“保存”。默认失败提示为“保存失败，请重试。”',
           ],
           [['showCloseButton', 'closeLabel'], '默认显示关闭按钮，名称为“关闭对话框”。'],
           [['toolbarLabel', 'toolbarRightSlot'], '顶部工具栏的名称与右侧内容，名称默认“对话框工具栏”。'],
