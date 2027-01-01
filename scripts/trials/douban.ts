@@ -96,10 +96,19 @@ await trial('douban', async (page, touch, record, shot) => {
     if (touch) await el.tap()
     else await el.press('Space')
   }
+  const list = (category: string, ids: string | null) =>
+    page.waitForResponse((response) => {
+      const url = new URL(response.url())
+      return (
+        url.pathname.endsWith('/marks') &&
+        url.searchParams.get('category') === category &&
+        url.searchParams.get('ids') === ids
+      )
+    })
   await activate('展开 影视')
   assert.equal(new URL(page.url()).hash, '#/all')
   await activate('展开 中国')
-  await select('剧情')
+  await Promise.all([list('movie', '1,2'), select('剧情')])
   await page.waitForURL(
     (url) => decodeURIComponent(url.hash) === '#/movie?facet=country=中国;genre=剧情',
   )
@@ -127,9 +136,9 @@ await trial('douban', async (page, touch, record, shot) => {
     : await selected.evaluate((el) => getComputedStyle(el, '::before').backgroundColor)
   assert.equal(background, touch ? 'rgb(38, 38, 38)' : 'rgb(241, 240, 238)')
   assert.equal(await facet.locator('[aria-haspopup=menu]').count(), 0)
-  await select('剧情')
+  await Promise.all([list('movie', null), select('剧情')])
   await page.waitForURL('**/#/movie')
-  await select('图书')
+  await Promise.all([list('book', null), select('图书')])
   await page.waitForURL('**/#/book')
   assert.equal(
     (

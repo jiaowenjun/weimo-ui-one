@@ -46,3 +46,26 @@ pnpm check
 - 游客原菜单展示了控制器忽略的删除操作。试接按权限只传重命名，验证「文学」改为「文集」且无远端写入。390 × 844 抽屉把菜单挂在抽屉内、滚动区外，横向无溢出。原先一次 Esc 同时命中 Radix 菜单和外层 Base UI 抽屉。在树与面包屑菜单中仅阻止该 Esc 的传播，保留默认关闭与回焦。双引擎的 4 条嵌套弹层回归用例先失败再通过。
 - 原版文字 15px，One 默认 1rem 在此为 16px。增加局部 `--wm-tree-font-size`，宿主传入 `var(--font-size-base)`。维持标题与导航左沿对齐、三级行宽 207px、高 40px、圆角 8px。触摸由 40px 提升到 44px。为菜单可用尺寸加视口回退值，通过原应用的 token 检查。
 - WebKit 在禁用 HTTP 缓存的路由拦截下重复请求入口。定位到 Vite 为动态操作菜单同时生成入口依赖的预载。在 Biji 副本仅过滤这一重复预载，两个浏览器实际 JS 请求均为 4 次。
+
+## 同一操作的前后对照
+
+从 One 运行两个独立驱动。每个脚本先传原版的生产目录和记录目录，再换用试接版的目录并追加 `--one`。例如在仓库外保存两份生产构建后执行以下命令。
+
+```sh
+node scripts/trials/douban.ts "$DOUBAN_BEFORE" test-results/stage-3/douban-old-report
+node scripts/trials/douban.ts "$DOUBAN_AFTER" test-results/stage-3/douban-new-report --one
+node scripts/trials/biji.ts "$BIJI_BEFORE" test-results/stage-3/biji-old-report
+node scripts/trials/biji.ts "$BIJI_AFTER" test-results/stage-3/biji-new-report --one
+```
+
+每份生产包分别跑 Chromium 和 WebKit，桌面浅色与模拟触摸深色各一次。共 24 份 JSON 与 68 张截图，本地保留在被忽略的 test-results 下。使用真实页面、路由和请求代码，Playwright 提供固定 API 响应并阻止其他外链，未访问真实账号。等待列表响应再切换分面，排序后逐场景核对 API URL 列表完全一致。无未处理异常。按请求逐文件累计 gzip 9 字节，含实际触发的延迟分包，不含 HTTP 头和接口数据。
+
+| 路径 | JS 请求 · gzip B | CSS 请求 · gzip B | API 请求 | 全部请求 |
+| --- | --- | --- | ---: | --- |
+| Douban 登录与分面 | 1 → 2 · 208,667 → 212,378 | 1 → 2 · 10,866 → 14,311 | 11 | 15 → 17 |
+| Biji 登录工作区 | 3 → 4 · 355,380 → 384,431 | 2 → 2 · 17,099 → 18,155 | 16 | 22 → 23 |
+| Biji 游客工作区 | 3 → 4 · 348,336 → 377,425 | 2 → 2 · 17,099 → 18,155 | 0 | 6 → 7 |
+
+两端都只新增一个直接运行依赖 `@radix-ui/react-dropdown-menu`，锁定 2.3.3。仍有旧包调用方，保留应用已有依赖。Biji 有菜单，增加的 JS 包括按需加载的操作模块。应用自身首屏预算口径为登录 110.5 → 110.6 / 115 KiB、游客 357.5 → 360.0 / 455 KiB、个人 364.4 → 366.8 / 455 KiB。该口径不累计后续动态请求。
+
+桌面本地单轮观察，按 Chromium / WebKit 顺序，Douban 就绪为 115 → 115 / 124 → 129 ms，Biji 登录工作区就绪为 886 → 867 / 880 → 900 ms，首次激活至菜单可见为 29 → 16 / 29 → 18 ms。就绪点由脚本等待页面控件确定，包含自动化开销。这些数字仅用于排查明显阻塞，不能推断公网速度或真机性能。
