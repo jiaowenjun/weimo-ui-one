@@ -314,3 +314,5 @@ export function Library() {
 `document-card` 组合完整的阅读入口和按钮。窄屏使用原生顶层的同一张卡片，通过 `card-morph` 计算展开和收起矩形，`viewport-focus` 处理软键盘视口、滚动锁及焦点。宽屏用原位占位和工具栏过渡。进入会话时固定展示方式，外部内容更新只更新阅读层。
 
 `editor-session` 在进入编辑时把规范 WDF 转成 Tiptap 文档，编辑期间保留选择和撤销栈，提交时才转换回 WDF。对外用 `readOnly` 和异步 `save` 表达权限及保存，不再向应用暴露编辑器内部 Context。与旧版一致，`onSave` 单独使用时只是快捷键通知。请求失败保留编辑器，切换记录时应用应以记录 ID 设置 React 的 `key`，卸载会中止旧请求。
+
+`composer` 复用完整的 `document-card` 和按钮。以 `clientId` 标识一次创建，ID 变化会卸载旧会话。新卡取消或提交空文档时会收起。沿用原版的空文档判定，无块或只有一个空白段落才算空。空标题和多个段落也保留其结构。已落位的卡片取消编辑回到上次保存内容。未提供 `isClosing` 时自行收起，提供时由宿主响应 `onCancel` 控制退出。外壳只观察自身动画，退出后通知一次 `onExitAnimationEnd`。

@@ -2,11 +2,11 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout`、`document-view` 和 `document-card`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout`、`document-view`、`document-card` 和 `composer`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
-**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3 和[阶段 4 控件、弹层、展示与布局](./docs/stage-4.md)已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
+**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3、[阶段 4 控件、弹层、展示与布局](./docs/stage-4.md)和[阶段 5 业务组件](./docs/stage-5.md)已通过本地验收。查看[两款应用的试接与回退记录](./docs/stage-3.md)。试接分支只保留在本地，应用主线和生产环境保持原状。
 
 ## 品牌主题
 
@@ -181,11 +181,14 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-cutout.json
 ```sh
 npx shadcn@4.24.1 add http://127.0.0.1:4173/r/document-view.json
 npx shadcn@4.24.1 add http://127.0.0.1:4173/r/document-card.json
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/composer.json
 ```
 
 [DocumentView](./site/examples/document-view.tsx) 用 `content` 接收 WDF 文档。只读场景仅安装此项，格式无效时通过 `onInvalidDocument` 获取诊断。
 
 [DocumentCard](./site/examples/document-card.tsx) 用 `defaultValue` 提供初始内容，或用 `value` 和 `onChange` 管理已确认文档。需要持久化时，传入返回 Promise 的 `save(document, signal)`。点击对勾或按 Cmd/Ctrl+S 后，组件等保存成功再调用 `onChange` 并收起。拒绝时保留编辑器与草稿。未传 `save` 时，对勾直接确认，快捷键只触发原有的 `onSave` 通知。Esc 放弃本次编辑。
+
+使用 [Composer](./site/examples/composer.tsx) 时，给每张新卡分配稳定的 `clientId`。默认展开但不抢键盘焦点。传入 `onSave(document, signal)`，返回请求的 Promise。成功后卡片原地显示保存结果，失败时保留输入。取消新建或仅提交一个空白段落会收起卡片。要自行控制退场，在 `onCancel` 中将 `isClosing` 设为真，收到 `onExitAnimationEnd` 再移除。创建下一条时使用新的 `clientId`。站内示例只保存在内存中。
 
 ## 本地预览与验收
 
@@ -210,7 +213,7 @@ pnpm check
 ## 项目文档
 
 - [迁移基准](./docs/migration-baseline.md)记录旧版调用、输入、差异与复采方法。
-- [组件清单](./docs/component-inventory.md)列出 23 个候选成品与验收场景。
+- [组件清单](./docs/component-inventory.md)列出 23 个可在本地安装的成品与验收场景。
 - [分步实施计划](./docs/implementation-plan.md)列出首批工作、后续顺序与发布条件。
 - [技术选型与实测](./docs/technology-decision.md)记录原语取舍、三类宿主实装和菜单加载成本。
 - [源码架构与接口](./docs/source-architecture.md)说明依赖方向、按钮及标签树行为。

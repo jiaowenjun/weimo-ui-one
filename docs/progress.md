@@ -2,11 +2,11 @@
 
 2027-01-01 · `main` · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 5](./stage-5.md) 已完成首组、图片组和 `document-view`、`document-card`。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**[阶段 5 整体验收](./stage-5.md#阶段-5-整体验收)已在本机通过，共 23 个成品入口。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
-换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出二十二个成品。
+换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出二十三个成品。
 
 **日常开发、构建和完整验收只需克隆 `weimo-ui-one`。** 对照原版组件时再克隆旧仓库 `weimo-ui`，其中已包含 Core、TagTree 等子项目。阶段 3 的真实应用试接另需 Douban 和 Biji，见文末。
 
@@ -31,7 +31,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 图片组件预览包括[图片查看](http://127.0.0.1:5173/components/image-viewer/)、[图片上传](http://127.0.0.1:5173/components/image-uploader/)和[图片去底色](http://127.0.0.1:5173/components/image-cutout/)。上传示例使用本地模拟，文件留在浏览器。
 
-文档组件预览包括[document-view](http://127.0.0.1:5173/components/document-view/)、[document-card](http://127.0.0.1:5173/components/document-card/)。
+文档组件预览包括[document-view](http://127.0.0.1:5173/components/document-view/)、[document-card](http://127.0.0.1:5173/components/document-card/)、[composer](http://127.0.0.1:5173/components/composer/)。
 
 ## 当前可用范围
 
@@ -59,6 +59,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 | `image-cutout` | [ImageCutout](../registry/weimo/image-cutout.tsx) · [示例](../site/examples/image-cutout.tsx) | 四角取色、明暗切换、无效图、跨域授权、缓存与释放。 |
 | `document-view` | [DocumentView](../registry/weimo/document-view.tsx) · [示例](../site/examples/document-view.tsx) | 六级标题、换行、引用、列表编号、无效数据定位和只读安装范围。 |
 | `document-card` | [DocumentCard](../registry/weimo/document-card.tsx) · [示例](../site/examples/document-card.tsx) | 受控与非受控、格式往返、取消恢复、保存失败、撤销和窄屏变形。 |
+| `composer` | [Composer](../registry/weimo/composer.tsx) · [示例](../site/examples/composer.tsx) | 空白新建、中文组词、重试、保存落位、收起和再次创建。 |
 
 仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、标签操作、弹层内部部件、进度环、底图采样和共享主题随所属组件交付。独立命令使用 `menu`，无需为了标签树预装它。[阶段 4 的三项控件、四项展示组件和侧边栏](./stage-4.md)各自可以单装，无新增运行包。Agent、OCR 及下载的调研项目源码均不在交付范围。
 
@@ -66,9 +67,9 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 ## 验收与定位
 
-- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 4 的 110 项在 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53110229689) 通过。阶段 5 首组的[本地 137 项复验](./stage-5.md#首组交付复验)通过。首组四个提交已推送至 `main`，`6b4e4cb` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53114534429)全部通过。图片组完成后，[本机 157 项复验](./stage-5.md#图片组交付复验)通过。远端此次记录不含图片组件。
+- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 4 的 110 项在 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53110229689) 通过。阶段 5 首组的[本地 137 项复验](./stage-5.md#首组交付复验)通过。首组四个提交已推送至 `main`，`6b4e4cb` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53114534429)全部通过。图片组完成后，[本机 157 项复验](./stage-5.md#图片组交付复验)通过。图片组三个提交已推送至 `main`，`7bc90d2` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53117165868)全部通过。该次远端结果未覆盖文档组。文档组完成后，[本机 177 项复验](./stage-5.md#阶段-5-整体验收)通过。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查弹层时，构建后运行 `node --test tests/components/overlays.test.ts`，独立安装另跑 `node --test --test-name-pattern="menu|dialog" tests/consumer/controls.test.ts`。展示组使用 `node --test tests/components/display.test.ts`，再用 `node --test --test-name-pattern="card|glass-label|animated-number|notice" tests/consumer/controls.test.ts` 测单装。只复验侧栏时，构建后执行 `node --test tests/components/sidebar.test.ts tests/site.test.ts` 和 `node --test --test-name-pattern=sidebar tests/consumer/controls.test.ts`。嵌套菜单另跑 `pnpm test:release`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
-- 单独检查业务组件时，构建后运行 `node --test tests/components/sites.test.ts tests/components/statistics.test.ts tests/components/images.test.ts`，再运行 `node --test --test-name-pattern="site-shell|mini-site|heatmap|stats|image-" tests/consumer/controls.test.ts` 和 `pnpm test:presets:business`。
+- 单独检查业务组件时，构建后运行 `node --test tests/components/sites.test.ts tests/components/statistics.test.ts tests/components/images.test.ts tests/components/documents.test.ts`，再运行 `node --test --test-name-pattern="site-shell|mini-site|heatmap|stats|image-|document-|composer" tests/consumer/controls.test.ts` 和 `pnpm test:presets:business`。
 - Linux WebKit 冷启动时可能在第一次悬停前等待稳定帧超时。`test:site` 逐文件执行，首个文本按钮悬停最多等待 15 秒。Chromium 磨砂回归分别模拟「降低透明度」开启和关闭，核对不透明底色和正常磨砂前景。
 - CI 将 Linux 的 `pnpm check:delivery` 拆成 4 个独立任务。主任务执行 `pnpm check:main`，三个预设任务分别在 `pnpm build` 后运行 `pnpm test:presets:core`、`pnpm test:presets:controls` 和 `pnpm test:presets:business`。macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
 - [阶段 2 记录](./migration-baseline.md#阶段-2-的标签导航验收)与[阶段 3 记录](./stage-3.md)包含安装增量、行为差异与回退方式。[交付契约](./registry-delivery.md)说明如何核对实际落盘文件。CLI 退出成功后仍需确认文件和导入路径。
@@ -95,7 +96,7 @@ pnpm --filter weimo-ui-core-site... --filter weimo-ui-tagtree-site... build
 
 ## 复验升级、部署和回退
 
-在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。阶段 5 的版本化快照取 `3621e39` 的十三个入口，与当前二十二个入口对照。只复验图片组时取 `6b4e4cb`（十七项）。若只检查展示组，可将快照基线换为 `92d843e`（八项）。逐项对照时，图片查看、上传与去底色的上一版分别为 `6b4e4cb`、`4469fb4` 和 `23f2eb8`。通知的上一版为 `9d2078e`（十一项），侧栏的上一版为 `25e9502`（十二项）。
+在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。阶段 5 的版本化快照取 `3621e39` 的十三个入口，与当前二十三个入口对照。只复验文档组时取 `7bc90d2`（二十项），阅读、读写和新建的单项基线分别为 `7bc90d2`、`736f2c6` 和 `843733a`。只复验图片组时取 `6b4e4cb`（十七项）。若只检查展示组，可将快照基线换为 `92d843e`（八项）。逐项对照时，图片查看、上传与去底色的上一版分别为 `6b4e4cb`、`4469fb4` 和 `23f2eb8`。通知的上一版为 `9d2078e`（十一项），侧栏的上一版为 `25e9502`（十二项）。
 
 ```sh
 pnpm build
@@ -133,4 +134,4 @@ node scripts/trials/baseline.ts "$trials"
 
 ## 下一阶段
 
-[阶段 5](./implementation-plan.md#阶段-5--业务包)接下来迁移 `composer`。生产发布仍需单独确认。
+后续按[阶段 6](./implementation-plan.md#阶段-6--退出旧实现)逐个应用核对迁移范围，保留旧版恢复路径。生产发布仍需单独确认。

@@ -128,6 +128,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
         'card-morph',
         'dialog-viewport',
         'viewport-focus',
+        'composer-shell',
         'retired',
         'slider-probe',
       ]) {
@@ -178,6 +179,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const controls = [
       'document-view',
       'document-card',
+      'composer',
       'image-cutout',
       'image-uploader',
       'image-viewer',
@@ -299,6 +301,15 @@ function NestedDrawer(){
       await page.getByRole('button', { name: '展开元信息' }).click()
       await page.getByText('更新于今天 14:06').waitFor()
     }
+    if (controls.includes('composer')) {
+      const composer = page.locator('[aria-label="新建内容示例"]')
+      await composer.getByRole('button', { name: '新建笔记' }).click()
+      await composer.locator('[data-phase=edit]').waitFor()
+      await composer.getByRole('textbox', { name: '文档正文' }).fill('演练创建的记录')
+      await composer.getByRole('button', { name: '保存编辑' }).click()
+      await composer.getByRole('button', { name: '切换到编辑模式' }).waitFor()
+      await composer.getByText('演练创建的记录').waitFor()
+    }
     if (controls.includes('document-card')) {
       const card = page.locator('[data-phase]').filter({ hasText: '阅读札记' }).first()
       await card.getByRole('button', { name: '切换到编辑模式' }).click()
@@ -411,6 +422,9 @@ function NestedDrawer(){
   const live = join(deploy, 'dist')
   mkdirSync(live)
   const origin = await serve(t, deploy)
+  // CLI installs and snapshot checks can outlive the preview server's idle sockets.
+  // Check each deployment route over a fresh connection, including after rollback.
+  const probe = (route: string) => fetch(origin + route, { headers: { Connection: 'close' } })
   async function publishRegistry(id: string) {
     const output = join(live, 'r', id)
     const files = verifySnapshot(archive, id)
@@ -419,7 +433,7 @@ function NestedDrawer(){
     cpSync(join(dist(id), 'r', id), output, { recursive: true })
     for (const name of [...publicNames(id), 'registry']) {
       const route = prefix(id) + name + '.json'
-      const response = await fetch(origin + route)
+      const response = await probe(route)
       assert.equal(response.status, 200)
       assert.equal(sha256(new Uint8Array(await response.arrayBuffer())), files[route.slice(1)])
     }
@@ -452,6 +466,7 @@ function NestedDrawer(){
       'card-morph',
       'dialog-viewport',
       'viewport-focus',
+      'composer-shell',
       'tag-actions',
       'tree-state',
       'theme',
@@ -460,7 +475,7 @@ function NestedDrawer(){
       'toolbar-button',
       'unknown',
     ]) {
-      assert.equal((await fetch(origin + prefix(id) + name + '.json')).status, 404, name)
+      assert.equal((await probe(prefix(id) + name + '.json')).status, 404, name)
     }
   }
   async function switchDocs(id: string) {
@@ -493,6 +508,6 @@ function NestedDrawer(){
     '/package.json',
     '/registry/weimo/tree.tsx',
   ]) {
-    assert.equal((await fetch(origin + route)).status, 404)
+    assert.equal((await probe(route)).status, 404)
   }
 })

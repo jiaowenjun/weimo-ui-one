@@ -36,6 +36,7 @@ const ImageUploaderPage = lazy(() => import('./ImageUploaderPage'))
 const ImageCutoutPage = lazy(() => import('./ImageCutoutPage'))
 const DocumentViewPage = lazy(() => import('./DocumentViewPage'))
 const DocumentCardPage = lazy(() => import('./DocumentCardPage'))
+const ComposerPage = lazy(() => import('./ComposerPage'))
 const SitePage = lazy(() => import('./SitePage'))
 const SidebarPage = lazy(() => import('./SidebarPage'))
 
@@ -184,6 +185,7 @@ function App() {
               {selected.name === 'site-shell' && <SitePage />}
               {selected.name === 'document-view' && <DocumentViewPage />}
               {selected.name === 'document-card' && <DocumentCardPage />}
+              {selected.name === 'composer' && <ComposerPage />}
               {selected.name === 'image-cutout' && <ImageCutoutPage />}
               {selected.name === 'image-uploader' && <ImageUploaderPage />}
               {selected.name === 'image-viewer' && <ImageViewerPage />}

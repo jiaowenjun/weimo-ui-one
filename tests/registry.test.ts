@@ -38,6 +38,7 @@ test('正式清单只允许成品，不暴露测试条目或私有入口', () =>
         'card-morph',
         'dialog-viewport',
         'viewport-focus',
+        'composer-shell',
         'tree-state',
         'tag-actions',
         'theme',
@@ -382,4 +383,27 @@ test('读写卡片完整组合阅读与按钮，编辑会话只作内部实现',
   assert(
     ![...file.getExportedDeclarations().keys()].some((x) => /RichEditor|Bridge|JSONContent/.test(x)),
   )
+})
+
+test('新建只扩展读写卡片和进退样式，不重复安装编辑依赖', () => {
+  const items = readRegistry(process.cwd()).items
+  const composer = items.find((item) => item.name === 'composer')!
+  const card = items.find((item) => item.name === 'document-card')!
+  assert.deepEqual(composer.dependencies, card.dependencies)
+  assert.deepEqual(
+    composer.files!.map((file) => file.path).sort(),
+    [
+      ...card.files!.map((file) => file.path),
+      'registry/weimo/composer.tsx',
+      'registry/weimo/composer.module.css',
+    ].sort(),
+  )
+  const file = new Project({ skipAddingFilesFromTsConfig: true }).addSourceFileAtPath(
+    'registry/weimo/composer.tsx',
+  )
+  assert.deepEqual([...file.getExportedDeclarations().keys()].sort(), [
+    'Composer',
+    'ComposerProps',
+    'WdfDocument',
+  ])
 })

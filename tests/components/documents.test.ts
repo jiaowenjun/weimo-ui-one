@@ -104,3 +104,53 @@ test('WDF 通过实际编辑 schema 无损往返，禁止不支持的格式', ()
   assert.equal(schema.nodes.codeBlock, undefined)
   assert.equal(schema.nodes.listItem!.spec.content, 'paragraph')
 })
+
+for (const engine of [chromium, webkit]) {
+  test('新建 · 进退动画、空白取消、保存落位和下一份空草稿 · ' + engine.name(), async (t) => {
+    const browser = await engine.launch()
+    t.after(() => browser.close())
+    const page = await browser.newPage({ viewport: { width: 960, height: 810 } })
+    page.setDefaultTimeout(8000)
+    await page.goto((await serve(t, process.cwd())) + '/components/composer/')
+    const btn = (name: string) => page.getByRole('button', { name, exact: true })
+    const field = page.getByRole('textbox', { name: '文档正文' })
+    const add = btn('新建笔记')
+    const shell = page.locator('[data-client-id]').first()
+    const edit = page.locator('[data-phase=edit]')
+    await add.click()
+    await edit.waitFor()
+    assert.equal(await shell.evaluate((el) => getComputedStyle(el).animationDuration), '0.18s')
+    await shell.evaluate((el) => {
+      el.addEventListener('animationstart', (event) => {
+        if (event.target === el && el.getAttribute('data-state') === 'closing') {
+          document.body.dataset.exitDuration = getComputedStyle(el).animationDuration
+          document.body.dataset.exitName = (event as AnimationEvent).animationName
+        }
+      })
+    })
+    await btn('取消编辑').click()
+    await page.waitForFunction(() => document.body.dataset.exitDuration != null)
+    assert.equal(await page.evaluate(() => document.body.dataset.exitDuration), '0.18s')
+    assert.match((await page.evaluate(() => document.body.dataset.exitName))!, /composer-exit/)
+    await shell.waitFor({ state: 'detached' })
+    await add.and(page.locator(':focus')).waitFor()
+    await add.click()
+    await edit.waitFor()
+    await field.fill('昨日书摘')
+    await btn('保存编辑').click()
+    await btn('切换到编辑模式').waitFor()
+    await page.getByText('昨日书摘').waitFor()
+    await page.setViewportSize({ width: 320, height: 750 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await add.click()
+    await page.getByRole('dialog', { name: '新建笔记' }).waitFor()
+    await edit.waitFor()
+    assert.equal(await shell.evaluate((el) => getComputedStyle(el).animationName), 'none')
+    assert.equal((await field.innerText()).trim(), '')
+    await btn('取消编辑').click()
+    await page.getByRole('dialog').waitFor({ state: 'detached' })
+    await page.locator('[data-client-id="3"]').waitFor({ state: 'detached' })
+    await page.getByText('昨日书摘').waitFor()
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+  })
+}

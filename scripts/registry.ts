@@ -56,6 +56,7 @@ export function readRegistry(cwd: string): Registry {
         'card-morph',
         'dialog-viewport',
         'viewport-focus',
+        'composer-shell',
         'site-bar',
         'tree-state',
         'tag-actions',

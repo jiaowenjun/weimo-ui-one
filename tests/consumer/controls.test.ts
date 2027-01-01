@@ -12,6 +12,7 @@ import { checkImageUploader } from '../components/image-uploader.checks.ts'
 import { checkImageCutout } from '../components/image-cutout.checks.ts'
 import { checkDocumentView } from '../components/document-view.checks.ts'
 import { checkDocumentCard } from '../components/document-card.checks.ts'
+import { checkComposer } from '../components/composer.checks.ts'
 import { checkSiteShell } from '../components/site-shell.checks.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
@@ -51,6 +52,7 @@ const checks = {
 const business = {
   'document-view': checkDocumentView,
   'document-card': checkDocumentCard,
+  composer: checkComposer,
   'image-cutout': checkImageCutout,
   'image-uploader': checkImageUploader,
   'image-viewer': checkImageViewer,
@@ -62,6 +64,7 @@ const business = {
 const fileCounts: Record<string, number> = {
   'document-view': 3,
   'document-card': 15,
+  composer: 17,
   'image-cutout': 5,
   'image-uploader': 13,
   'image-viewer': 10,
@@ -94,6 +97,7 @@ const packages: Record<string, Record<string, string>> = {
   dialog,
   'document-view': { 'weimo-wdf': '0.1.0' },
   'document-card': editorPackages,
+  composer: editorPackages,
   'image-viewer': viewerPackages,
   'image-uploader': viewerPackages,
 }
@@ -192,6 +196,11 @@ for (const profile of profiles) {
 
 if (profiles.includes('minimal')) {
   for (const { names, count, shared } of [
+    {
+      names: ['document-view', 'document-card', 'composer'],
+      count: 17,
+      shared: ['button', 'document-view', 'document-card'],
+    },
     {
       names: ['site-shell', 'mini-site', 'heatmap', 'stats'],
       count: 22,

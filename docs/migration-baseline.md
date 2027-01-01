@@ -184,3 +184,5 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 ## 内容读写基准
 
 对照 `weimo-ui@4ddb134` 的 `packages/weimo-ui-editor`，先构建原 Core 和 Template，再按原锁文件安装 `weimo-ui-editor-site...`，运行 Editor 的 `build`、`test:wdf-card`、`node scripts/editor-schema-contract.mjs`、`test:css-tokens` 与站点构建。以原站 `wdf-sample.ts` 和相同字体、背景、宽度比较明暗两态。Douban 的 `mark-card.tsx` 使用 WdfRender，Biji 的 `note-card.tsx` 与 `pending-create-card.tsx` 使用 WdfCard 和 CardComposer。两者的 Web 锁文件均为 Editor 0.4.2 和 WDF 0.1.0，未改动应用。见[逐项验收](./stage-5.md#文档组件)。
+
+对照卡片时分开验证 700px 的布局断点和 640px 的编辑断点。宽屏检查原位编辑和工具栏，窄屏检查变形、滚动锁及关闭后焦点。新建卡片以原版 `isWdfDocumentEmpty` 为准。单个纯空白段落不上报，多个空段落和空标题保存原有结构。Biji 的创建控制器接收 `onCancel`、`onModeChange` 和 `onExitAnimationEnd`，由宿主设置 `isClosing`。迁入应用前还须核对标签草稿和持久化接口。

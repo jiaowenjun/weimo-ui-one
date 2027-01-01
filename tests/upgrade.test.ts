@@ -171,6 +171,7 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
         'site-shell',
         'document-view',
         'document-card',
+        'composer',
         'image-cutout',
         'image-uploader',
         'image-viewer',
