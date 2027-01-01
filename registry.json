@@ -208,6 +208,29 @@
           "target": "@components/weimo/_internal/theme.css"
         }
       ]
+    },
+    {
+      "name": "card",
+      "type": "registry:component",
+      "title": "内容卡片",
+      "description": "按需组合标题、元信息、操作和底栏，支持折叠附加信息。",
+      "files": [
+        {
+          "path": "registry/weimo/card.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/card.tsx"
+        },
+        {
+          "path": "registry/weimo/card.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/card.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
     }
   ]
 }

@@ -20,6 +20,8 @@ const MenuPage = lazy(() => import('./MenuPage'))
 
 const DialogPage = lazy(() => import('./DialogPage'))
 
+const CardPage = lazy(() => import('./CardPage'))
+
 const modes = {
   auto: { next: 'light', label: '切换到浅色主题', Icon: Monitor },
   light: { next: 'dark', label: '切换到深色主题', Icon: Sun },
@@ -176,6 +178,7 @@ function App() {
               {selected.name === 'toolbar' && <ToolbarPage dark={dark} />}
               {selected.name === 'menu' && <MenuPage />}
               {selected.name === 'dialog' && <DialogPage />}
+              {selected.name === 'card' && <CardPage />}
             </Suspense>
           </>
         ) : (

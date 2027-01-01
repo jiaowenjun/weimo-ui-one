@@ -22,6 +22,8 @@ weimo-ui-one/
     menu.module.css
     dialog.tsx
     dialog.module.css
+    card.tsx
+    card.module.css
     tree.tsx
     tree.module.css
     breadcrumb.tsx
@@ -228,6 +230,10 @@ export type TagTreeProps = {
 - 通过 `trigger` 传入支持 ref 和按钮属性的单一元素，或用 `open`、`onOpenChange` 从宿主控制。省略 `open` 时支持 `defaultOpen`。局部容器未就绪时传 `portalContainer={null}`。Radix 负责模态焦点范围和触发器回焦。没有内置触发器时尝试回到打开前的活动元素。
 - [编辑标题](../site/examples/dialog.tsx)使用内置表单。提供 `onSubmit` 时无需在内容中嵌套 form。原生约束通过后组件传入 `FormData`，同一轮请求未完成时锁定再次提交、内置关闭、Esc 和外部点击。业务拒绝应抛出异常或返回 rejected Promise。失败只展示调用方可控的提示。保存成功请求关闭，最终状态由受控宿主决定。
 - 宿主仍可通过受控状态主动关闭，包括自定义取消操作。关闭或卸载使上轮提交失效，避免旧响应关闭新打开的面板。实际网络请求的取消、写入权限和幂等性由应用负责。只需要组合布局时不传 `onSubmit`，可使用宿主自己的表单。
+
+### 内容卡片
+
+[Card](../registry/weimo/card.tsx) 沿用 BaseCard 的 title、actionSlot、meta、metaCollapsible 与 footerSlot。折叠状态可以用 defaultMetaExpanded 初始化，或由 metaExpanded 和 onMetaExpandedChange 控制。空字符串、布尔值、null 和 undefined 不留分区，数值零正常显示。折叠时通过 inert 阻止内部链接继续获得焦点，保留网格过渡。
 
 ## 7. 后续成品沿用的边界
 

@@ -99,7 +99,7 @@ aside {
 .palette button,
 .tool,
 .choices,
-header {
+main > header {
   display: flex;
   align-items: center;
 }
@@ -167,7 +167,7 @@ main {
   min-width: 0;
   gap: var(--gutter);
 }
-header {
+main > header {
   height: 46px;
   gap: 8px;
   position: sticky;
@@ -381,7 +381,7 @@ h2 {
   .opener {
     display: flex;
   }
-  header {
+  main > header {
     top: 12px;
     height: 48px;
     margin-bottom: 8px;
@@ -509,4 +509,55 @@ h2 {
     background: Canvas;
     backdrop-filter: none;
   }
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gutter);
+  font:
+    400 16px/1.55 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  text-rendering: optimizeLegibility;
+}
+.card-list p {
+  line-height: 1.6;
+}
+.card-list p + p {
+  margin-top: 4px;
+  color: light-dark(#474747, #a3a3a3);
+  font-size: 13px;
+}
+.card-list header code {
+  margin-left: 6px;
+  color: light-dark(#7a7a7a, #7d7d7d);
+  font:
+    400 12px/1.2 'SFMono-Regular',
+    'Cascadia Code',
+    'Liberation Mono',
+    Menlo,
+    Consolas,
+    monospace;
+}
+.card-list header button[aria-haspopup] {
+  vertical-align: baseline;
+  font: inherit;
+  color: light-dark(#bdbdbd, #595959);
+}
+.card-list [role='group'],
+.card-options {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.card-options {
+  justify-content: center;
+  align-items: center;
+}
+.card-list[data-lines='true'] > [data-wm-ui] > :is(header, div) {
+  outline: 1px solid var(--stroke);
+  outline-offset: -1px;
 }

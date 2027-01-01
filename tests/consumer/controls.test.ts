@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
+import { checkCard } from '../components/card.checks.ts'
 import { checkDialog } from '../components/dialog.checks.ts'
 import { checkMenu } from '../components/menu.checks.ts'
 import { checkToolbar } from '../components/toolbar.checks.ts'
@@ -28,6 +29,7 @@ const checks = {
   toolbar: checkToolbar,
   menu: checkMenu,
   dialog: checkDialog,
+  card: checkCard,
 }
 const overlays: Record<string, [string, string]> = {
   menu: ['@radix-ui/react-dropdown-menu', '2.3.3'],
@@ -95,7 +97,8 @@ for (const profile of profiles) {
             const requests: string[] = []
             page.on('request', (request) => requests.push(request.url()))
             await check(page, touch)
-            if (overlay) assert.deepEqual(requests, [])
+            if (overlay || !['slider', 'switch', 'toolbar'].includes(name))
+              assert.deepEqual(requests, [])
             assert.deepEqual(errors, [])
             await page.close()
           }

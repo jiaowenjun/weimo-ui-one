@@ -64,6 +64,7 @@ test('控件仅导出成品与约定类型，单装只带本项源码、样式�
   const project = new Project({ skipAddingFilesFromTsConfig: true })
   const catalog = readRegistry(process.cwd())
   for (const [name, symbols, deps] of [
+    ['card', ['Card', 'CardProps'], []],
     ['slider', ['Slider', 'SliderProps'], []],
     ['switch', ['Switch', 'SwitchProps'], []],
     ['dialog', ['Dialog', 'DialogProps'], ['@radix-ui/react-dialog@1.3.8']],

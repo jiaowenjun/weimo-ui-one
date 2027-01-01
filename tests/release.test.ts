@@ -138,7 +138,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const sample = (name: string) =>
       readFileSync('site/examples/' + name + '.tsx', 'utf8').replaceAll('../../registry/', '@/parts/')
     put(host, 'src/save.tsx', sample('save'))
-    const controls = ['slider', 'switch', 'toolbar', 'menu', 'dialog'].filter((name) =>
+    const controls = ['card', 'slider', 'switch', 'toolbar', 'menu', 'dialog'].filter((name) =>
       names.includes(name),
     )
     for (const name of controls) put(host, 'src/' + name + '.tsx', sample(name))
@@ -178,6 +178,10 @@ function Nested() {
     await page.locator('[data-tag="写作/日记"]').click()
     await page.locator('nav').getByRole('button', { name: '写作', exact: true }).click()
     assert.equal(await page.locator('[data-tag="写作"]').getAttribute('aria-current'), 'true')
+    if (controls.includes('card')) {
+      await page.getByRole('button', { name: '展开元信息' }).click()
+      await page.getByText('更新于今天 14:06').waitFor()
+    }
     if (controls.includes('slider')) {
       const slider = page.getByRole('slider', { name: '播放速度' })
       await slider.press('ArrowRight')

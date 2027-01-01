@@ -117,7 +117,12 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       assert(dependencies(host)[dialog])
       assert.deepEqual(dependencies(host), { ...deps, [dialog]: dependencies(host)[dialog] })
       const installed = packageSnapshot(host)
-      const entries = [...controls, 'menu', 'dialog']
+      const beforeCard = sourceSnapshot(host)
+      await add('card')
+      checkInstallation(host, process.cwd(), parts, beforeCard, 'card')
+      assert.equal(sourceSnapshot(host).size - beforeCard.size, 2)
+      assert.deepEqual(packageSnapshot(host), installed)
+      const entries = ['card', ...controls, 'menu', 'dialog']
       for (const name of entries) {
         appendFileSync(join(host, 'src', parts, 'weimo', name + '.tsx'), '\n// custom-' + name + '\n')
       }
@@ -129,7 +134,7 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       assert.deepEqual(sourceSnapshot(host), customized)
       assert.deepEqual(packageSnapshot(host), installed)
       // The CLI only prints the first five files of a combined diff. Check all
-      // five customized entries, including files beyond that preview.
+      // customized entries, including files beyond that preview.
       const summary = await preview('--diff')
       assert.deepEqual(sourceSnapshot(host), customized)
       assert.deepEqual(packageSnapshot(host), installed)

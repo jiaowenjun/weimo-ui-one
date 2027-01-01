@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict'
+import { test, type TestContext } from 'node:test'
+import { chromium, webkit, type BrowserType } from 'playwright'
+import { serve } from '../browser.ts'
+
+async function preview(t: TestContext, engine: BrowserType, name: string) {
+  const origin = await serve(t, process.cwd())
+  const browser = await engine.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 1100, height: 850 }, colorScheme: 'light' })
+  page.setDefaultTimeout(8000)
+  await page.goto(origin + '/components/' + name + '/')
+  return page
+}
+for (const engine of [chromium, webkit]) {
+  test('内容卡片 · 分区、折叠与独立菜单 · ' + engine.name(), async (t) => {
+    const page = await preview(t, engine, 'card')
+    const root = page.locator('[aria-label="标题栏元信息区基础卡片预览"]')
+    const toggle = root.locator('button[aria-expanded]').first()
+    const before = await root.boundingBox()
+    assert(before)
+    assert.deepEqual(
+      await root.evaluate((el) => {
+        const s = getComputedStyle(el)
+        const arrow = el.querySelector('button svg')!
+        return [
+          s.padding,
+          s.gap,
+          s.borderRadius,
+          getComputedStyle(arrow).transitionDuration,
+          getComputedStyle(el.children[1]!).transitionDuration,
+          getComputedStyle(el.querySelector('button[aria-haspopup]')!).verticalAlign,
+        ]
+      }),
+      ['13px', '16px', '16px', '0.18s', '0.2s, 0.2s, 0.2s, 0.2s', 'baseline'],
+    )
+    await toggle.click()
+    await root.evaluate(async (el) => {
+      await Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished))
+    })
+    const after = await root.boundingBox()
+    assert(after && Math.abs(after.height - before.height - 32.8) < 0.1)
+    assert.equal(
+      await toggle.locator('svg').evaluate((el) => getComputedStyle(el).transform),
+      'matrix(0, 1, -1, 0, 0, 0)',
+    )
+    await root.getByRole('button', { name: '更多操作' }).click()
+    await page.getByRole('menuitem', { name: '复制' }).click()
+    assert.equal(await page.locator('.card-options output').innerText(), '复制')
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true')
+    await page.getByRole('switch', { name: '切换分区边框' }).click()
+    assert.equal(
+      await root.locator('header').evaluate((el) => getComputedStyle(el).outlineStyle),
+      'solid',
+    )
+  })
+}
