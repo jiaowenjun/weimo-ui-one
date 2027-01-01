@@ -40,6 +40,15 @@ for (const engine of [chromium, webkit]) {
     page.setDefaultTimeout(8000)
     await page.goto((await serve(t, process.cwd())) + '/components/document-card/')
     await page.evaluate(() => {
+      document.addEventListener('transitionend', (event) => {
+        if (
+          event.propertyName === 'top' &&
+          event.target instanceof HTMLElement &&
+          event.target.matches('[data-phase=opening]')
+        ) {
+          performance.mark('positioned')
+        }
+      })
       const frame = window.requestAnimationFrame.bind(window)
       window.requestAnimationFrame = (callback) =>
         frame((time) => {
@@ -49,10 +58,12 @@ for (const engine of [chromium, webkit]) {
           window.setTimeout(() => callback(performance.now()), 450)
         })
     })
+    await page.addStyleTag({ content: '[data-phase=opening] { transition-duration: 530ms !important }' })
     await page.getByRole('button', { name: '切换到编辑模式' }).tap()
     const dialog = page.locator('[role=dialog][data-phase=edit]')
     await dialog.waitFor()
     assert(await page.evaluate(() => performance.getEntriesByName('delayed-opening').length > 0))
+    assert(await page.evaluate(() => performance.getEntriesByName('positioned').length > 0))
     assert.deepEqual(
       await dialog.evaluate((el) => {
         const { top, left, width } = el.getBoundingClientRect()

@@ -102,14 +102,25 @@ export function useCardMorph({
           shell.classList.add(animatingClass)
         }
         applyRect(shell, getDialogRect())
-        // A delayed first frame must not let the timer settle the folded geometry.
-        window.setTimeout(() => {
+        // Wait only for the shell geometry. A busy compositor can outlive a JS timer.
+        const motion = shell
+          .getAnimations()
+          .filter(
+            (animation) =>
+              'transitionProperty' in animation &&
+              ['top', 'left', 'width', 'height'].includes(String(animation.transitionProperty)),
+          )
+        const finish = () => {
           if (!isCurrentSession(session) || phaseRef.current !== 'opening' || !shell.isConnected) {
             return
           }
           shell.classList.remove(animatingClass)
+          // A viewport resize may have cancelled the original transition.
+          applyRect(shell, getDialogRect())
           onArrive()
-        }, duration + MORPH_PAD)
+        }
+        if (motion.length === 0) finish()
+        else void Promise.allSettled(motion.map((animation) => animation.finished)).then(finish)
       })
     },
     [animatingClass, isCurrentSession, phaseRef, shellRef],

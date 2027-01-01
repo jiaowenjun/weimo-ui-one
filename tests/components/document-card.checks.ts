@@ -23,7 +23,19 @@ export async function checkDocumentCard(page: Page, touch: boolean) {
   assert.equal(await edit.getAttribute('data-edit-style'), touch ? 'dialog' : 'inline')
   if (touch) {
     const dialog = page.getByRole('dialog', { name: '读写测试' })
-    assert.equal(await dialog.evaluate((el) => el.getBoundingClientRect().top), 12)
+    const position = await dialog.evaluate((el) => {
+      const style = getComputedStyle(el)
+      return {
+        top: el.getBoundingClientRect().top,
+        cssTop: style.top,
+        position: style.position,
+        transform: style.transform,
+        inline: el.getAttribute('style'),
+        viewportTop: window.visualViewport?.offsetTop,
+        browser: navigator.userAgent,
+      }
+    })
+    assert.equal(position.top, 12, JSON.stringify(position))
     assert.equal(await page.evaluate(() => document.body.style.overflow), 'hidden')
   }
   await field.click()
