@@ -269,6 +269,29 @@
           "target": "@components/weimo/_internal/glass.module.css"
         }
       ]
+    },
+    {
+      "name": "animated-number",
+      "type": "registry:component",
+      "title": "滚动数字",
+      "description": "从当前显示值平滑滚动到新值，支持实时更新与自定义格式。",
+      "files": [
+        {
+          "path": "registry/weimo/animated-number.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/animated-number.tsx"
+        },
+        {
+          "path": "registry/weimo/animated-number.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/animated-number.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
     }
   ]
 }

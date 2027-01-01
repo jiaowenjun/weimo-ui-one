@@ -6,6 +6,7 @@ import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
+import { checkAnimatedNumber } from '../components/animated-number.checks.ts'
 import { checkDialog } from '../components/dialog.checks.ts'
 import { checkMenu } from '../components/menu.checks.ts'
 import { checkToolbar } from '../components/toolbar.checks.ts'
@@ -30,6 +31,7 @@ const checks = {
   toolbar: checkToolbar,
   menu: checkMenu,
   dialog: checkDialog,
+  'animated-number': checkAnimatedNumber,
   'glass-label': checkGlassLabel,
   card: checkCard,
 }

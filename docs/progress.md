@@ -41,6 +41,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 | `dialog` | [Dialog](../registry/weimo/dialog.tsx) · [示例](../site/examples/dialog.tsx) | 嵌套焦点、换肤、提交防重、失败留值和晚到响应 |
 | `card` | [Card](../registry/weimo/card.tsx) · [示例](../site/examples/card.tsx) | 标题、操作、附加信息和底栏均可省略，支持受控折叠。 |
 | `glass-label` | [GlassLabel](../registry/weimo/glass-label.tsx) · [示例](../site/examples/glass-label.tsx) | 按底图切换前景，sm 用于工具栏，lg 用于页面标题。 |
+| `animated-number` | [AnimatedNumber](../registry/weimo/animated-number.tsx) · [示例](../site/examples/animated-number.tsx) | 实时更新、中断续滚、负数与小数格式。 |
 
 仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、标签操作、弹层内部部件和共享主题随所属组件交付。独立命令使用 `menu`，无需为了标签树预装它。[阶段 4 首批三项](./stage-4.md)各自可以单装，无新增运行包。Agent、OCR 及下载的调研项目源码均不在交付范围。
 

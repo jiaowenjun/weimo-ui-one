@@ -96,3 +96,9 @@
 - [GlassLabel](../registry/weimo/glass-label.tsx) 取自 Core 的 FrostedLabel。两档分别为 13px / 400 和 18px / 600，高度 27px 与 32px，内边距 6px 10px，背景模糊 14px。前景、描边、投影随底色做 160ms 过渡。工具栏预览改用同一实现。对照原站 `components/bar/` 的标签组，WebKit 先等 Core 的 0.001px 磨砂刷新位移归零，两种引擎浅深色共 4 对 PNG 逐字节一致。
 - 按钮和标签需要相同的媒体采样与清理逻辑，移到 [私有采样文件](../registry/weimo/_internal/glass.ts)。按钮单装由 3 个文件变为 4 个，按钮与树合装 8 个。旧版按钮仍可使用内联采样。标签单装含入口、样式、主题、私有采样与磨砂材质，共 5 个文件。三类宿主无新增运行包。示例生产 gzip 增量（JS / CSS）为精简 1,749 / 1,427 B，Base UI 1,776 / 2,149 B，Radix 1,750 / 2,149 B。
 - [标签实装](../tests/components/glass-label.checks.ts)覆盖透明与黑白画布、显式指定背衬、触摸卸载、减少动态。[站点](../tests/components/display.test.ts)验证灰度滑块和实色降级。复跑原有按钮、工具栏、跨域底图与卸载 7 项回归。取 `3cd7d33` 运行跨版本实装、手改保护和 Git 回退，取 `dbbf4b0` 演练九入口到十入口的推荐切换，两项快照回归通过。
+
+## 4.8 · 滚动数字
+
+- [AnimatedNumber](../registry/weimo/animated-number.tsx) 对照 Core `display/magic-number`，保留行内 span、等宽数字与自定义格式。默认时长 1000ms，缓动为 1 − (1 − t)³。默认直接显示初值，预览用 animateOnMount 从零滚到 1,024。实时刷新间隔 1,200ms，支持手动升降、随机与重置。
+- [宿主测试](../tests/components/animated-number.checks.ts)用浏览器时钟逐帧验证。0 到 100 的第 400ms，默认曲线为 78.4，线性为 40。父组件刷新不重启时间线，第 496ms 线性值为 49.6。随后切换到 −12.5，从当前小数值继续，最终精确显示 −12.500。减少动态在滚动途中开启会立即结束，零和无限时长直接落值。验证卸载重挂、触屏及默认整数格式化。
+- Chromium、WebKit 明暗主题对比初值与增加 100 后的定格，8 组截图逐像素一致。三种真实宿主单装及重装均为 3 个文件，未新增运行依赖。相对各自空宿主，精简、Base、Radix 示例的 gzip JS 分别增加 569、565、553 B，CSS 分别增加 871、1,727、1,727 B。使用上一提交的 10 个入口升级到 11 个并回退，两项本地发布演练均通过。

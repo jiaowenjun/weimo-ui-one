@@ -26,6 +26,8 @@ weimo-ui-one/
     card.module.css
     glass-label.tsx
     glass-label.module.css
+    animated-number.tsx
+    animated-number.module.css
     tree.tsx
     tree.module.css
     breadcrumb.tsx
@@ -242,6 +244,10 @@ export type TagTreeProps = {
 ### 磨砂标签
 
 [GlassLabel](../registry/weimo/glass-label.tsx) 使用非交互 span，尺寸为 sm 或 lg。与按钮共享私有采样函数，自动处理纯色、渐变和可读媒体。已知底色可在祖先指定 data-wm-backdrop 为 light 或 dark。不可读取的跨域图与 CSS 背景图退回实色。
+
+### 滚动数字
+
+[AnimatedNumber](../registry/weimo/animated-number.tsx) 继承行内排版，启用等宽数字。默认按整数显示，格式化函数只改变文本，计算保留小数。value 是目标，animateOnMount 决定入场是否从零开始。duration 和 easing 在每次改值时读取，内联回调换引用不会重启动画。减少动态、无效时长或非有限端点直接到达目标，并在卸载时移除监听和动画帧。
 
 ## 7. 后续成品沿用的边界
 

@@ -95,3 +95,37 @@ for (const engine of [chromium, webkit]) {
     }
   })
 }
+
+for (const engine of [chromium, webkit]) {
+  test('滚动数字 · 统计预览、重置与实时刷新 · ' + engine.name(), async (t) => {
+    const page = await preview(t, engine, 'animated-number')
+    const number = page.locator('.stat-figure')
+    await number.waitFor()
+    const check = async (target: number) =>
+      page.waitForFunction(
+        (target) => document.querySelector('.stat-figure')?.textContent === target.toLocaleString(),
+        target,
+      )
+    await check(1024)
+    assert.deepEqual(
+      await number.evaluate((el) => {
+        const s = getComputedStyle(el)
+        return [s.fontSize, s.fontWeight, s.lineHeight, s.fontVariantNumeric]
+      }),
+      ['40px', '650', '44px', 'tabular-nums'],
+    )
+    await page.getByRole('button', { name: '+100' }).click()
+    await check(1124)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.getByRole('button', { name: '重置数值' }).click()
+    await check(1024)
+    await page.evaluate(() => {
+      Math.random = () => 0.95
+    })
+    const live = page.getByRole('switch', { name: '模拟实时刷新' })
+    await live.click()
+    await check(1104)
+    await live.click()
+    assert.equal(await live.isChecked(), false)
+  })
+}

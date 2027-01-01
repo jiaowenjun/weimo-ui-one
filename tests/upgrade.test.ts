@@ -129,7 +129,12 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       checkInstallation(host, process.cwd(), parts, beforeGlassLabel, 'glass-label')
       assert.equal(sourceSnapshot(host).size - beforeGlassLabel.size, hasSampler ? 3 : 4)
       assert.deepEqual(packageSnapshot(host), installed)
-      const entries = ['glass-label', 'card', ...controls, 'menu', 'dialog']
+      const beforeAnimatedNumber = sourceSnapshot(host)
+      await add('animated-number')
+      checkInstallation(host, process.cwd(), parts, beforeAnimatedNumber, 'animated-number')
+      assert.equal(sourceSnapshot(host).size - beforeAnimatedNumber.size, 2)
+      assert.deepEqual(packageSnapshot(host), installed)
+      const entries = ['animated-number', 'glass-label', 'card', ...controls, 'menu', 'dialog']
       for (const name of entries) {
         appendFileSync(join(host, 'src', parts, 'weimo', name + '.tsx'), '\n// custom-' + name + '\n')
       }

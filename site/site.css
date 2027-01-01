@@ -526,3 +526,29 @@ h2 {
   gap: 16px;
   flex-wrap: wrap;
 }
+
+.stat-preview {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 0;
+  gap: 20px;
+  padding: 24px 16px;
+}
+.stat-figure {
+  color: light-dark(#171717, #fafafa);
+  font:
+    650 40px/1.1 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+  text-rendering: optimizeLegibility;
+}
+.stat-preview > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
