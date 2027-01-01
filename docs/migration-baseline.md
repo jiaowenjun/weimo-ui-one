@@ -225,4 +225,8 @@ React 和 React DOM 仍为 19.3.1，WDF 仍为 0.1.0。原应用主线、独立�
 
 ## Douban 升级基准
 
-[升级验收](./stage-6.md#douban-升级到-preview7)对应应用 `8570ab9` 和 One `a835ab5` 的本地快照 `0.1.0-preview.7`。相对 `aca3274` 更新 8 个 TSX 文件，CSS、业务调用、清单与锁文件不变。Oxlint 警告从 11 降至 0，JS gzip 增加 421 字节。`preview.6` 仅用于对照，最终版包含无过渡关闭抽屉时的回焦修复。Biji 仍使用 `preview.5`。
+[升级验收](./stage-6.md#douban-升级到-preview7)对应应用 `8570ab9` 和 One `a835ab5` 的本地快照 `0.1.0-preview.7`。相对 `aca3274` 更新 8 个 TSX 文件，CSS、业务调用、清单与锁文件不变。Oxlint 警告从 11 降至 0，JS gzip 增加 421 字节。`preview.6` 仅用于对照，最终版包含无过渡关闭抽屉时的回焦修复。
+
+## Biji 升级基准
+
+[升级验收](./stage-6-biji.md#biji-升级到-preview7)对应应用 `46bb978` 和 One `a835ab5` 的 `0.1.0-preview.7`。与 `3e6efc1` 的 `preview.5` 比较，12 个入口的 47 个文件仅 `button.tsx` 变化。普通版和 WDF 版共用该文件，均恢复抽屉关闭后的焦点。CSS、业务调用、配置和依赖不变，根锁文件 SHA-256 仍为 `2122d12b2e466879652fe85017f23ea84c2be4af0290f8059aea4860ec432dbd`。撤回本次升级使用 `3e6efc1`，完全回退使用 `d262f61`。

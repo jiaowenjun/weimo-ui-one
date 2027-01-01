@@ -2,7 +2,7 @@
 
 2027-01-01，One `3b9173f`、Douban Web 和 Biji Web 通过阶段 6 验收。两款应用的迁移代码和备份仍只保存在本机，未合并到应用主线。未公开发布 Registry，也未部署生产站点。实际后端、线上缓存、真机、桌面壳和读屏体验仍需在上线前验证。
 
-本页保留首次整体验收时的版本和实测结果。Douban 后续已从 `aca3274` 升至 `8570ab9`，见[升级记录与新备份](./stage-6.md#douban-升级到-preview7)。
+本页保留首次整体验收时的版本和实测结果。后续 One `86e99be` 的 [181 项远端测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53139852489)全部通过。两条本地分支均已升级到 `preview.7`，最新备份和回退步骤见 [Douban `8570ab9`](./stage-6.md#douban-升级到-preview7) 和 [Biji `46bb978`](./stage-6-biji.md#biji-升级到-preview7)。
 
 ## One 交付验证
 
@@ -57,7 +57,7 @@
 
 ## 回退和换机
 
-两条 `migration/one-stage6` 分支分别属于各自的应用仓库。换机需另存 `test-results/stage-6/douban.bundle` 和 `test-results/stage-6/biji.bundle`。在仅有前置历史的新仓库中分别验证并导入，核对 Git 对象及分支头。重建的三个生产目录都与原迁移工作树逐字节一致。
+两条 `migration/one-stage6` 分支分别属于各自的应用仓库。下表使用首次交接时的 `test-results/stage-6/douban.bundle` 和 `test-results/stage-6/biji.bundle`。换机恢复新版时使用[交接指南](./progress.md#阶段-6-交接)中的两份 `preview7.bundle` 备份。在仅有前置历史的新仓库中分别验证并导入，核对 Git 对象及分支头。重建的三个生产目录都与原迁移工作树逐字节一致。
 
 | 备份所需前置 | 独立工作树的切换顺序 | 对照结果 |
 | --- | --- | --- |

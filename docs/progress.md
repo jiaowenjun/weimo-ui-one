@@ -2,7 +2,7 @@
 
 2027-01-01 · `main` · [阶段 6 整体验收](./stage-6-acceptance.md) · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 5](./stage-5.md#阶段-5-整体验收) 的 23 个成品入口已通过本机和远端验收。[阶段 6](./stage-6-acceptance.md) 已通过整体验收，One `09014ea` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53136795526) 全部通过。后续 [Douban 升级](./stage-6.md#douban-升级到-preview7)使用 One 本地修复 `a835ab5`，换机见[交接步骤](#阶段-6-交接)。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**[阶段 5](./stage-5.md#阶段-5-整体验收) 的 23 个入口和[阶段 6](./stage-6-acceptance.md) 已通过验收。One `main` 的 `86e99be` 通过 [GitHub Actions 五项任务、181 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53139852489)。[Douban](./stage-6.md#douban-升级到-preview7) 和 [Biji 普通版及 WDF 版](./stage-6-biji.md#biji-升级到-preview7) 的本地迁移分支均已升级到 `0.1.0-preview.7`。** 换机时按[交接步骤](#阶段-6-交接)单独转移应用备份。One 可独立构建、安装、升级与回退。两个应用主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
@@ -67,7 +67,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 ## 验收与定位
 
-- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 6 的 [179 项复验](./stage-6-acceptance.md#one-交付验证)包括 46 项真实预设安装。安装测试会从 `dist/r` 读取条目，运行期间不要在同一目录重新构建。应用浏览器验收另需导入两份应用备份。
+- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。[阶段 6 整体验收](./stage-6-acceptance.md#one-交付验证)的 179 项测试加上两个引擎的抽屉回焦回归，共 181 项，含 46 项预设安装。安装测试会从 `dist/r` 读取条目，运行期间不要在同一目录重新构建。应用浏览器验收另需导入两份应用备份。
 - 历史验收中，阶段 4 的 110 项在 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53110229689) 通过。阶段 5 首组的[本地 137 项复验](./stage-5.md#首组交付复验)通过。首组四个提交已推送至 `main`，`6b4e4cb` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53114534429)全部通过。图片组完成后，[本机 157 项复验](./stage-5.md#图片组交付复验)通过。图片组三个提交已推送至 `main`，`7bc90d2` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53117165868)全部通过。文档组完成后，[本机 177 项复验](./stage-5.md#阶段-5-整体验收)通过。三个提交推送至 `main` 后，`5c6bac5` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53121814595)全部通过。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查弹层时，构建后运行 `node --test tests/components/overlays.test.ts`，独立安装另跑 `node --test --test-name-pattern="menu|dialog" tests/consumer/controls.test.ts`。展示组使用 `node --test tests/components/display.test.ts`，再用 `node --test --test-name-pattern="card|glass-label|animated-number|notice" tests/consumer/controls.test.ts` 测单装。只复验侧栏时，构建后执行 `node --test tests/components/sidebar.test.ts tests/site.test.ts` 和 `node --test --test-name-pattern=sidebar tests/consumer/controls.test.ts`。嵌套菜单另跑 `pnpm test:release`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
 - 单独检查业务组件时，构建后运行 `node --test tests/components/sites.test.ts tests/components/statistics.test.ts tests/components/images.test.ts tests/components/documents.test.ts`，再运行 `node --test --test-name-pattern="site-shell|mini-site|heatmap|stats|image-|document-|composer" tests/consumer/controls.test.ts` 和 `pnpm test:presets:business`。
@@ -137,19 +137,25 @@ node scripts/trials/baseline.ts "$trials"
 
 Douban 使用同级工作树 `../weimo-douban-one`，本地分支 `migration/one-stage6` 已升级至 `8570ab9`。换机转移 `test-results/stage-6/douban-preview7.bundle`，前置为 `5a68873`。退回上次 One 版本用 `aca3274`，退出整个迁移用 `5a68873`。旧 `douban.bundle` 只到 `aca3274`，不要覆盖新版。见[升级、浏览器对照和备份说明](./stage-6.md#douban-升级到-preview7)。
 
-Biji 使用同级工作树 `../weimo-biji-one`。本地分支 `migration/one-stage6` 的交接点为 `3e6efc1`，代码为 `7341d22`，应用回退点为 `d262f61`。原工作树仍有未提交的 Skyline 私有配置，勿覆盖。`test-results/stage-6/biji.bundle` 从 `c829820` 起包含 4 个本地前置提交和 16 个迁移提交，换机时需单独转移。见[安装记录、双路径复验与恢复步骤](./stage-6-biji.md)。
+Biji 使用同级工作树 `../weimo-biji-one`，本地分支 `migration/one-stage6` 已升级至 `46bb978`。换机转移 `test-results/stage-6/biji-preview7.bundle`，前置为 `c829820`，包含主线未推送的 4 个提交和 17 个迁移提交。退回上次 One 版本用 `3e6efc1`，退出整个迁移用 `d262f61`。旧 `biji.bundle` 只到 `3e6efc1`。原工作树中未提交的 Skyline 私有配置不在备份内，勿覆盖。见[双版本复验与恢复步骤](./stage-6-biji.md#biji-升级到-preview7)。
 
-One 的 `5fe3b4c` 记录 Douban 迁移，`78cbd26` 修复 document-card 的延迟首帧和几何过渡问题并[通过远端验证](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53128834948)。随后 `d0ad7e8`、`e1eaac4`、`3b9173f` 已推送到 One 的 `main`。`09014ea` 的整体验收记录也已推送。新克隆可重建至 `preview.6`，`one-biji.bundle` 仅作历史备份。两个应用的本地迁移分支仍需单独转移。
+One 的 `5fe3b4c` 记录 Douban 迁移，`78cbd26` 修复 document-card 延迟首帧和几何过渡，`d0ad7e8` 至 `3b9173f` 记录 Biji 迁移，`09014ea` 记录整体验收。随后按钮引用修复 `a835ab5` 和 Douban 升级记录 `86e99be` 均已推送。新克隆可直接用 `a835ab5` [重建快照](./stage-6.md#安装与验收)，旧 `one-preview7.bundle` 仅作历史备份。
 
-**恢复顺序**　`preview.7` 的源码 `a835ab5` 和本次交接记录只在本机。另行转移 `test-results/stage-6/one-preview7.bundle`。在包含 `09014ea` 且尚无同名恢复分支的 One 克隆中执行，再按两份应用记录核验并导入各自的备份。在单独工作树复验，保留原主线、试接分支和未提交文件。
+**恢复顺序**　先核对 One 源码和两份应用备份，再按各自的验收记录导入应用仓库。使用独立工作树复验，保留原主线、试接分支和未提交文件。
 
 ```sh
-git show -s --oneline 5c6bac5 d0ad7e8 e1eaac4 3b9173f 09014ea
-git bundle verify test-results/stage-6/one-preview7.bundle
-git fetch test-results/stage-6/one-preview7.bundle refs/heads/main:refs/heads/recovery/one-preview7
-git show -s --oneline a835ab5
+git show -s --oneline 5c6bac5 d0ad7e8 e1eaac4 3b9173f 09014ea a835ab5 86e99be
 git -C ../weimo-douban bundle verify "$PWD/test-results/stage-6/douban-preview7.bundle"
-git -C ../weimo-biji bundle verify "$PWD/test-results/stage-6/biji.bundle"
+git -C ../weimo-biji bundle verify "$PWD/test-results/stage-6/biji-preview7.bundle"
+```
+
+若新克隆还没有 `05101fb` 的 Biji 抽屉回归脚本，另行转移 `test-results/stage-6/one-biji-preview7.bundle`。该增量包从 `86e99be` 起保存脚本与本轮验收文档。只复原组件快照时无需导入。在未创建同名恢复分支的 One 克隆中执行以下命令，保留当前工作树。
+
+```sh
+file="$PWD/test-results/stage-6/one-biji-preview7.bundle"
+git bundle verify "$file"
+git fetch "$file" refs/heads/main:refs/heads/recovery/biji-preview7
+git worktree add ../weimo-ui-one-review recovery/biji-preview7
 ```
 
 两份应用备份都不随 One 克隆下载。Biji 的 `c829820` 是导入前置提交，回退时使用 `d262f61`。应用合并、推送、生产部署和正式发布 Registry 均需另行确认。
