@@ -7,7 +7,7 @@
   --wm-tree-hover: light-dark(rgb(233 231 226 / 90%), rgb(54 54 54 / 60%));
   min-inline-size: 0;
   text-align: start;
-  font-size: 1rem;
+  font-size: var(--wm-tree-font-size, 1rem);
   color: var(--wm-text);
 }
 .tree:focus-visible,
@@ -176,8 +176,8 @@
 .menu {
   box-sizing: border-box;
   min-inline-size: 9rem;
-  max-inline-size: min(22rem, var(--radix-dropdown-menu-content-available-width));
-  max-block-size: var(--radix-dropdown-menu-content-available-height);
+  max-inline-size: min(22rem, var(--radix-dropdown-menu-content-available-width, calc(100vw - 16px)));
+  max-block-size: var(--radix-dropdown-menu-content-available-height, calc(100dvh - 16px));
   overflow: auto;
   padding: 4px;
   border: 1px solid var(--wm-line);

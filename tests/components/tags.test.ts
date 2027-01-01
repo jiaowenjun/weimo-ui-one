@@ -44,6 +44,8 @@ for (const engine of [chromium, webkit]) {
     const page = await browser.newPage({ reducedMotion: 'reduce' })
     await page.goto(origin + '/components/tree/')
     const tree = page.getByRole('group', { name: '标签导航' })
+    await tree.evaluate((el) => el.parentElement!.style.setProperty('--wm-tree-font-size', '15px'))
+    assert.equal(await tree.evaluate((el) => getComputedStyle(el).fontSize), '15px')
     const parent = tree.locator('[data-tag="研究"]')
     await parent.click()
     for (const colorScheme of ['light', 'dark'] as const) {
@@ -59,6 +61,40 @@ for (const engine of [chromium, webkit]) {
       assert.deepEqual(colors, [muted, muted, muted, dark ? 'rgb(71, 71, 71)' : 'rgb(224, 224, 224)'])
     }
   })
+
+  for (const entry of ['tree', 'breadcrumb']) {
+    test(engine.name() + ' · ' + entry + ' 菜单只消费第一次 Esc，宿主能收到下一次', async (t) => {
+      const origin = await serve(t, process.cwd())
+      const browser = await engine.launch()
+      t.after(() => browser.close())
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true })
+      page.setDefaultTimeout(5000)
+      await page.goto(origin + '/components/' + entry + '/')
+      if (entry === 'tree') {
+        const examples = page.locator('#examples')
+        await examples.locator('summary').tap()
+        await examples.getByRole('button', { name: '笔记标签', exact: true }).tap()
+      }
+      const trigger =
+        entry === 'tree'
+          ? page.locator('#examples .sample').getByRole('button', { name: '写作 更多操作' })
+          : page
+              .getByRole('region', { name: '标签路径', exact: true })
+              .getByRole('button', { name: '展开省略的面包屑层级' })
+      await trigger.tap()
+      await page.getByRole('menu').waitFor()
+      await page.evaluate(() => {
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') document.body.dataset.dismissed = 'true'
+        })
+      })
+      await page.keyboard.press('Escape')
+      await trigger.and(page.locator(':focus')).waitFor()
+      assert.equal(await page.locator('body').getAttribute('data-dismissed'), null)
+      await page.keyboard.press('Escape')
+      assert.equal(await page.locator('body').getAttribute('data-dismissed'), 'true')
+    })
+  }
 
   test(engine.name() + ' · 分面筛选、笔记管理、完整路径与标签联动', async (t) => {
     const origin = await serve(t, process.cwd())

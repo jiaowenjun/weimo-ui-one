@@ -127,6 +127,7 @@ export function TagBreadcrumb({
                         className={styles.levels}
                         sideOffset={6}
                         collisionPadding={8}
+                        onEscapeKeyDown={(event) => event.stopPropagation()}
                         align="start"
                       >
                         {hidden.map((level) => (

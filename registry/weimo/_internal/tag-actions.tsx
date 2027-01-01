@@ -24,6 +24,7 @@ export function TagActions({ label, tag, container, onAction, extra }: Props) {
           align="end"
           sideOffset={4}
           collisionPadding={8}
+          onEscapeKeyDown={(event) => event.stopPropagation()}
         >
           {extra.map((action) => (
             <Dropdown.Item key={action.key} onSelect={() => action.onAction(tag)}>
