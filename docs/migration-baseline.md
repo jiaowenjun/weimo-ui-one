@@ -197,3 +197,17 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 | `22b7a55` | `1f2d56404b87d21dcefde79aed8d35e3c6e7bd15d41af794b3006ffe150b9925` | One 12 个入口共 38 份文件、Radix Dialog 1.3.8、Dropdown Menu 2.3.3、Lucide 1.98.0 |
 
 React 和 React DOM 仍为 19.3.1，WDF 仍为 0.1.0。原应用主线、独立试接分支和本地迁移分支分别保存。生产构建回切与恢复均逐字节匹配。实测请求、资源增量、视觉差异和复验命令见[阶段 6 验收记录](./stage-6.md)。
+
+## 阶段 6 Biji Web
+
+应用基准从阶段 3 的 `c829820` 前移至本机已提交的 `d262f61`，保留阶段 3 试接 `cdd3f37`。新增 WDF v1 与测试站专用路径。原锁文件 SHA-256 仍为 `b32174fa20f91a8b5245c14d0c14c23551d9c4e0f0dc5be4b7e16a77d6280de9`。在 `migration/one-stage6` 的 `7341d22`，新值为 `2122d12b2e466879652fe85017f23ea84c2be4af0290f8059aea4860ec432dbd`。应用采用 pnpm 11.9.0，React 与 React DOM 19.3.1、weimo-wdf 0.1.0 保持不变。
+
+| 原有依赖 | 当前调用方和安装入口 |
+| --- | --- |
+| TagTree 0.5.0 | 个人与游客标签树用 tree，路径用 breadcrumb。标签选择器在 Dialog 内保留宿主草稿和输入法逻辑 |
+| Stats 0.2.0 | 统计、日期筛选分别使用 stats 和 heatmap |
+| Core 0.3.0、Base UI React 1.9.0 | button、menu、toolbar、dialog、card。分页、宿主色板及滚动观察由 Biji 维护 |
+| Editor 0.4.2 | document-card、composer。共享创建逻辑协调异步结果和动画，保留 WDF 与引用字段 |
+| Template 0.4.5 | site-shell。保留宿主标题、登录态与系统主题同步 |
+
+直接依赖新增 Radix Dialog 1.3.8、Dropdown Menu 2.3.3 和 Tiptap 3.32.2 的七个包。lucide-react 从 1.63.0 更新至 1.97.0。旧 UI 包、Base UI、过期 peer 处理及安装例外退出 Web 和根锁文件。业务接口在 16 组同路径浏览器对照中保持一致。完整[双构建、体积和回退记录](./stage-6-biji.md)对应本机 One `d0ad7e8`，生产站点未切换。

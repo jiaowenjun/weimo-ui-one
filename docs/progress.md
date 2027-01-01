@@ -2,7 +2,7 @@
 
 2027-01-01 · `main` · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 5](./stage-5.md#阶段-5-整体验收) 的 23 个成品入口已通过本机和远端验收。[阶段 6 Douban Web](./stage-6.md) 已在本地隔离分支完成迁移与回退演练。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**[阶段 5](./stage-5.md#阶段-5-整体验收) 的 23 个成品入口已通过本机和远端验收。阶段 6 的 [Douban Web](./stage-6.md) 和 [Biji Web](./stage-6-biji.md) 已在本地隔离分支完成迁移与回退演练。** One 可独立构建、安装、升级与回退。Douban 和 Biji 主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
@@ -136,4 +136,14 @@ node scripts/trials/baseline.ts "$trials"
 
 Douban 使用同级工作树 `../weimo-douban-one`，本地分支 `migration/one-stage6` 的交接点为 `aca3274`，代码为 `22b7a55`。换机时另行转移这条分支，保留旧版 `5a68873` 及其锁文件。不要用阶段 3 的 `06b9cd7` 覆盖它。见[迁移清单、浏览器对照和 Git 备份恢复](./stage-6.md)。
 
-下一项按[阶段 6](./implementation-plan.md#阶段-6--退出旧实现)核对 Biji 现状。仍需保护本机未提交改动，在独立分支操作。生产发布另行确认。
+Biji 使用同级工作树 `../weimo-biji-one`。本地分支 `migration/one-stage6` 的交接点为 `3e6efc1`，代码为 `7341d22`，应用回退点为 `d262f61`。原工作树仍有未提交的 Skyline 私有配置，勿覆盖。`test-results/stage-6/biji.bundle` 从 `c829820` 起包含 4 个本地前置提交和 16 个迁移提交，换机时需单独转移。见[安装记录、双路径复验与恢复步骤](./stage-6-biji.md)。
+
+One 推送 `5fe3b4c` 后修复了 document-card 的延迟首帧和几何过渡问题，[`78cbd26` 远端五项通过](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53128834948)。Biji 使用的 Registry 源码 `d0ad7e8`、验收脚本 `e1eaac4` 和本轮记录仅在本机。新克隆需要另行转移这些提交才能重建 `0.1.0-preview.5`。应用分支未合并，两款应用和 One 后续推送、生产发布分别确认。
+
+**本次 One 的增量备份**　`test-results/stage-6/one-biji.bundle` 从 `78cbd26` 起保存本地迁移所需的 One 提交。它与应用的 `biji.bundle` 属于不同仓库，都不会随克隆自动下载。在新机器把备份放回 One 的对应位置，确认基准提交存在且尚无同名恢复分支后，可用以下命令检出独立分支，再按上面的安装步骤复验。
+
+```sh
+git bundle verify test-results/stage-6/one-biji.bundle
+git fetch test-results/stage-6/one-biji.bundle refs/heads/main:refs/heads/recovery/biji-stage6
+git switch recovery/biji-stage6
+```
