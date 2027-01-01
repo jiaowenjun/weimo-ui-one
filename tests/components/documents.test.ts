@@ -33,6 +33,37 @@ for (const engine of [chromium, webkit]) {
 }
 
 for (const engine of [chromium, webkit]) {
+  test('读写卡片 · 首帧延迟时先完成定位再进入编辑 · ' + engine.name(), async (t) => {
+    const browser = await engine.launch()
+    t.after(() => browser.close())
+    const page = await browser.newPage({ viewport: { width: 320, height: 780 }, hasTouch: true })
+    page.setDefaultTimeout(8000)
+    await page.goto((await serve(t, process.cwd())) + '/components/document-card/')
+    await page.evaluate(() => {
+      const frame = window.requestAnimationFrame.bind(window)
+      window.requestAnimationFrame = (callback) =>
+        frame((time) => {
+          if (!document.querySelector('[data-phase=opening],[data-phase=prepare]')) return callback(time)
+          // Simulate a busy renderer missing the entire 320ms transition window.
+          performance.mark('delayed-opening')
+          window.setTimeout(() => callback(performance.now()), 450)
+        })
+    })
+    await page.getByRole('button', { name: '切换到编辑模式' }).tap()
+    const dialog = page.locator('[role=dialog][data-phase=edit]')
+    await dialog.waitFor()
+    assert(await page.evaluate(() => performance.getEntriesByName('delayed-opening').length > 0))
+    assert.deepEqual(
+      await dialog.evaluate((el) => {
+        const { top, left, width } = el.getBoundingClientRect()
+        return [top, left, width]
+      }),
+      [12, 12, 296],
+    )
+    await page.keyboard.press('Escape')
+    await page.getByRole('button', { name: '切换到编辑模式' }).and(page.locator(':focus')).waitFor()
+  })
+
   test('读写卡片 · 640px 断点、编辑期间跨宽、工具栏收起与焦点 · ' + engine.name(), async (t) => {
     const browser = await engine.launch()
     t.after(() => browser.close())

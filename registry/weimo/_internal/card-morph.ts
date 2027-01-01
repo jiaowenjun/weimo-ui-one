@@ -95,22 +95,22 @@ export function useCardMorph({
       void shell.getBoundingClientRect()
       const duration = getMorphDuration()
       window.requestAnimationFrame(() => {
-        if (!isCurrentSession(session) || phaseRef.current !== 'opening') {
+        if (!isCurrentSession(session) || phaseRef.current !== 'opening' || !shell.isConnected) {
           return
         }
         if (duration > 0) {
           shell.classList.add(animatingClass)
         }
         applyRect(shell, getDialogRect())
+        // A delayed first frame must not let the timer settle the folded geometry.
+        window.setTimeout(() => {
+          if (!isCurrentSession(session) || phaseRef.current !== 'opening' || !shell.isConnected) {
+            return
+          }
+          shell.classList.remove(animatingClass)
+          onArrive()
+        }, duration + MORPH_PAD)
       })
-      window.setTimeout(() => {
-        if (!isCurrentSession(session) || phaseRef.current !== 'opening' || !shell.isConnected) {
-          return
-        }
-
-        shell.classList.remove(animatingClass)
-        onArrive()
-      }, duration + MORPH_PAD)
     },
     [animatingClass, isCurrentSession, phaseRef, shellRef],
   )
