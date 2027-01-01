@@ -27,3 +27,4 @@
 | [`sidebar`](../site/SidebarPage.tsx) | `Sidebar` | 3 / 0 | 1 | 核对 700px 断点、受控关闭、嵌套弹层与焦点恢复。 |
 | [`site-shell`](../site/SitePage.tsx) | `SiteShell` | 13 / 1 | 1 | 核对导航接管、标题恢复、局部主题和抽屉断点，修正视口提示及窄屏过渡溢出。 |
 | [`mini-site`](../site/SitePage.tsx) | `MiniSite` | 8 / 1 | 1 | 核对无侧栏单页、可选标题区、主题与文档标题。 |
+| [`heatmap`](../site/HeatmapPage.tsx) | `Heatmap` | 4 / 0 | 1 | 核对本地日期、跨周边界、计数归一与受控选中。 |
