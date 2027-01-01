@@ -21,7 +21,8 @@
     "test:consumer": "node --test tests/consumer/*.test.ts",
     "test:presets": "node tests/consumer/install.test.ts --presets && node tests/consumer/tags.test.ts --presets",
     "test": "pnpm build && pnpm check:registry && pnpm test:registry && pnpm test:site && pnpm test:consumer",
-    "check": "pnpm format:check && pnpm test && pnpm test:presets && pnpm test:migration"
+    "check:delivery": "pnpm format:check && pnpm test && pnpm test:presets",
+    "check": "pnpm check:delivery && pnpm test:migration"
   },
   "devDependencies": {
     "@radix-ui/react-dropdown-menu": "2.3.3",
