@@ -624,3 +624,25 @@ h2 {
     transition: none;
   }
 }
+
+.image-examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.image-detail {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.image-detail figure[data-display-mode] {
+  height: min(54vh, 420px);
+  border: 1px solid light-dark(#e6e6e6, #333);
+  border-radius: 16px;
+  background: color-mix(in srgb, light-dark(hsl(40 10% 93%), hsl(0 0% 17%)) 70%, transparent);
+}
+@media (max-width: 660px) {
+  .image-examples {
+    grid-template-columns: 1fr;
+  }
+}

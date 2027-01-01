@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap` 和 `stats`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats` 和 `image-viewer`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -161,6 +161,14 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/stats.json
 - [Stats](./site/examples/stats.tsx) 接收 `{ key, value, label, format }` 数组。数字更新时滚动，缺失值显示为「—」。无需另装滚动数字。
 
 示例里的相对引用按实际安装目录替换，例如 `import { Stats } from "@/components/weimo/stats"`。查看[实装范围和原版对照](./docs/stage-5.md)。
+
+## 安装图片组件
+
+```sh
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-viewer.json
+```
+
+[ImageViewer](./site/examples/image-viewer.tsx) 输入 `src` 和 `alt`，双击或按 Enter 查看原图。提供 `imageWidth`、`imageHeight` 可提前留出位置。使用 `displayMode` 和 `onDisplayModeChange` 在页面内切换三种模式。错误时可原地址重试，也可通过 `onRetry` 更新图片地址。
 
 ## 本地预览与验收
 

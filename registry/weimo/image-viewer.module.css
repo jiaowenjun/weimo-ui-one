@@ -1,0 +1,120 @@
+.view {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  min-width: 0;
+  place-items: center;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid light-dark(#e6e6e6, #333);
+  border-radius: 16px;
+  background: color-mix(in srgb, light-dark(hsl(40 10% 93%), hsl(0 0% 17%)) 70%, transparent);
+}
+.view:focus-visible {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.view[data-object-fit='cover'] .image {
+  object-fit: cover;
+}
+.view[data-display-mode] {
+  display: block;
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: 12px;
+  overflow: auto;
+  cursor: grab;
+  touch-action: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.view[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+.view[data-display-mode] .image {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin-inline: auto;
+  object-fit: initial;
+  user-select: none;
+}
+.view[data-display-mode='fit-width'] .image {
+  width: 100%;
+  max-width: 100%;
+}
+.view[data-display-mode='fit-height'] {
+  height: min(78vh, 760px);
+}
+.view[data-display-mode='fit-height'] .image {
+  height: 100%;
+  max-height: 100%;
+}
+.dialog.dialog {
+  width: min(96vw, 1120px);
+}
+.hidden.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The image scrolls beneath the floating toolbar, like ImageView. */
+.dialog > :has(> .detail) {
+  padding: 0;
+  scroll-padding: 0;
+}
+.hidden + div {
+  grid-column: 3;
+}
+.detail.detail {
+  width: 100%;
+  max-height: min(758px, calc(100dvh - 50px));
+}
+@media (max-width: 640px) {
+  .detail.detail {
+    max-height: min(718px, calc(100dvh - 26px));
+  }
+}
+.trigger.trigger svg {
+  width: 16px;
+  height: 16px;
+}
+.inline {
+  display: grid;
+  min-width: 0;
+  width: 100%;
+  gap: 12px;
+}
+.bar {
+  display: flex;
+  justify-content: flex-end;
+}
+.note {
+  box-sizing: border-box;
+  display: grid;
+  max-width: 18rem;
+  gap: 8px;
+  justify-items: center;
+  padding: 16px;
+  color: light-dark(hsl(0 0% 28%), hsl(0 0% 64%));
+  font:
+    400 13px/1.45 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

@@ -26,6 +26,7 @@ test('正式清单只允许成品，不暴露测试条目或私有入口', () =>
         'site-navigation',
         'heat-color',
         'heatmap-cell',
+        'image-mode-menu',
         'tree-state',
         'tag-actions',
         'theme',
@@ -287,4 +288,26 @@ test('统计组只组合完整滚动数字，不含热力图或额外依赖', ()
       'registry/weimo/stats.module.css',
     ].sort(),
   )
+})
+
+test('图片查看组合对话框、菜单与磨砂按钮，只公开成品和展示模式类型', () => {
+  const items = readRegistry(process.cwd()).items
+  const viewer = items.find(({ name }) => name === 'image-viewer')!
+  const files = new Set(
+    items
+      .filter((item) => ['dialog', 'menu', 'button'].includes(item.name))
+      .flatMap((item) => item.files!.map((file) => file.path)),
+  )
+  assert.deepEqual(
+    viewer.files!.map((file) => file.path).sort(),
+    [...files, 'registry/weimo/image-viewer.tsx', 'registry/weimo/image-viewer.module.css'].sort(),
+  )
+  const source = new Project({ skipAddingFilesFromTsConfig: true }).addSourceFileAtPath(
+    'registry/weimo/image-viewer.tsx',
+  )
+  assert.deepEqual([...source.getExportedDeclarations().keys()].sort(), [
+    'ImageViewer',
+    'ImageViewerMode',
+    'ImageViewerProps',
+  ])
 })

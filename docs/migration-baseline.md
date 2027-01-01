@@ -172,3 +172,9 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 - 布局以同一组导航、文案、按钮、卡片和输入框分别挂载旧版和 One。统一宿主字体、输入提示色和背景。固定高度 760px，检查宽度 1100、701、700、699、390 和 320px。390px 时再比较打开的抽屉。单页排版分别量取标题、顶栏按钮、双列与单列卡片位置。
 - 统计用宽 290px 的相同容器，视口 390 × 760px。热力图时间固定在上海 2024-03-01，前一天 4 条，另测无记录和今天。统计组从 128、12345、36 更新到 208、31688、89，第二项按万字保留一位小数。单独用浏览器时钟验证 400ms 中间值、重排、反向更新和动画结束。
 - 测试以真实旧站构建为对照，One 自身的 CI 仅使用仓库内样例和行为断言。截图按浏览器和明暗模式成对比较，临时工程和图像未加入交付。阶段 3 的应用工作树仍使用当时的试接方案。
+
+## 图片组件对照
+
+基准为 `weimo-ui` 的 `4ddb134` 中 `packages/weimo-ui-image`。使用 `pnpm --filter "weimo-ui-image-site..." install --frozen-lockfile`，按依赖顺序构建 Core、Template、Image 及 Image 的 site。检查 `image-view`、`image-uploader` 和 `canvas-transparency`。旧版未直接提供上传协议，文件提交函数和存储仍归应用决定。
+
+示例图 [image-view.png](../site/assets/image-view.png) 取自原版 Image 文档站的 640 × 480 内嵌 PNG。浏览器比较固定高度 730px，居中容器最大宽度 520px，水平内边距 16px。检查缩略图、详情适应宽度和 100% 原图，另用 800 × 600 可控样例检查平移、终止和尺寸。详见[图片组件验收](./stage-5.md#图片组件)。

@@ -116,6 +116,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
         'site-navigation',
         'heat-color',
         'heatmap-cell',
+        'image-mode-menu',
         'retired',
         'slider-probe',
       ]) {
@@ -164,6 +165,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     }
     put(host, 'src/save.tsx', sample('save'))
     const controls = [
+      'image-viewer',
       'stats',
       'heatmap',
       'sidebar',
@@ -282,6 +284,13 @@ function NestedDrawer(){
       await page.getByRole('button', { name: '展开元信息' }).click()
       await page.getByText('更新于今天 14:06').waitFor()
     }
+    if (controls.includes('image-viewer')) {
+      await page.getByRole('img', { name: '示例文档' }).dblclick()
+      const viewer = page.getByRole('dialog', { name: '示例文档' })
+      await viewer.waitFor()
+      await viewer.getByRole('button', { name: '关闭对话框' }).click()
+      await viewer.waitFor({ state: 'detached' })
+    }
     if (controls.includes('stats')) {
       const stats = page.getByRole('group', { name: '笔记统计' })
       await stats.getByText('1.2', { exact: true }).waitFor()
@@ -391,6 +400,7 @@ function NestedDrawer(){
       'site-navigation',
       'heat-color',
       'heatmap-cell',
+      'image-mode-menu',
       'tag-actions',
       'tree-state',
       'theme',

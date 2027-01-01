@@ -24,6 +24,7 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
     'site-navigation',
     'heat-color',
     'heatmap-cell',
+    'image-mode-menu',
     'tree-state',
     'tag-actions',
     'delivery-probe',

@@ -536,6 +536,69 @@
           "target": "@components/weimo/animated-number.module.css"
         }
       ]
+    },
+    {
+      "name": "image-viewer",
+      "type": "registry:component",
+      "title": "图片查看",
+      "description": "缩略图、双击查看原图，支持三种展示模式、拖动平移与失败重试。",
+      "dependencies": [
+        "lucide-react@1.97.0",
+        "@radix-ui/react-dialog@1.3.8",
+        "@radix-ui/react-dropdown-menu@2.3.3"
+      ],
+      "files": [
+        {
+          "path": "registry/weimo/image-viewer.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/image-viewer.tsx"
+        },
+        {
+          "path": "registry/weimo/image-viewer.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/image-viewer.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        },
+        {
+          "path": "registry/weimo/button.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/button.tsx"
+        },
+        {
+          "path": "registry/weimo/button.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/button.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/glass.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/glass.ts"
+        },
+        {
+          "path": "registry/weimo/dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/dialog.tsx"
+        },
+        {
+          "path": "registry/weimo/dialog.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/dialog.module.css"
+        },
+        {
+          "path": "registry/weimo/menu.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/menu.tsx"
+        },
+        {
+          "path": "registry/weimo/menu.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/menu.module.css"
+        }
+      ]
     }
   ]
 }

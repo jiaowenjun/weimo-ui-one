@@ -7,6 +7,7 @@ import { serve } from '../browser.ts'
 import { checkMiniSite } from '../components/mini-site.checks.ts'
 import { checkHeatmap } from '../components/heatmap.checks.ts'
 import { checkStats } from '../components/stats.checks.ts'
+import { checkImageViewer } from '../components/image-viewer.checks.ts'
 import { checkSiteShell } from '../components/site-shell.checks.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
@@ -44,12 +45,14 @@ const checks = {
   card: checkCard,
 }
 const business = {
+  'image-viewer': checkImageViewer,
   stats: checkStats,
   heatmap: checkHeatmap,
   'mini-site': checkMiniSite,
   'site-shell': checkSiteShell,
 }
 const fileCounts: Record<string, number> = {
+  'image-viewer': 10,
   stats: 5,
   heatmap: 4,
   'mini-site': 8,
@@ -57,11 +60,16 @@ const fileCounts: Record<string, number> = {
   notice: 5,
   'site-shell': 13,
 }
-const packages: Record<string, [string, string]> = {
-  'mini-site': ['lucide-react', '1.97.0'],
-  'site-shell': ['lucide-react', '1.97.0'],
-  menu: ['@radix-ui/react-dropdown-menu', '2.3.3'],
-  dialog: ['@radix-ui/react-dialog', '1.3.8'],
+const icons = { 'lucide-react': '1.97.0' }
+const menu = { '@radix-ui/react-dropdown-menu': '2.3.3' }
+const dialog = { '@radix-ui/react-dialog': '1.3.8' }
+const viewerPackages = { ...icons, ...menu, ...dialog }
+const packages: Record<string, Record<string, string>> = {
+  'mini-site': icons,
+  'site-shell': icons,
+  menu,
+  dialog,
+  'image-viewer': viewerPackages,
 }
 for (const profile of profiles) {
   const selected =
@@ -93,15 +101,19 @@ for (const profile of profiles) {
       assert.deepEqual(packageSnapshot(host), installed)
       const dependencySpec = packages[name]
       if (dependencySpec) {
-        const [dependency, version] = dependencySpec
         const current = dependencies(host)
-        assert(current[dependency])
-        assert.deepEqual(current, { ...original, [dependency]: current[dependency] })
-        assert.equal(
-          JSON.parse(readFileSync(join(host, 'node_modules', dependency, 'package.json'), 'utf8'))
-            .version,
-          version,
-        )
+        const expected = { ...original }
+        for (const [dependency, version] of Object.entries(dependencySpec)) {
+          const pinned = current[dependency]
+          assert(pinned)
+          expected[dependency] = pinned
+          assert.equal(
+            JSON.parse(readFileSync(join(host, 'node_modules', dependency, 'package.json'), 'utf8'))
+              .version,
+            version,
+          )
+        }
+        assert.deepEqual(current, expected)
       } else {
         assert.deepEqual(dependencies(host), original)
         assert.deepEqual(installed, locks)
