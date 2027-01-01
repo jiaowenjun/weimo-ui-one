@@ -170,6 +170,7 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
       const business = [
         'site-shell',
         'document-view',
+        'document-card',
         'image-cutout',
         'image-uploader',
         'image-viewer',

@@ -120,6 +120,14 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
         'image-file',
         'image-pixels',
         'cutout-cache',
+        'rich-editor',
+        'document-editor',
+        'document-extensions',
+        'editor-session',
+        'card-shell',
+        'card-morph',
+        'dialog-viewport',
+        'viewport-focus',
         'retired',
         'slider-probe',
       ]) {
@@ -169,6 +177,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     put(host, 'src/save.tsx', sample('save'))
     const controls = [
       'document-view',
+      'document-card',
       'image-cutout',
       'image-uploader',
       'image-viewer',
@@ -289,6 +298,16 @@ function NestedDrawer(){
     if (controls.includes('card')) {
       await page.getByRole('button', { name: '展开元信息' }).click()
       await page.getByText('更新于今天 14:06').waitFor()
+    }
+    if (controls.includes('document-card')) {
+      const card = page.locator('[data-phase]').filter({ hasText: '阅读札记' }).first()
+      await card.getByRole('button', { name: '切换到编辑模式' }).click()
+      const body = card.getByRole('textbox', { name: '文档正文' })
+      await body.waitFor()
+      await body.fill('演练保留的正文')
+      await card.getByRole('button', { name: '保存编辑' }).click()
+      await card.getByRole('button', { name: '切换到编辑模式' }).waitFor()
+      await card.getByText('演练保留的正文').waitFor()
     }
     if (controls.includes('document-view')) {
       await page.locator('[aria-label="文档阅读示例"] strong').filter({ hasText: '粗体' }).waitFor()
@@ -425,6 +444,14 @@ function NestedDrawer(){
       'image-file',
       'image-pixels',
       'cutout-cache',
+      'rich-editor',
+      'document-editor',
+      'document-extensions',
+      'editor-session',
+      'card-shell',
+      'card-morph',
+      'dialog-viewport',
+      'viewport-focus',
       'tag-actions',
       'tree-state',
       'theme',

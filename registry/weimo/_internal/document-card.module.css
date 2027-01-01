@@ -1,0 +1,381 @@
+.root {
+  font:
+    16px/1.55 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  --wdf-card-morph-duration: 320ms;
+
+  position: relative;
+
+  width: auto;
+  min-width: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  overflow: hidden;
+
+  margin: 0;
+  padding: 0;
+  border: 1px solid light-dark(transparent, #333);
+  border-radius: 16px;
+  outline: none;
+  background: light-dark(#fff, #1f1f1f);
+  box-shadow:
+    0 1px 2px light-dark(rgb(0 0 0 / 0.04), transparent),
+    0 2px 8px light-dark(rgb(0 0 0 / 0.06), transparent);
+}
+
+.animating {
+  transition:
+    top var(--wdf-card-morph-duration) ease-in-out,
+    left var(--wdf-card-morph-duration) ease-in-out,
+    width var(--wdf-card-morph-duration) ease-in-out,
+    height var(--wdf-card-morph-duration) ease-in-out;
+  will-change: top, left, width, height;
+}
+
+@media (max-width: 640px) {
+  .animating[data-edit-style='dialog'][data-phase='edit'] {
+    transition-property: width, height;
+    will-change: width, height;
+  }
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: calc(13px + 13px * 1.2);
+  padding: 13px 13px 0 13px;
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  color: light-dark(#171717, #fafafa);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actionSlot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.actionSlot:empty {
+  display: none;
+}
+
+.error {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 6px 13px;
+  background: light-dark(hsl(40 10% 93%), hsl(0 0% 17%));
+  color: light-dark(#171717, #fafafa);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.body {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bottomBar {
+  flex: none;
+  padding: 0 13px 13px;
+}
+
+.bottomBar:empty {
+  display: none;
+}
+
+.render {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 1em 13px 13px;
+}
+
+.card[data-phase='view'] .render {
+  position: static;
+  inset: auto;
+}
+
+.editorLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1em 13px 13px;
+  overflow: hidden;
+  background: light-dark(#fff, #1f1f1f);
+  visibility: hidden;
+}
+
+.card[data-phase='opening'] .editorLayer,
+.card[data-phase='edit'] .editorLayer,
+.card[data-phase='closing'] .editorLayer {
+  visibility: visible;
+}
+
+.editorLayer .editor {
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+}
+
+.card[data-phase='opening'] .viewport,
+.card[data-phase='closing'] .viewport {
+  overflow: visible;
+}
+
+.toolbar {
+  display: flex;
+  box-sizing: border-box;
+  height: 0;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  padding: 0 13px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    height var(--wdf-card-morph-duration) ease-in-out,
+    padding-block var(--wdf-card-morph-duration) ease-in-out,
+    opacity var(--wdf-card-morph-duration) ease-in-out,
+    transform var(--wdf-card-morph-duration) ease-in-out;
+}
+
+.card[data-phase='opening'] .toolbar,
+.card[data-phase='edit'] .toolbar {
+  height: 48px;
+  padding-block: 6px max(6px, env(safe-area-inset-bottom));
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card[data-phase='edit'] .toolbar {
+  overflow: visible;
+}
+
+.toolbarGroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: none;
+  padding: 0;
+  z-index: 100;
+  background: hsl(214.3 33.3% 4.1% / 0.32);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.backdrop[data-visible='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.card[data-edit-style='inline'][data-phase='prepare'] .render {
+  position: static;
+  inset: auto;
+}
+.card[data-edit-style='inline'][data-phase='edit'] .render,
+.card[data-edit-style='inline'][data-phase='closing'] .render {
+  display: none;
+}
+
+.card[data-edit-style='inline'][data-phase='edit'] .editorLayer,
+.card[data-edit-style='inline'][data-phase='closing'] .editorLayer {
+  position: static;
+  inset: auto;
+}
+
+.card[data-edit-style='inline'] .toolbar {
+  opacity: 1;
+  transform: none;
+  height: 0;
+  padding-block: 0;
+  transition: none;
+}
+
+.card[data-edit-style='inline'][data-phase='edit'] .toolbar {
+  transition:
+    height 200ms ease,
+    padding-block 200ms ease;
+}
+
+.card[data-edit-style='inline'][data-toolbar-open='true'] .toolbar {
+  height: 48px;
+  padding-block: 6px max(6px, env(safe-area-inset-bottom));
+}
+
+.card[data-edit-style='inline'][data-inline-exit-stage='ready'],
+.card[data-edit-style='inline'][data-inline-exit-stage='fading'] {
+  transition: none;
+}
+
+.card[data-edit-style='inline'][data-inline-exit-stage='running'] {
+  transition: height 200ms ease;
+}
+
+.card[data-edit-style='inline'][data-inline-exit-stage='running'] .toolbar {
+  height: 0;
+  padding-block: 0;
+  transition:
+    height 200ms ease,
+    padding-block 200ms ease;
+}
+
+.card[data-edit-style='inline'][data-inline-exit-stage='ready'] .toolbarGroup {
+  opacity: 1;
+  transition: none;
+}
+
+.card[data-edit-style='inline'][data-inline-exit-stage='fading'] .toolbarGroup,
+.card[data-edit-style='inline'][data-inline-exit-stage='running'] .toolbarGroup {
+  opacity: 0;
+  transition: opacity 60ms ease-out;
+}
+
+.card[data-edit-style='inline'] .viewport {
+  padding-block-end: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-edit-style='inline'][data-phase='edit'] .toolbar,
+  .card[data-edit-style='inline'][data-inline-exit-stage='running'],
+  .card[data-edit-style='inline'][data-inline-exit-stage='running'] .toolbar,
+  .card[data-edit-style='inline'][data-inline-exit-stage='fading'] .toolbarGroup,
+  .card[data-edit-style='inline'][data-inline-exit-stage='running'] .toolbarGroup {
+    transition: none;
+  }
+}
+
+.editor {
+  position: relative;
+  display: flex;
+
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  container-name: weimo-markdown-content;
+  container-type: inline-size;
+  color: light-dark(#171717, #fafafa);
+}
+
+.editor[data-disabled='true'] {
+  color: light-dark(#474747, #a3a3a3);
+}
+
+.viewport {
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block-end: 14px;
+  padding-inline: 0;
+  padding-block-start: 0;
+}
+
+.content {
+  caret-color: var(--wm-key);
+  letter-spacing: 0;
+  outline: none;
+}
+
+.content:focus {
+  outline: none;
+}
+
+.content ::selection {
+  background: light-dark(rgb(38 38 38/0.2), rgb(245 245 245/0.2));
+}
+
+.content p:global(.is-editor-empty):first-child::before {
+  float: left;
+  height: 0;
+  color: light-dark(#bdbdbd, #595959);
+  content: attr(data-placeholder);
+  pointer-events: none;
+}
+
+.content :global(.ProseMirror-selectednode) {
+  border-radius: 8px;
+  outline: 2px solid var(--wm-focus);
+}
+
+.skeleton {
+  min-height: 120px;
+  border-radius: 8px;
+  background: light-dark(hsl(40 10% 93%), hsl(0 0% 17%));
+}
+
+.render,
+.editorLayer,
+.viewport,
+.content {
+  box-sizing: border-box;
+}
+.card {
+  color: light-dark(#171717, #fafafa);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.animating,
+  .backdrop,
+  .card .toolbar,
+  .card .toolbarGroup {
+    transition: none !important;
+  }
+}
+
+/* Core's modal icon buttons inherit the top layer's system foreground. */
+.card:popover-open :is(.actions, .toolbarGroup) > button:enabled:not([aria-pressed='true']) {
+  color: CanvasText;
+}

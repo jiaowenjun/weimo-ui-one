@@ -30,6 +30,14 @@ test('正式清单只允许成品，不暴露测试条目或私有入口', () =>
         'image-file',
         'image-pixels',
         'cutout-cache',
+        'rich-editor',
+        'document-editor',
+        'document-extensions',
+        'editor-session',
+        'card-shell',
+        'card-morph',
+        'dialog-viewport',
+        'viewport-focus',
         'tree-state',
         'tag-actions',
         'theme',
@@ -359,4 +367,19 @@ test('只读文档只含格式库、排版和主题，不附带编辑器', () =>
     'registry/weimo/_internal/theme.css',
     'registry/weimo/document-view.tsx',
   ])
+})
+
+test('读写卡片完整组合阅读与按钮，编辑会话只作内部实现', () => {
+  const items = readRegistry(process.cwd()).items
+  const card = items.find((item) => item.name === 'document-card')!
+  const paths = card.files!.map((f) => f.path)
+  for (const part of items.filter((item) => ['document-view', 'button'].includes(item.name))) {
+    for (const file of part.files!) assert(paths.includes(file.path))
+  }
+  const file = new Project({ skipAddingFilesFromTsConfig: true }).addSourceFileAtPath(
+    'registry/weimo/document-card.tsx',
+  )
+  assert(
+    ![...file.getExportedDeclarations().keys()].some((x) => /RichEditor|Bridge|JSONContent/.test(x)),
+  )
 })

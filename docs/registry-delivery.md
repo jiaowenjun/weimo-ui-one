@@ -82,6 +82,7 @@ npx shadcn add @weimo/button --dry-run
 | `image-uploader` | 完整的 image-viewer、上传器、样式和文件处理逻辑，共 13 份 | 与 `image-viewer` 相同 |
 | `image-cutout` | 去底色组件、样式、处理算法、缓存和主题，共 5 份 | 无 |
 | `document-view` | 只读渲染、私有排版与主题，共 3 份 | `weimo-wdf@0.1.0` |
+| `document-card` | 完整只读入口、按钮、编辑会话、变形与视口逻辑，共 15 份 | WDF、Tiptap 和图标 |
 | 四个展示组件合装 | 四个入口、四个 CSS Module、共享主题、私有底图采样和磨砂材质，共 11 份 | 无 |
 | `button` 与 `tree` 合装 | 两个入口、两个 CSS Module、两个树私有文件、一份磨砂采样、一份共享主题，共 8 份 | 同单装 `tree` |
 

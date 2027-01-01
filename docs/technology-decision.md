@@ -162,3 +162,7 @@ Biji 的 WebKit 首轮记录里入口被额外预载一次。确认 HTML 已加�
 ## 业务组件的依赖边界
 
 两个页面入口只新增经实装核对的 `lucide-react@1.97.0`，沿用 One 现有按钮，不要求安装路由库或旧版 Template。日期热力图用本地年月日确定今天，再对日期键执行 UTC 日历运算，避开夏令时。原生手动 popover 让提示可越过滚动容器，数据与可访问名称由各个日期按钮持有。具体差异见[阶段 5 记录](./stage-5.md)。
+
+### 阶段 5 文档读写实测
+
+只读入口使用 `weimo-wdf@0.1.0` 校验并渲染。写入沿用原 Editor 锁定的 Tiptap 3.32.2，直接使用 core、pm、react、starter-kit、extension-blockquote、extension-list 和 extension-placeholder。按 WDF 的可表达范围限制节点和标记，引用仅含段落，列表项只有一个段落。用真实 ProseMirror schema 检查格式往返，另以浏览器验证输入、撤销和保存失败。宿主的编辑依赖及体积增量见[验收记录](./stage-5.md#文档组件)。

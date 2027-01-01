@@ -310,3 +310,7 @@ export function Library() {
 ### 文档读写边界
 
 `document-view` 使用独立的 WDF 格式库校验和规范化 JSON，按允许的节点直接生成 React 内容。入口不导入编辑器。只读与编辑共享私有排版 CSS Module，诊断以数据路径和代码为准。应用负责加载和替换文档对象。
+
+`document-card` 组合完整的阅读入口和按钮。窄屏使用原生顶层的同一张卡片，通过 `card-morph` 计算展开和收起矩形，`viewport-focus` 处理软键盘视口、滚动锁及焦点。宽屏用原位占位和工具栏过渡。进入会话时固定展示方式，外部内容更新只更新阅读层。
+
+`editor-session` 在进入编辑时把规范 WDF 转成 Tiptap 文档，编辑期间保留选择和撤销栈，提交时才转换回 WDF。对外用 `readOnly` 和异步 `save` 表达权限及保存，不再向应用暴露编辑器内部 Context。与旧版一致，`onSave` 单独使用时只是快捷键通知。请求失败保留编辑器，切换记录时应用应以记录 ID 设置 React 的 `key`，卸载会中止旧请求。

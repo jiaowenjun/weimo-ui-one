@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout` 和 `document-view`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout`、`document-view` 和 `document-card`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -180,9 +180,12 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-cutout.json
 
 ```sh
 npx shadcn@4.24.1 add http://127.0.0.1:4173/r/document-view.json
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/document-card.json
 ```
 
 [DocumentView](./site/examples/document-view.tsx) 用 `content` 接收 WDF 文档。只读场景仅安装此项，格式无效时通过 `onInvalidDocument` 获取诊断。
+
+[DocumentCard](./site/examples/document-card.tsx) 用 `defaultValue` 提供初始内容，或用 `value` 和 `onChange` 管理已确认文档。需要持久化时，传入返回 Promise 的 `save(document, signal)`。点击对勾或按 Cmd/Ctrl+S 后，组件等保存成功再调用 `onChange` 并收起。拒绝时保留编辑器与草稿。未传 `save` 时，对勾直接确认，快捷键只触发原有的 `onSave` 通知。Esc 放弃本次编辑。
 
 ## 本地预览与验收
 

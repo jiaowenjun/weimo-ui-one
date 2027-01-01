@@ -736,6 +736,100 @@
           "target": "@components/weimo/_internal/document.module.css"
         }
       ]
+    },
+    {
+      "name": "document-card",
+      "type": "registry:component",
+      "title": "读写卡片",
+      "description": "在卡片中阅读、编辑与保存 WDF，窄屏展开，失败后可继续编辑。",
+      "dependencies": [
+        "@tiptap/core@3.32.2",
+        "@tiptap/extension-blockquote@3.32.2",
+        "@tiptap/extension-list@3.32.2",
+        "@tiptap/extension-placeholder@3.32.2",
+        "@tiptap/pm@3.32.2",
+        "@tiptap/react@3.32.2",
+        "@tiptap/starter-kit@3.32.2",
+        "lucide-react@1.97.0",
+        "weimo-wdf@0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/weimo/document-view.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/document-view.tsx"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        },
+        {
+          "path": "registry/weimo/_internal/document.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/document.module.css"
+        },
+        {
+          "path": "registry/weimo/button.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/button.tsx"
+        },
+        {
+          "path": "registry/weimo/button.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/button.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/glass.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/glass.ts"
+        },
+        {
+          "path": "registry/weimo/document-card.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/document-card.tsx"
+        },
+        {
+          "path": "registry/weimo/_internal/document-card.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/document-card.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/document-editor.tsx",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/document-editor.tsx"
+        },
+        {
+          "path": "registry/weimo/_internal/document-extensions.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/document-extensions.ts"
+        },
+        {
+          "path": "registry/weimo/_internal/editor-session.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/editor-session.ts"
+        },
+        {
+          "path": "registry/weimo/_internal/card-shell.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/card-shell.ts"
+        },
+        {
+          "path": "registry/weimo/_internal/card-morph.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/card-morph.ts"
+        },
+        {
+          "path": "registry/weimo/_internal/viewport-focus.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/viewport-focus.ts"
+        },
+        {
+          "path": "registry/weimo/_internal/dialog-viewport.ts",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/dialog-viewport.ts"
+        }
+      ]
     }
   ]
 }
