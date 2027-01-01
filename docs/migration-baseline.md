@@ -2,6 +2,14 @@
 
 2027-01-01　[计划](./implementation-plan.md) · [来源和摘要](../tests/migration/golden/versions.json) · [旧版观察值](../tests/migration/golden/observed.json) · [对照截图](../tests/migration/golden/)
 
+## 阶段 7.2 的有意差异
+
+[使用环境复验](./stage-7-environments.md)保留 Core 卡片的 16px 分区间距、原菜单退场动画和 TagTree 中性选中底色。以下差异在 `preview.7` 之后出现，旧截图和事件基准继续保留。
+
+- `card` 折叠箭头和 `heatmap` 月份、`stats` 数据标签提高对比度。原版统计信息沿用占位符颜色，未达到普通文字的对比度要求。文档预览小字和菜单图标的颜色随站点修正。
+- `menu` 在动画仍进行时也能连续逐层 Esc 退出。共享源码还随 `image-viewer` 和 `image-uploader` 安装。升级时合并同一份 `weimo/menu.tsx`，检查宿主自定义菜单和回焦。
+- 对两份应用归档分别核对。共 6 个 JSON 变化，去重后是上述 3 个样式文件和 1 个菜单文件。索引、另外 17 个条目、目标路径和直接依赖声明不变。两款应用继续使用原归档。
+
 ## 快照与来源
 
 本次分别保存了工作区 Core 0.4.0、TagTree 0.5.3 的源码、构建、测试、许可与锁文件，原文档站和三个应用已有的静态产物，以及四份按应用锁文件 SHA-512 核验的 npm 包。快照位于工作区的 `.backups/weimo-ui-one/20270101-migration-yjfZYbjq/`，不作为工程输入。One 内仅保留公开版本、相对导入路径、文件摘要、合成用例、滑块截图与观察结果。
