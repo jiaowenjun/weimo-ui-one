@@ -32,3 +32,4 @@
 | [`image-viewer`](../site/ImageViewerPage.tsx) | `ImageViewer` | 10 / 3 | 1 | 区分缩略图预览、内嵌受控模式与拖动开关，核对失败重试。 |
 | [`image-uploader`](../site/ImageUploaderPage.tsx) | `ImageUploader` | 13 / 3 | 1 | 核对受控文件、外部操作、取消信号、失败重试与本地模拟。 |
 | [`image-cutout`](../site/ImageCutoutPage.tsx) | `ImageCutout` | 5 / 0 | 1 | 核对跨域要求、容差和羽化边界、状态回调与临时资源。 |
+| [`document-view`](../site/DocumentViewPage.tsx) | `DocumentView` | 3 / 1 | 1 | 核对 WDF 只读边界、有效节点和无效文档诊断。 |

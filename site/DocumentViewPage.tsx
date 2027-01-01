@@ -1,3 +1,5 @@
+import type { DocumentViewProps } from '../registry/weimo/document-view'
+import { Api } from './Api'
 import { Examples } from './Examples'
 import Example from './examples/document-view'
 import source from './examples/document-view.tsx?raw'
@@ -17,6 +19,21 @@ export default function DocumentViewPage() {
           返回问题代码和字段路径。
         </p>
       </Examples>
+      <Api<DocumentViewProps>
+        name="DocumentView"
+        types={['DocumentViewProps', 'Diagnostic', 'WdfDocument']}
+        rows={[
+          [
+            ['content'],
+            '必填 WdfDocument。按文档对象校验并渲染段落、标题、引用、列表、粗体与换行。更新时传新对象，无需为只读场景安装编辑器。',
+          ],
+          [['onInvalidDocument'], '校验失败时收到 Diagnostic 数组，页面显示首条错误的代码与位置。'],
+          [
+            ['className', 'ref'],
+            '外层 div 可接收原生属性和引用。正文完全来自 content，不能另传 children 或 dangerouslySetInnerHTML。',
+          ],
+        ]}
+      />
     </>
   )
 }
