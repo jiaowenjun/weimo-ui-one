@@ -2,5 +2,29 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "weimo",
   "homepage": "https://example.invalid",
-  "items": []
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "按钮",
+      "description": "用文字、图标或可移除的胶囊按钮触发操作。",
+      "files": [
+        {
+          "path": "registry/weimo/button.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/button.tsx"
+        },
+        {
+          "path": "registry/weimo/button.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/button.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
+    }
+  ]
 }

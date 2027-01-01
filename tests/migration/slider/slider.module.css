@@ -1,0 +1,76 @@
+.slider {
+  box-sizing: border-box;
+  --wm-slider-card: light-dark(white, hsl(0 0% 12%));
+  --wm-slider-ink: light-dark(hsl(0 0% 15%), hsl(0 0% 96%));
+  --wm-slider-track: light-dark(hsl(0 0% 90%), hsl(0 0% 20%));
+  --wm-slider-fill-color: color-mix(in srgb, var(--wm-slider-ink), var(--wm-slider-card) 15%);
+  --wm-slider-center: calc(7px + (100% - 14px) * var(--wm-slider-fill));
+  position: relative;
+  width: 140px;
+  height: 20px;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.track {
+  position: absolute;
+  inset-block-start: 50%;
+  width: 100%;
+  height: 4px;
+  translate: 0 -50%;
+  border-radius: 999px;
+  background: var(--wm-slider-track);
+  pointer-events: none;
+}
+
+.indicator {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  /* 滑块中心行程 = 轨道宽 − 滑块宽（与 Base UI 的 inset 定位几何一致） */
+  inline-size: var(--wm-slider-center);
+  border-radius: inherit;
+  background: var(--wm-slider-fill-color);
+  transition: inline-size 300ms ease-out;
+}
+
+.thumb {
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--wm-slider-center);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--wm-slider-card);
+  border-radius: 999px;
+  background: var(--wm-slider-fill-color);
+  translate: -50% -50%;
+  transition: inset-inline-start 300ms ease-out;
+  pointer-events: none;
+}
+
+.slider:active .indicator,
+.slider:active .thumb {
+  transition: none;
+}
+
+.input:focus-visible ~ .thumb {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator,
+  .thumb {
+    transition: none;
+  }
+}

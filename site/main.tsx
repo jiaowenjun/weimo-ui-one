@@ -1,204 +1,166 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowUpRight, Check, Copy, Layers, Monitor, Moon, Sun } from 'lucide-react'
+import { ChevronLeft, Menu, Monitor, Moon, Sun, X } from 'lucide-react'
 import catalog from '../registry.json'
+import { ButtonPage } from './ButtonPage'
+import { Guide, Install } from './Installation'
 import '../registry/weimo/_internal/theme.css'
 import './site.css'
-import { Coast } from './Coast'
-import logo from './weimo.svg'
 
+const modes = {
+  auto: { next: 'light', label: '切换到浅色主题', Icon: Monitor },
+  light: { next: 'dark', label: '切换到深色主题', Icon: Sun },
+  dark: { next: 'auto', label: '切换到跟随系统主题', Icon: Moon },
+} as const
 const brands = { 'orange-blue': '橙蓝', orange: '橙色', blue: '蓝色' }
-const modes = [
-  { value: 'auto', label: '跟随系统', Icon: Monitor },
-  { value: 'light', label: '浅色', Icon: Sun },
-  { value: 'dark', label: '深色', Icon: Moon },
-]
-const steps = [
-  {
-    title: '设置路径别名',
-    hint: '在根目录和应用的 TypeScript 配置中对齐路径。Vite 也应把 @ 指向 src。',
-    file: 'tsconfig.json',
-    code: JSON.stringify({ compilerOptions: { paths: { '@/*': ['./src/*'] } } }, null, 2),
-  },
-  {
-    title: '选择组件目录',
-    hint: '在已有配置中核对组件路径。Weimo 使用独立的 weimo 子目录，保留原有 UI 文件。',
-    file: 'components.json · 片段',
-    code: JSON.stringify({ aliases: { components: '@/components', utils: '@/lib/utils' } }, null, 2),
-  },
-  {
-    title: '预览品牌主题',
-    hint: '在容器上指定品牌和外观。橙蓝组合用橙色强调主操作，蓝色标记选中与焦点。',
-    file: 'App.tsx · 示例',
-    code: '<main data-wm-brand="orange-blue"\n      data-wm-mode="auto">\n  {children}\n</main>',
-  },
-] as const
-
-function Example({ file, code }: { file: string; code: string }) {
-  const [status, setStatus] = useState('')
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(code)
-      setStatus('已复制')
-      setTimeout(() => setStatus(''), 2200)
-    } catch {
-      setStatus('请手动复制')
-    }
-  }
-  return (
-    <div className="code">
-      <div>
-        <span>{file}</span>
-        <button onClick={copy} aria-label="复制代码">
-          <span role="status">{status}</span>
-          {status === '已复制' ? <Check /> : <Copy />}
-        </button>
-      </div>
-      <pre tabIndex={0}>
-        <code>{code}</code>
-      </pre>
-    </div>
-  )
+const system = matchMedia('(prefers-color-scheme: dark)')
+function subscribe(onChange: () => void) {
+  system.addEventListener('change', onChange)
+  return () => system.removeEventListener('change', onChange)
 }
-
-function Guide() {
-  const [step, setStep] = useState<(typeof steps)[number]>(steps[0])
-  return (
-    <section id="guide" className="section">
-      <h2>接入指南</h2>
-      <p>先准备 React 19、TypeScript 和支持 CSS Modules 的 Vite 项目。无需预装 Tailwind。</p>
-      <div className="guide">
-        <div className="steps" role="group" aria-label="接入步骤">
-          {steps.map((item, index) => (
-            <button key={item.title} aria-pressed={step === item} onClick={() => setStep(item)}>
-              <b>{index + 1}</b>
-              <span>{item.title}</span>
-              {step === item && <small>{item.hint}</small>}
-            </button>
-          ))}
-        </div>
-        <Example key={step.title} file={step.file} code={step.code} />
-      </div>
-    </section>
-  )
-}
-
-function Catalog() {
-  const items: { name: string; title?: string }[] = catalog.items
-  return (
-    <section id="components" className="section">
-      <h2>组件目录</h2>
-      {items.length === 0 ? (
-        <div className="empty">
-          <Layers aria-hidden />
-          <div>
-            <strong>暂无已发布组件</strong>
-            <p>当前可体验品牌主题。首个组件发布后，这里会提供安装地址和使用示例。</p>
-          </div>
-        </div>
-      ) : (
-        items.map((item) => (
-          <Example
-            key={item.name}
-            file={item.title ?? item.name}
-            code={'npx shadcn add @' + catalog.name + '/' + item.name}
-          />
-        ))
-      )}
-    </section>
-  )
-}
+const components = catalog.items
+const path = location.pathname.replace(/(?:\/index)?\.html$|\/$/, '')
+const guide = path === '/guide'
+const selected = guide
+  ? undefined
+  : (components.find((item) => path === '/components/' + item.name) ?? components[0])
+if (selected && !path)
+  history.replaceState(null, '', '/components/' + selected.name + '/' + location.search + location.hash)
+const title = selected?.title ?? '接入指南'
+document.title = title + ' - weimo-ui-one'
 
 function App() {
+  const drawer = useRef<HTMLDialogElement>(null)
+  const [mode, setMode] = useState<keyof typeof modes>('auto')
   const [brand, setBrand] = useState('orange-blue')
-  const [mode, setMode] = useState('auto')
-  const preview = 'docs/theme-preview.html?brand=' + brand + '&mode=' + mode
-  return (
-    <>
-      <header>
-        <div className="wrap bar">
-          <a className="brand" href="#top">
-            <img src={logo} alt="" />
-            Weimo UI <span>One</span>
-          </a>
-          <nav aria-label="文档导航">
-            <a href="#guide">接入指南</a>
-            <a href="#components">组件目录</a>
-            <a href={preview}>
-              品牌主题 <ArrowUpRight />
+  const systemDark = useSyncExternalStore(subscribe, () => system.matches)
+  const dark = mode === 'auto' ? systemDark : mode === 'dark'
+  const { next, label, Icon } = modes[mode]
+  const preview = '/docs/theme-preview.html?brand=' + brand + '&mode=' + mode
+  useEffect(() => {
+    const desktop = matchMedia('(min-width: 700px)')
+    const close = () => drawer.current?.close()
+    desktop.addEventListener('change', close)
+    return () => desktop.removeEventListener('change', close)
+  }, [])
+  async function closeDrawer() {
+    const panel = drawer.current
+    if (!panel?.open || panel.hasAttribute('data-closing')) return
+    // close() 会立即移除原生遮罩。退出期间保留模态焦点，过渡取消时也要完成关闭。
+    panel.dataset.closing = ''
+    const motion = panel.getAnimations()
+    if (motion.length) await Promise.allSettled(motion.map((animation) => animation.finished))
+    panel.close()
+    delete panel.dataset.closing
+  }
+  function navigation(mobile = false) {
+    return (
+      <nav aria-label="文档目录">
+        <div className="identity">
+          <strong>weimo-ui-one</strong>
+          {mobile && (
+            <button className="tool" aria-label="关闭侧边栏" onClick={closeDrawer}>
+              <X />
+            </button>
+          )}
+        </div>
+        <div className="links">
+          <p>weimo-ui-one</p>
+          {components.map((item) => (
+            <a
+              key={item.name}
+              href={'/components/' + item.name + '/'}
+              aria-current={selected === item ? 'page' : undefined}
+            >
+              {item.title}
             </a>
-          </nav>
-          <div className="modes" role="group" aria-label="外观">
-            {modes.map(({ value, label, Icon }) => (
+          ))}
+        </div>
+        <div className="links">
+          <p>使用指南</p>
+          <a href="/guide/" aria-current={guide ? 'page' : undefined}>
+            接入指南
+          </a>
+          <a href={preview}>品牌主题</a>
+        </div>
+        <div className="links palette">
+          <p>品牌配色</p>
+          <div role="group" aria-label="品牌配色">
+            {Object.entries(brands).map(([id, name]) => (
               <button
-                key={value}
-                aria-label={label}
-                title={label}
-                aria-pressed={mode === value}
+                key={id}
+                aria-pressed={brand === id}
                 onClick={() => {
-                  document.documentElement.dataset.wmMode = value
-                  setMode(value)
+                  setBrand(id)
+                  document.documentElement.dataset.wmBrand = id
+                  closeDrawer()
                 }}
               >
-                <Icon />
+                <i className={id} />
+                {name}
               </button>
             ))}
           </div>
         </div>
-      </header>
-      <main className="wrap">
-        <section className="hero">
-          <div>
-            <div className="eyebrow">
-              <i />
-              shadcn Registry <span>预览版</span>
-            </div>
-            <h1>
-              按需安装的
-              <br />
-              <em>React</em> 组件库
-            </h1>
-            <p>
-              只安装需要的组件，源码和样式直接放进你的项目。修改品牌色，按钮、标签与焦点配色随之更新。
-            </p>
-            <div className="actions">
-              <a className="primary" href="#guide">
-                接入指南 <ArrowDown />
-              </a>
-              <a href={preview}>
-                体验主题 <ArrowUpRight />
-              </a>
-            </div>
-          </div>
-          <div className="stage">
-            <div className="palette">
-              <Coast />
-              <div role="group" aria-label="品牌配色">
-                {Object.entries(brands).map(([id, label]) => (
-                  <button
-                    key={id}
-                    aria-pressed={id === brand}
-                    onClick={() => {
-                      document.documentElement.dataset.wmBrand = id
-                      setBrand(id)
-                    }}
-                  >
-                    <i className={id} />
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-        <Guide />
-        <Catalog />
+      </nav>
+    )
+  }
+  return (
+    <div className="layout">
+      <aside className="surface">{navigation()}</aside>
+      <dialog
+        className="surface drawer"
+        ref={drawer}
+        aria-label="侧边栏"
+        onCancel={(e) => {
+          e.preventDefault()
+          closeDrawer()
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeDrawer()
+        }}
+      >
+        {navigation(true)}
+      </dialog>
+      <main>
+        <h1 className="sr-only">{title}</h1>
+        <header aria-label="顶部工具栏">
+          <button
+            className="tool opener"
+            aria-label="打开侧边栏"
+            onClick={() => drawer.current?.showModal()}
+          >
+            <Menu />
+          </button>
+          <a
+            className="tool"
+            href={guide ? '/' : '/guide/'}
+            aria-label={guide ? '返回组件目录' : '返回接入指南'}
+          >
+            <ChevronLeft />
+          </a>
+          <button
+            className="tool mode"
+            title={label}
+            aria-label={label}
+            onClick={() => {
+              setMode(next)
+              document.documentElement.dataset.wmMode = next
+            }}
+          >
+            <Icon />
+          </button>
+        </header>
+        {selected ? (
+          <>
+            <Install name={selected.name} />
+            {selected.name === 'button' && <ButtonPage dark={dark} />}
+          </>
+        ) : (
+          <Guide />
+        )}
       </main>
-      <footer className="wrap">
-        <span>Weimo UI One</span>
-        <a href="#top">返回顶部 ↑</a>
-      </footer>
-    </>
+    </div>
   )
 }
 

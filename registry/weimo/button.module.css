@@ -1,0 +1,447 @@
+.button,
+.pair,
+[data-wm-button-group]:where(:has(> .button)) {
+  --wm-btn-card: light-dark(#fff, #1f1f1f);
+  --wm-btn-ink: light-dark(#171717, #fafafa);
+  --wm-btn-line: light-dark(#e6e6e6, #333);
+  --wm-btn-hover: light-dark(hsl(40 12% 90%), hsl(0 0% 21%));
+  --wm-btn-inactive: light-dark(#8f8f8f, #6b6b6b);
+  --wm-btn-off-line: light-dark(#ebebeb, #3d3d3d);
+  --wm-btn-tap: 0px;
+  --wm-overlay: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  line-height: 1;
+  transition:
+    transform 150ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.button,
+.remove {
+  appearance: none;
+  margin: 0;
+  cursor: pointer;
+  background: transparent;
+  color: var(--wm-btn-ink);
+  text-align: center;
+  font-family: inherit;
+}
+
+.button {
+  --wm-btn-height: 2.125rem;
+  min-block-size: max(var(--wm-btn-height), var(--wm-btn-tap));
+  min-inline-size: var(--wm-btn-tap);
+  padding: 0 0.6875rem;
+  gap: var(--wm-gap);
+  border-radius: var(--wm-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+
+.button:where(:not([data-shape='pill']))[data-size='lg'] {
+  --wm-btn-height: 3rem;
+  font-size: 1rem;
+}
+.button:where(:not([data-shape='pill']))[data-size='sm'] {
+  --wm-btn-height: 1.75rem;
+  font-size: 0.8125rem;
+}
+.button:where(:not([data-shape='pill']))[data-size='xs'] {
+  --wm-btn-height: 1.5rem;
+  font-size: 0.75rem;
+}
+
+.button[data-shape='default'][data-variant='default'] {
+  background: var(--wm-btn-card);
+  border-color: var(--wm-btn-line);
+}
+.button[data-shape='default'][data-variant='transparent'] {
+  background: var(--wm-btn-card);
+}
+
+.button[data-shape='icon'] {
+  --wm-btn-height: 2.75rem;
+  --wm-icon: 1.25rem;
+  flex: none;
+  inline-size: max(var(--wm-btn-height), var(--wm-btn-tap));
+  block-size: max(var(--wm-btn-height), var(--wm-btn-tap));
+  padding: 0;
+  border-radius: 999px;
+}
+.button[data-shape='icon'][data-size='lg'] {
+  --wm-btn-height: 3rem;
+  --wm-icon: 1.5rem;
+}
+.button[data-shape='icon'][data-size='sm'] {
+  --wm-btn-height: 1.75rem;
+  --wm-icon: 1rem;
+}
+.button[data-shape='icon'][data-size='xs'] {
+  --wm-btn-height: 1rem;
+  --wm-icon: 0.8125rem;
+}
+.button[data-shape='icon'] > svg {
+  inline-size: var(--wm-icon);
+  block-size: var(--wm-icon);
+  flex: none;
+}
+
+.button[data-shape='pill'],
+.pair {
+  --wm-btn-height: 0px;
+  --wm-chip: light-dark(hsl(40 12% 92%), hsl(0 0% 19%));
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  min-inline-size: 0;
+  color: light-dark(#262626, #f5f5f5);
+}
+.button[data-shape='pill'] {
+  gap: 1px;
+  padding: 0.375rem 0.625rem;
+}
+.button[data-shape='pill']:has(> .prefix) {
+  padding-inline-start: 0.375rem;
+}
+.button[data-shape='pill']:has(> .suffix):not([data-collapsed]) {
+  padding-inline-end: 0.375rem;
+}
+.button[data-shape='pill'][data-variant='default'],
+.pair[data-variant='default'] {
+  background: var(--wm-chip) padding-box;
+}
+.prefix,
+.suffix,
+.remove > span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  block-size: 1em;
+}
+.prefix svg,
+.suffix svg,
+.remove svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+.label {
+  min-inline-size: 0;
+  overflow: hidden;
+  transition: inline-size 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+.label > span {
+  display: block;
+  inline-size: max-content;
+  white-space: nowrap;
+}
+.suffix,
+.remove > span {
+  inline-size: 1rem;
+  border-radius: 999px;
+}
+.remove {
+  border: 0;
+  padding: 0;
+  padding-inline: 1px 0.375rem;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  flex: none;
+  align-self: stretch;
+  min-inline-size: var(--wm-btn-tap);
+  min-block-size: var(--wm-btn-tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+.remove > span {
+  block-size: 1rem;
+}
+.suffix,
+.remove {
+  overflow: clip;
+  transition:
+    inline-size 180ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 180ms ease,
+    padding 180ms ease;
+}
+.remove {
+  inline-size: max(1.4375rem, var(--wm-btn-tap));
+}
+.button[data-collapsed] > .suffix,
+.pair[data-collapsed] > .remove {
+  inline-size: 0;
+  min-inline-size: 0;
+  opacity: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.pair[data-collapsed] > .button[data-shape='pill'] {
+  padding-inline-end: 0.625rem;
+}
+.pair > .button[data-shape='pill'] {
+  color: inherit;
+  padding-inline-end: 0;
+  border: none;
+  background: transparent;
+  min-block-size: max(0px, calc(var(--wm-btn-tap) - 2px));
+}
+
+/* A standalone group has no theme wrapper from which to inherit the color scheme. */
+:where([data-wm-button-group]:has(> .button):not([data-wm-mode], [data-wm-mode] *)) {
+  color-scheme: light;
+}
+
+/* The wrapper owns one surface and each child keeps its native hit target. */
+[data-wm-button-group]:where(:has(> .button)) {
+  gap: 0;
+  padding: 0;
+}
+[data-wm-button-group] > .button {
+  margin-block: -1px;
+}
+[data-wm-button-group] > .button:first-child {
+  margin-inline-start: -1px;
+}
+[data-wm-button-group] > .button:last-child {
+  margin-inline-end: -1px;
+}
+
+:is(.button, .pair)[data-variant='solid'] {
+  background: var(--wm-action);
+  color: var(--wm-on-action);
+}
+:is(.button, .pair)[data-variant='solid']:disabled,
+.pair[data-variant='solid']:has(> .button:disabled) {
+  background: var(--wm-btn-card);
+}
+
+/* Without blur the surface stays opaque, including in reduced-transparency mode. */
+:is(.button, .pair)[data-variant='glass'],
+[data-wm-button-group]:has(> .button:where([data-variant='glass'])) {
+  --wm-btn-hover: var(--wm-btn-card);
+  --wm-glass-ink: light-dark(rgb(15 23 42 / 0.9), rgb(255 255 255 / 0.9));
+  --wm-glass-stroke: light-dark(transparent, #616161);
+  --wm-glass-shadow: light-dark(rgb(0 0 0 / 0.04), transparent);
+  --wm-glass-halo: light-dark(rgb(0 0 0 / 0.06), transparent);
+  color: var(--wm-glass-ink);
+  border-color: var(--wm-glass-stroke);
+  background: var(--wm-btn-card);
+  box-shadow:
+    0 1px 2px var(--wm-glass-shadow),
+    0 2px 8px var(--wm-glass-halo);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  :is(.button, .pair)[data-variant='glass'],
+  [data-wm-button-group]:has(> .button:where([data-variant='glass'])) {
+    --wm-btn-hover: transparent;
+    background: transparent;
+    backdrop-filter: blur(14px);
+  }
+  :is(.button, .pair, [data-wm-button-group]:where(:has(> .button)))[data-wm-tone='light'] {
+    --wm-glass-ink: rgb(15 23 42 / 0.9);
+    --wm-glass-stroke: transparent;
+    --wm-glass-shadow: rgb(0 0 0 / 0.04);
+    --wm-glass-halo: rgb(0 0 0 / 0.06);
+    --wm-btn-inactive: #8f8f8f;
+    --wm-btn-off-line: #ebebeb;
+  }
+  :is(.button, .pair, [data-wm-button-group]:where(:has(> .button)))[data-wm-tone='dark'] {
+    --wm-glass-ink: rgb(255 255 255 / 0.9);
+    --wm-glass-stroke: var(--wm-glass-line, #616161);
+    --wm-glass-shadow: transparent;
+    --wm-glass-halo: transparent;
+    --wm-btn-inactive: #9e9e9e;
+    --wm-btn-off-line: #3d3d3d;
+  }
+}
+
+:is(.button, .pair, [data-wm-button-group]:where(:has(> .button)))[data-wm-tone='opaque'] {
+  --wm-btn-hover: var(--wm-btn-card);
+  background: var(--wm-btn-card);
+  backdrop-filter: none;
+  color: var(--wm-btn-ink);
+}
+
+:is(.pair, [data-wm-button-group]) > .button[data-variant='glass'] {
+  --wm-btn-inactive: inherit;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: inherit;
+}
+:is(.button, .pair)[data-variant='glass'][data-bordered='false'] {
+  border-color: transparent;
+}
+.button[data-variant='glass']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  pointer-events: none;
+  opacity: var(--wm-overlay);
+  transition: opacity 180ms ease;
+}
+[data-wm-button-group] > .button[data-variant='glass']::after {
+  inset: 3px;
+}
+[data-wm-button-group] > .button:is([data-size='sm'], [data-size='xs'])::after {
+  inset: 1px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:enabled:hover {
+    background-color: var(--wm-btn-hover);
+    --wm-overlay: 0.12;
+  }
+  .pair[data-variant='default']:has(> .button:enabled):hover {
+    background-color: var(--wm-btn-hover);
+  }
+  .button[data-shape='default'][data-variant='default']:enabled:hover {
+    border-color: light-dark(#adadad, #808080);
+  }
+  .button[data-variant='solid']:enabled:hover {
+    background: var(--wm-action-hover);
+  }
+  .remove:enabled:hover > span,
+  .button:enabled .suffix:hover {
+    background: light-dark(hsl(40 12% 84%), #474747);
+  }
+}
+.button:enabled:where([data-popup-open], :has(.tip:popover-open)) {
+  transform: scale(1.02);
+  background-color: var(--wm-btn-hover);
+  --wm-overlay: 0.12;
+}
+.button:enabled:active {
+  transform: scale(1.05);
+  background-color: var(--wm-btn-hover);
+  --wm-overlay: 0.12;
+}
+.button[data-variant='solid']:enabled:active {
+  background: var(--wm-action-pressed);
+}
+.button[data-shape='icon'][aria-pressed='true']:not(
+    [data-variant='glass'],
+    [data-variant='solid']
+  ):enabled {
+  background: light-dark(hsl(40 10% 93%), #2b2b2b);
+}
+.pair:has(> .button[aria-pressed='true']:enabled),
+.button[data-shape='pill'][aria-pressed='true']:enabled {
+  background: var(--wm-selected);
+  color: var(--wm-selected-ink);
+}
+.pair:has(> .button:enabled:active) {
+  transform: scale(1.05);
+}
+.pair > .button:enabled:active {
+  transform: none;
+}
+.remove:enabled:active > span {
+  transform: scale(1.05);
+  background: var(--wm-btn-hover);
+}
+.button:disabled,
+.pair:has(> .button:disabled),
+.remove:disabled {
+  cursor: default;
+  color: var(--wm-btn-inactive);
+}
+.button[data-shape='default'][data-variant='default']:disabled,
+:is(.button, .pair)[data-variant='glass']:not([data-bordered='false']):is(
+    :disabled,
+    :has(> .button:disabled)
+  ),
+[data-wm-button-group]:where(:has(> .button)):not(:has(> .button:enabled)) {
+  border-color: var(--wm-btn-off-line);
+}
+:is(.pair, [data-wm-button-group]) > .button[data-variant='glass']:disabled {
+  border-color: transparent;
+  color: var(--wm-btn-inactive);
+}
+:is(.button, .remove):focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 3px;
+}
+
+.tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-inline-size: calc(100vw - 16px);
+  inline-size: max-content;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid light-dark(transparent, #474747);
+  background: var(--wm-btn-card);
+  color: var(--wm-btn-ink);
+  font:
+    500 0.75rem/1.25 system-ui,
+    sans-serif;
+  box-shadow:
+    0 4px 12px #0001,
+    0 12px 28px #0002;
+  pointer-events: none;
+}
+@media (any-pointer: coarse) {
+  .button,
+  .pair {
+    --wm-btn-tap: 44px;
+    min-inline-size: 44px;
+  }
+  .pair > .button[data-shape='pill'] {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button[data-variant='glass']::after,
+  .label,
+  .suffix,
+  .remove,
+  .pair,
+  [data-wm-button-group]:where(:has(> .button)) {
+    transition-duration: 0s;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :is(.button, .pair)[data-variant='glass'],
+  [data-wm-button-group]:has(> .button:where([data-variant='glass'])) {
+    --wm-btn-hover: var(--wm-btn-card);
+    backdrop-filter: none;
+    background: var(--wm-btn-card);
+    color: var(--wm-btn-ink);
+  }
+}
+@media (forced-colors: active) {
+  .button:enabled,
+  .remove:enabled {
+    border: 1px solid ButtonText;
+  }
+  .button:disabled,
+  .remove:disabled {
+    border: 1px solid GrayText;
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "packages": {
+    "core": "0.4.0",
+    "tagtree": "0.5.3"
+  },
+  "apps": {
+    "biji": {
+      "versions": {
+        "weimo-ui-core": "0.3.0",
+        "weimo-ui-tagtree": "0.5.0"
+      },
+      "lock": "b32174fa20f91a8b5245c14d0c14c23551d9c4e0f0dc5be4b7e16a77d6280de9",
+      "imports": [
+        "weimo-ui-core/components/action-dialog",
+        "weimo-ui-core/components/capsule-button",
+        "weimo-ui-core/components/card-surface",
+        "weimo-ui-core/components/coss/dialog",
+        "weimo-ui-core/components/float-bar",
+        "weimo-ui-core/components/frosted-icon-button",
+        "weimo-ui-core/components/ghost-icon-button",
+        "weimo-ui-core/components/menu",
+        "weimo-ui-core/components/text-button",
+        "weimo-ui-core/lib/use-infinite-list-sentinel",
+        "weimo-ui-core/lib/utils",
+        "weimo-ui-core/styles/tokens.css",
+        "weimo-ui-tagtree/components/coss/input-group",
+        "weimo-ui-tagtree/components/coss/scroll-area",
+        "weimo-ui-tagtree/components/tag-bread",
+        "weimo-ui-tagtree/components/tag-tree"
+      ],
+      "contracts": {
+        "components/biji-side-bar.css": "bc236069003af3a78c1c1be1bc62ea0206b4b13d685903ff37a26145c1991839",
+        "components/biji-side-bar.tsx": "ec4ede9a67856b076311a627430e7923e1e5559af05d7b6b8fff662ff7b51737",
+        "components/note-card.tsx": "69452f0b31de86904f3aa6980490771456faec8cdcc82ab3104dfa9f2dee2f13",
+        "components/ref-card.tsx": "750d47d9165ea56186509a85bd7f2d1d6936de8dceee1b4dcae9f30542bb6615",
+        "components/sidebar.tsx": "8bb05ca6b93dccc6c2dd82d626e2c81b1c3c1b67d769048f5b6ba8593f856789",
+        "components/tag-bar/tag-bar.tsx": "3d9946cf663460dc43e9914e4b629c397c6c0a0d3e0cafdcda8a0d4c70f0533d",
+        "components/tag-picker/tag-picker.tsx": "481fce485918a12d4421be00d6891fb55c72ad824090006a4a0250f62cf94cca",
+        "features/auth/login-form.tsx": "a31a73b5aed03d31e0c6c4723bbd3ce5fe732fbf181621133a148709d278be43",
+        "features/auth/login-screen.tsx": "8f25c51e6bb285f9cb1125e732d5759c6c01343ed2b97a4b8aed5c48222d9f69",
+        "features/workspace/guest-workspace-page.tsx": "90359738a4f6185cb8356a2710ca7eec79518ac72cab419be86aa28011d278dc",
+        "features/workspace/sidebar-data.ts": "9eefd612c4672ff9f8ad535d5d85fade594c17b521b21929d534e697d4eb00e8",
+        "features/workspace/workspace-demo-page.tsx": "361a1c84b8db143c33745b76abb01bdae6e8aa865b1269240d22ab60201a6fa0",
+        "features/workspace/workspace-filter-bar.tsx": "6767c08c21fd58bf33acdfcc1a973aec90053f5a9416f5d5c9b5174e715f342d",
+        "features/workspace/workspace-memo-card-menu.ts": "8885d3aa949c50f36be6ca7ced2f8c49bff0f599a8a94b0f3df916b513f926a9",
+        "features/workspace/workspace-memo-detail-dialog.tsx": "6a3cacc89edb0a55ecaf019c5e0eae4119a39a26793ffc30794edaffd7c65736",
+        "features/workspace/workspace-memo-quote-dialog.tsx": "9ea5ab15b0b5b610037b3c7085e92da48e42b0fdce5ed5bf1833a25a50ad6161",
+        "features/workspace/workspace-title-menu.tsx": "d5a7fd4a3704a4b94c542cf854ed41d1a50d661e36cf7be0fd54a0da08cf79b8",
+        "index.css": "5a96c8c210b9745ad33bf796cea4bcd13a18752b893f9467f8cad909b6f96169"
+      }
+    },
+    "douban": {
+      "versions": {
+        "weimo-ui-core": "0.4.0",
+        "weimo-ui-tagtree": "0.5.2"
+      },
+      "lock": "f5b6f89466ff70d37e6da3d69dc2515d8fb629247a94708544dfed69ff9f41a5",
+      "imports": [
+        "weimo-ui-core/components/card-surface",
+        "weimo-ui-core/components/coss/dialog",
+        "weimo-ui-core/components/frosted-icon-button",
+        "weimo-ui-core/components/ghost-icon-button",
+        "weimo-ui-core/components/labeled-switch",
+        "weimo-ui-core/components/text-button",
+        "weimo-ui-core/components/top-bar-notice",
+        "weimo-ui-core/lib/use-infinite-list-sentinel",
+        "weimo-ui-core/styles/tokens.css",
+        "weimo-ui-tagtree/components/tag-bread",
+        "weimo-ui-tagtree/components/tag-tree"
+      ],
+      "contracts": {
+        "App.tsx": "df92c36d2b20a0588501b881edd057ae3d395ab924e42ad8f53f3a6ae3f81296",
+        "index.css": "ed9f46da5cb0a5a5326cf85f48ba0c5ca7730bdf36e6074b14bb5c1e832d4e08",
+        "site/facet-tree.tsx": "5a670e6d5ee806abd0d77408bd8154da74ffd9a827e06868a29c560421485710",
+        "site/login-dialog.css": "45ab38568fe4ae7a61e0084e2786474b64f92378bb5974b1d4d9d0f7da4e9a37",
+        "site/login-dialog.tsx": "5db36b833f0a4b40438d256749ef869ac9ef310b4c388446ee0e3c00d3fbcf15",
+        "site/mark-card.tsx": "329f6cf4c08c66ba54dfd7abf2a8e09da8fb9ff02e0555d9366f2eb15af2e223",
+        "site/marks-export.tsx": "9d2f6efb860142d495b458ddf9a8033a83bd9ffa7907464b1921bb80d1aab592",
+        "site/pages/marks-page.tsx": "638a84a24376a09e643bcf2bc7a95e9b7fd3d5a351696d4ee73e1f020fc131ee",
+        "site/pages/welcome-page.css": "c0890f84bee1787e29e9163ed851428065962319da54cc55760a2c4a58e08d24",
+        "site/pages/welcome-page.tsx": "949c2fe5e2b0b8cee2e5b9e65918c2adf403ae79ae9609d44e6b6e4788ad097d",
+        "site/settings-dialog.css": "18648ed253a68557bee663ea3bc1383734b2183522ce5162eae913337571d8f5",
+        "site/settings-dialog.tsx": "ced9ed2106e3bbc27a29e039481c21a78498404466d038a21d73c69238549eba",
+        "site/sidebar-header.tsx": "bfb8c0884e97b6b6302f162e3a6da151846ac874291c2204d251040ceea2deff",
+        "site/sidebar-stats.tsx": "9f4e661ae9aaa79b387bf1f1f1cddb414039f6c2dffe9556728ff150950df6f7",
+        "site/site-sidebar.tsx": "0170950bd84c5eb12bdc3804e6255bf2c6d2f971b647a5b85811bf8aac37a31a",
+        "site/subject-cache-setting.tsx": "5afe39d637139b2512791068899e4b3779cd4b16e088670c225a5b1ba31b644c",
+        "site/top-bar-sync-notice.tsx": "ec848f757ac802416f1e3b810f5de70eee3d3fd8d98d7d6fad2823636e751fd1"
+      }
+    },
+    "home": {
+      "versions": {
+        "weimo-ui-core": "0.4.0"
+      },
+      "lock": "d970337b0a7f00dfcdda877eaaac1effbb4f285b7465f50158e6dd148754320c",
+      "imports": [
+        "weimo-ui-core/components/frosted-label",
+        "weimo-ui-core/components/frosted-surface",
+        "weimo-ui-core/components/icon-button-model",
+        "weimo-ui-core/styles/icon-button.css"
+      ],
+      "contracts": {
+        "App.tsx": "475051ee3855458a7960cca542ddbaf1e2ec3ddfc573017dc9d372a1fafa4059"
+      }
+    }
+  },
+  "sources": {
+    "core/registry/slider.json": "8c9f35e53e08e31931e0a01fcd1a1452b03eecc950bc9a06c5fc748e1655c858",
+    "core/registry/frosted-icon-button.json": "1241814dce3ef970ddcfb5ba1f6fd57f9b74e65407deb22fd03078bd1907ac4d",
+    "core/src/components/controls/slider/slider.tsx": "13a27ddb4ffe9c566cd749492b8460f507a3c58e7d73436f33e268dd9ed24ae7",
+    "core/src/components/controls/slider/slider.css": "dfd2362c40b354c4a20b3667e48c02d52e392a417dfcd07355ac2828e030c5e1",
+    "tagtree/src/components/tag-tree/tag-tree.tsx": "6c4fd01708c12f05a51c2a0f744f737aa1d3d8af130fb8763be337d980688ef7",
+    "tagtree/src/components/tag-tree/use-tag-tree.ts": "2bbfb358ca94691d4407f0df6d07c11734163ed311daa67d9e73b9664438ab3b"
+  }
+}

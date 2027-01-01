@@ -109,7 +109,11 @@ export async function createHost(root: string, profile: Profile, url: string) {
       tailwind: { config: '', css: 'src/index.css', baseColor: 'neutral', cssVariables: true },
       aliases: { components: '@/parts', utils: '@/lib/utils' },
     })
-    put(root, 'src/parts/ui/button.tsx', 'export function Button(){return <button>Host</button>}\n')
+    put(
+      root,
+      'src/parts/ui/button.tsx',
+      'export function Button({children}: {children: string}){return <button>{children}</button>}\n',
+    )
   }
   const config = JSON.parse(readFileSync(join(root, 'components.json'), 'utf8'))
   config.registries = { ...config.registries, '@weimo': url + '/r/{name}.json' }
@@ -144,9 +148,10 @@ export function checkInstallation(
   source: string,
   components: string,
   previous: Map<string, string>,
+  name: string,
 ) {
   const expected = new Map(previous)
-  const item = readRegistry(source).items.find((entry) => entry.name === 'delivery-probe')
+  const item = readRegistry(source).items.find((entry) => entry.name === name)
   assert(item?.files)
   for (const file of item.files) {
     const relative = file.path.slice('registry/weimo/'.length)
@@ -155,17 +160,21 @@ export function checkInstallation(
   assert.deepEqual(sourceSnapshot(root), expected, '宿主文件被改写、组件内容或安装位置不符')
 }
 
-export async function bundle(root: string, components: string, installed: boolean) {
+export function packageSnapshot(root: string) {
+  return ['package.json', 'package-lock.json'].map((file) => digest(join(root, file)))
+}
+
+export async function bundle(root: string, components: string, example = '') {
   put(
     root,
     'src/main.tsx',
     [
       'import "./index.css"',
       'import { createRoot } from "react-dom/client"',
-      'import { Button } from "@/' + components + '/ui/button"',
-      installed ? 'import { DeliveryProbe } from "@/' + components + '/weimo/delivery-probe"' : '',
-      'createRoot(document.getElementById("root")!).render(<><Button/>' +
-        (installed ? '<DeliveryProbe/>' : '') +
+      'import { Button as HostButton } from "@/' + components + '/ui/button"',
+      example,
+      'createRoot(document.getElementById("root")!).render(<><HostButton>宿主按钮</HostButton>' +
+        (example ? '<Example/>' : '') +
         '</>)',
     ].join('\n'),
   )

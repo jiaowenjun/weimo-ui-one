@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 文档站与安装验证流程已可在本地运行。正式清单暂为空，首批计划提供 `button` 和标签导航 `tree`。发布后用户只选择能独立完成任务的成品，内部实现和主题随组件安装。
+**仅通过 shadcn Registry 按需分发。** 当前可从本地文档站安装 `button`。文字、图标和可移除胶囊共用这一个入口。标签导航 `tree` 是下一项，尚未开放安装。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -14,42 +14,27 @@
 
 [![橙蓝品牌主题预览](./docs/theme-preview.png)](./docs/theme-preview.html)
 
-## 使用示例
+## 安装按钮
 
-以下为发布后的目标用法。配置 `@weimo` 来源后，安装层级标签导航只需一条命令。
+在文档站的「按钮」页展开「按需安装」，复制当前地址对应的命令，在已初始化 shadcn 的项目中运行。如果本地预览端口是 4173，可直接使用下面的命令。
 
-```bash
-npx shadcn add @weimo/tree
+```sh
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/button.json
 ```
 
-```tsx
-import { TagTree } from "@/components/weimo/tree"
+安装时保持本地预览运行。按默认目录安装后，应用可直接导入按钮。
 
-export function NoteTags() {
-  return (
-    <TagTree
-      label="笔记标签"
-      nodes={[
-        {
-          tag: "写作",
-          itemCount: 14,
-          children: [
-            { tag: "写作/日记", itemCount: 9 },
-            { tag: "写作/读书", itemCount: 5 },
-          ],
-        },
-        { tag: "未标签", itemCount: 0, menuEnabled: false },
-      ]}
-      defaultSelectedTag="写作/日记"
-      onSelect={(tag) => console.log(tag)}
-    />
-  )
+```tsx
+import { Button } from "@/components/weimo/button"
+
+export function SaveNote({ save }: { save: () => void }) {
+  return <Button variant="solid" onClick={save}>保存笔记</Button>
 }
 ```
 
-`tree` 提供的是 `weimo-ui-tagtree` 的标签导航体验。选中「日记」后会自动展开「写作」，应用收到完整标签 `写作/日记`。默认用于导航，提供 `onMenuAction` 后可对标签执行重命名和删除。行、折叠箭头、菜单和样式随组件安装。
+默认文字按钮使用中性描边。品牌主操作用 `variant="solid"`，图标和胶囊分别用 `shape="icon"` 和 `shape="pill"`。详见[按钮样式与交互对照](./docs/style-system.md#按钮与-weimo-ui-core-的对照)。
 
-按钮单装不新增运行包。`tree` 将安装菜单依赖，纯导航场景计划按需加载菜单代码。需要展示当前标签路径时，后续可独立选择 `breadcrumb`，两者通过完整标签值联动。
+单装写入 `button.tsx`、`button.module.css` 和 `_internal/theme.css`，没有新增运行依赖。使用自定义目录时，把示例中的 `@/components` 改成项目的 `aliases.components`。同一页还提供[图标](./site/examples/star.tsx)和[可移除胶囊](./site/examples/tag.tsx)示例，完整选项见[按钮契约](./docs/source-architecture.md#2-button-的用户边界)。
 
 ## 本地预览与验收
 
@@ -60,7 +45,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开终端显示的本地地址可浏览接入指南和主题预览。要查看生产构建，先运行 `pnpm build`，再运行 `pnpm preview`。此时 `/r/registry.json` 提供正式清单。当前没有可安装的正式条目。
+打开终端显示的本地地址会进入 `/components/button/`。文档站采用与 `weimo-ui-core` 一致的侧栏、折叠安装区和交互预览卡，独立构建，无需旧仓库。`pnpm dev` 启动时会构建 Registry，修改交付源码后用 `pnpm build:registry` 刷新安装文件。要查看生产构建，先运行 `pnpm build`，再运行 `pnpm preview`。`/r/registry.json` 列出当前可安装项。
 
 ```sh
 pnpm exec playwright install chromium webkit
@@ -69,8 +54,11 @@ pnpm check
 
 `pnpm test` 执行类型检查、生产构建、清单与产物比对、浏览器测试，以及无 Tailwind 的 Vite 应用实装。`pnpm check` 还会检查格式，并通过官方 CLI 初始化 Base UI 和 Radix 两种预设再实装。独立应用均建在仓库外的临时目录中，实装需要访问 npm，预设初始化还需要访问 shadcn 官方服务。测试组件只在临时目录生成。
 
+`pnpm check` 还会执行 `pnpm test:migration`。单独运行迁移测试前先执行 `pnpm build`。测试读取审核过的旧版截图和事件，滑块只在仓库外试装。原仓库仅用于主动复采。
+
 ## 项目文档
 
+- [迁移基准](./docs/migration-baseline.md)记录旧版调用、输入、差异与复采方法。
 - [组件清单](./docs/component-inventory.md)列出 23 个候选成品与验收场景。
 - [分步实施计划](./docs/implementation-plan.md)列出首批工作、后续顺序与发布条件。
 - [技术选型与实测](./docs/technology-decision.md)记录原语取舍、三类宿主实装和菜单加载成本。

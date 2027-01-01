@@ -1,0 +1,98 @@
+{
+  "chromium": {
+    "version": "159.0.8154.6",
+    "slider": {
+      "light": {
+        "diameter": 14,
+        "tone": "dark",
+        "events": [51, 50, 0, 100, 50]
+      },
+      "dark": {
+        "diameter": 14,
+        "tone": "dark",
+        "events": [51, 50, 0, 100, 50]
+      }
+    },
+    "tree": {
+      "biji": {
+        "controlled": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        },
+        "held": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        }
+      },
+      "douban": {
+        "controlled": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        },
+        "held": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        }
+      },
+      "tagtree": {
+        "controlled": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        },
+        "held": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        }
+      }
+    },
+    "withoutReset": 18
+  },
+  "webkit": {
+    "version": "27.2",
+    "slider": {
+      "light": {
+        "diameter": 14,
+        "tone": "dark",
+        "events": [51, 50, 0, 100, 50]
+      },
+      "dark": {
+        "diameter": 14,
+        "tone": "dark",
+        "events": [51, 50, 0, 100, 50]
+      }
+    },
+    "tree": {
+      "biji": {
+        "controlled": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        },
+        "held": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        }
+      },
+      "douban": {
+        "controlled": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        },
+        "held": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        }
+      },
+      "tagtree": {
+        "controlled": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        },
+        "held": {
+          "events": [["expand", ["写作"]]],
+          "expanded": true
+        }
+      }
+    },
+    "withoutReset": 18
+  }
+}

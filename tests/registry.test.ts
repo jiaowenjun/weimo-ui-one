@@ -13,6 +13,17 @@ test('正式清单只允许成品，不暴露测试条目或私有入口', () =>
   }
 })
 
+test('button 仅安装入口、样式与共享主题，且不附带运行依赖', () => {
+  const item = readRegistry(process.cwd()).items.find((entry) => entry.name === 'button')
+  assert(item?.files)
+  assert.deepEqual(item.dependencies ?? [], [])
+  assert.deepEqual(item.files.map((file) => file.target).sort(), [
+    '@components/weimo/_internal/theme.css',
+    '@components/weimo/button.module.css',
+    '@components/weimo/button.tsx',
+  ])
+})
+
 test('私有条目不能通过独立安装名发布', (t) => {
   const { root, probe, publish } = makeFixture(t)
   publish({ ...probe, type: 'registry:internal' })
