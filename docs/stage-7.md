@@ -17,3 +17,4 @@
 | [`breadcrumb`](../site/BreadcrumbPage.tsx) | `TagBreadcrumb` | 3 / 1 | 3 | 核对两种互斥输入、长路径收纳与联动回调。 |
 | [`slider`](../site/SliderPage.tsx) | `Slider` | 3 / 0 | 1 | 核对步长起点、区间边界、键盘与表单值。 |
 | [`switch`](../site/SwitchPage.tsx) | `Switch` | 3 / 0 | 2 | 核对受控切换、状态文案、原生校验与重置。 |
+| [`toolbar`](../site/ToolbarPage.tsx) | `Toolbar` | 3 / 0 | 1 | 区分单装示例和按钮、磨砂标签组合，核对焦点循环。 |

@@ -1,3 +1,5 @@
+import type { ToolbarProps } from '../registry/weimo/toolbar'
+import { Api } from './Api'
 import { useState } from 'react'
 import { Search, Check, X } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
@@ -57,6 +59,26 @@ export default function ToolbarPage({ dark }: { dark: boolean }) {
           到达首尾。空间不足时可以横向滚动。
         </p>
       </Examples>
+      <Api<ToolbarProps>
+        name="Toolbar"
+        types={['ToolbarProps']}
+        rows={[
+          [
+            ['aria-label'],
+            '必填工具栏名称。组件提供 toolbar 角色，Tab 进入或离开，左右键循环，Home 和 End 定位首尾。',
+          ],
+          [
+            ['leftSlot', 'centerSlot', 'rightSlot'],
+            '分别接收左、中、右区域的内容。可用原生按钮和带 href 的链接。焦点移动跳过隐藏或禁用项。',
+          ],
+          [['className', 'ref'], '传给外层 div。把工具栏放入相对定位的容器，窄屏时允许横向滚动。'],
+          [['frameClassName'], '为插槽所在的内层框架添加类名。'],
+          [
+            ['leftSlotClassName', 'centerSlotClassName', 'rightSlotClassName'],
+            '分别设置左、中、右插槽容器的类名。',
+          ],
+        ]}
+      />
     </>
   )
 }

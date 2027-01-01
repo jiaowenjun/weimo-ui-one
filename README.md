@@ -77,7 +77,7 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/toolbar.json
 
 - [Slider](./site/examples/slider.tsx) 用 `value` 和 `onValueChange` 控制数值，`step` 从 `min` 起算。
 - [Switch](./site/examples/switch.tsx) 用 `checked` 和 `onCheckedChange` 控制开关，可配[表单](./site/examples/switch-form.tsx)和状态文案。
-- [Toolbar](./site/examples/toolbar.tsx) 可直接放入原生按钮和链接。方向键在可用操作间切换，空间不足时横向滚动。若要复现[磨砂预览](./site/ToolbarPage.tsx)，另装 `button`。
+- [Toolbar](./site/examples/toolbar.tsx) 可直接放入原生按钮和链接。方向键在可用操作间切换，空间不足时横向滚动。若要复现[磨砂预览](./site/ToolbarPage.tsx)，另装 `button` 和 `glass-label`。
 
 三者均无新增运行依赖。单装各写入 3 个文件，合装共 7 个文件，共用一份主题。升级前先[逐文件核对本地修改](./docs/registry-delivery.md)。
 
