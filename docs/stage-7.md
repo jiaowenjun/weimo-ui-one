@@ -34,3 +34,4 @@
 | [`image-cutout`](../site/ImageCutoutPage.tsx) | `ImageCutout` | 5 / 0 | 1 | 核对跨域要求、容差和羽化边界、状态回调与临时资源。 |
 | [`document-view`](../site/DocumentViewPage.tsx) | `DocumentView` | 3 / 1 | 1 | 核对 WDF 只读边界、有效节点和无效文档诊断。 |
 | [`document-card`](../site/DocumentCardPage.tsx) | `DocumentCard` | 15 / 9 | 1 | 区分确认、快捷保存与持久化，核对模式、转换失败和命令引用。 |
+| [`composer`](../site/ComposerPage.tsx) | `Composer` | 17 / 9 | 1 | 核对草稿标识、空稿收起、保存失败、受控退场与焦点恢复。 |
