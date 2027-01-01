@@ -34,7 +34,7 @@ export default function AnimatedNumberPage() {
             <RotateCcw />
           </Button>
         </div>
-        <div className="stat-preview" aria-label="统计大数字预览">
+        <div className="stat-preview" role="group" aria-label="统计大数字预览">
           <AnimatedNumber
             className="stat-figure"
             value={value}

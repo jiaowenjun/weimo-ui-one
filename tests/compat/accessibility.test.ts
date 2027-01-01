@@ -26,8 +26,14 @@ for (const engine of [chromium, firefox]) {
         await expand(page)
         const report = await page.evaluate(async () => {
           const { violations, incomplete } = await axe.run(document)
+          // axe reports names on plain divs as incomplete. Require a suitable
+          // semantic role even if a browser happens to expose the name.
+          const invalid = incomplete.filter((rule) => rule.id === 'aria-prohibited-attr')
           return {
-            violations: violations.map((rule) => [rule.id, rule.nodes.map((node) => node.target)]),
+            violations: [...violations, ...invalid].map((rule) => [
+              rule.id,
+              rule.nodes.map((node) => node.target),
+            ]),
             review: incomplete.map((rule) => rule.id),
           }
         })

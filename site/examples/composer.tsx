@@ -7,7 +7,7 @@ export default function Example() {
   const trigger = useRef<HTMLButtonElement>(null)
   const count = useRef(0)
   return (
-    <div aria-label="新建内容示例">
+    <div role="group" aria-label="新建内容示例">
       {entries.map((id) => (
         <Composer
           key={id}

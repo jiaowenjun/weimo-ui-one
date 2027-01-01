@@ -459,7 +459,7 @@ h2 {
   font: inherit;
   color: var(--muted);
 }
-.card-list [role='group'],
+.card-tags,
 .card-options {
   display: flex;
   gap: 4px;

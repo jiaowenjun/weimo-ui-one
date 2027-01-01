@@ -15,5 +15,5 @@ function upload(_file: File, signal: AbortSignal) {
   })
 }
 export default function Example() {
-  return <ImageUploader aria-label="图片上传区域预览" upload={upload} />
+  return <ImageUploader role="group" aria-label="图片上传区域预览" upload={upload} />
 }

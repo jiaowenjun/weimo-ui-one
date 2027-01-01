@@ -10,7 +10,7 @@ export default function GlassLabelPage({ dark }: { dark: boolean }) {
     <>
       <Preview title="磨砂标签" hint="glass-label" glass={dark ? 'dark' : 'light'} toggle={false}>
         {() => (
-          <div aria-label="磨砂标签预览" className="label-preview">
+          <div role="group" aria-label="磨砂标签预览" className="label-preview">
             <GlassLabel>浮动栏</GlassLabel>
             <GlassLabel size="lg">页面标题</GlassLabel>
           </div>

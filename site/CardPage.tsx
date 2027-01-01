@@ -43,7 +43,7 @@ export default function CardPage() {
   return (
     <>
       <section className="card-list" aria-label="内容卡片" data-lines={lines}>
-        <Card aria-label="基础卡片预览">
+        <Card role="group" aria-label="基础卡片预览">
           <p>基础卡片在卡片材质上提供与笔记卡片一致的圆角与内边距。</p>
           <p>打开下方开关可以查看各分区的边界。</p>
         </Card>
@@ -53,6 +53,7 @@ export default function CardPage() {
         <Card
           title={title}
           actionSlot={menu}
+          role="group"
           aria-label="标题栏元信息区基础卡片预览"
           meta={meta}
           metaCollapsible
@@ -66,7 +67,7 @@ export default function CardPage() {
           meta={meta}
           actionSlot={menu}
           footerSlot={
-            <div role="group" aria-label="标签栏预览">
+            <div className="card-tags" role="group" aria-label="标签栏预览">
               {['笔记', '设计', 'weimo'].map((tag) => (
                 <Button key={tag} shape="pill" onClick={() => setAction(tag)}>
                   {tag}
