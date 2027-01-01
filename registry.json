@@ -133,6 +133,29 @@
           "target": "@components/weimo/_internal/theme.css"
         }
       ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:component",
+      "title": "浮动工具栏",
+      "description": "在三个位置排列常用操作，用方向键切换焦点。",
+      "files": [
+        {
+          "path": "registry/weimo/toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/toolbar.tsx"
+        },
+        {
+          "path": "registry/weimo/toolbar.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/toolbar.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        }
+      ]
     }
   ]
 }

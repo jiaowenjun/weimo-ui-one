@@ -1,6 +1,6 @@
 # 用 shadcn 安装与升级
 
-本地文档站提供[按钮](../README.md#安装按钮)和[标签导航](../README.md#安装标签导航)。在对应组件页展开「按需安装」即可复制完整的条目 URL 命令，无需配置命名空间。也可将 `@weimo` 配置为本站的 `/r/{name}.json` 完整地址。正式域名和版本尚未分配，`example.invalid` 仅为占位符。
+本地文档站提供[按钮](../README.md#安装按钮)、[标签导航](../README.md#安装标签导航)和[滑块、开关、浮动工具栏](../README.md#安装滑块开关和浮动工具栏)。在对应组件页展开「按需安装」即可复制完整的条目 URL 命令，无需配置命名空间。也可将 `@weimo` 配置为本站的 `/r/{name}.json` 完整地址。正式域名和版本尚未分配，`example.invalid` 仅为占位符。
 
 ## 1. 用户只选成品
 
@@ -65,6 +65,8 @@ npx shadcn add @weimo/button --dry-run
 | `button` | `button.tsx`、`button.module.css`、`_internal/theme.css` | 无 |
 | `tree` | `tree.tsx`、`tree.module.css`、`_internal/tree-state.ts`、`_internal/tag-actions.tsx`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
 | `breadcrumb` | `breadcrumb.tsx`、`breadcrumb.module.css`、`_internal/theme.css` | `@radix-ui/react-dropdown-menu` |
+| `slider`、`switch`、`toolbar` 中任一项 | 与安装名同名的 `.tsx`、`.module.css` 和 `_internal/theme.css` | 无 |
+| `slider`、`switch`、`toolbar` 合装 | 三个入口、三个 CSS Module、一份共享主题，共 7 份 | 无 |
 | `button` 与 `tree` 合装 | 两个入口、两个 CSS Module、两个树私有文件、一份共享主题，共 7 份 | 同单装 `tree` |
 
 静态站点一项一份 JSON，各自包含所需文件的完整内容。主题会出现在多个下载响应中，宿主磁盘上只有一个目标路径。分开统计下载字节、落盘文件、npm 依赖和浏览器实际请求。`tree` 的纯导航用法也会安装菜单包，首屏是否请求由构建产物和用法决定。
@@ -118,7 +120,7 @@ npx shadcn add @weimo/button --dry-run
 
 ### 已安装 Core 源码的宿主
 
-先保存应用内改动，检查既有的 `aliases.components`、导入路径及 CSS 覆盖。Core 与 One 的 `@weimo/slider`会同时指向 `weimo/slider.tsx`。即使使用不同的来源地址，目标仍会冲突。先用 `--dry-run` 和 `--diff` 在独立副本预演。拒绝覆盖后可能同时存在旧入口和新样式，命令及构建都可能成功。
+先保存应用内改动，检查既有的 `aliases.components`、导入路径及 CSS 覆盖。Core 与 One 的 `@weimo/slider` 会同时指向 `weimo/slider.tsx`。即使使用不同的来源地址，目标仍会冲突。先用 `--dry-run` 和 `--diff` 在独立副本预演。拒绝覆盖后可能同时存在旧入口和新样式，命令及构建都可能成功。
 
 验收同时检查入口摘要、样式导入、宿主既有文件、实际挂载与操作结果。手改文件单独审核合并并保留差异记录。只有最后一个调用方迁完才能清理旧的共享文件、主题和 peer 依赖。试验用的旧条目与候选必须在独立目录和服务中运行。只有通过验收的版本才提供对应的 `slider.json`。
 
@@ -128,6 +130,14 @@ npx shadcn add @weimo/button --dry-run
 
 ```sh
 npx shadcn add @weimo/button @weimo/tree --diff
+```
+
+**超过五个文件时**，shadcn 4.24.1 的 `--diff` 默认只展示前五个。三个控件的组合预演有七个文件，实测第六个 `toolbar.tsx` 的本地修改不会出现在摘要里。先列出文件，再按实际落盘路径补查未展示的文件。以下示例使用默认组件目录，别名不同请替换最后一项。该流程已在[升级回归](../tests/upgrade.test.ts)核对每个手改标记和预演前后的文件摘要。
+
+```sh
+npx shadcn@4.24.1 add @weimo/slider @weimo/switch @weimo/toolbar --dry-run
+npx shadcn@4.24.1 add @weimo/slider @weimo/switch @weimo/toolbar --diff
+npx shadcn@4.24.1 add @weimo/slider @weimo/switch @weimo/toolbar --diff src/components/weimo/toolbar.tsx
 ```
 
 仅检查已使用的项。若没有本地改动，可按提示更新并运行宿主测试。已有定制则在临时工作副本试装后逐文件合并。不要默认强制覆盖。共享文件发生不兼容变更时，发布说明要列出受影响入口、成组升级步骤和迁移示例。删除旧文件前确认它不再被其他入口引用。
@@ -149,9 +159,11 @@ pnpm snapshot 0.1.0-preview.2 "$archive" --check
 - `dist/` 只包含文档静态站与 `r/<版本>/`。站内完整命令和指南中的命名空间都使用这个固定版本。日常 `pnpm build` 继续使用无版本的本地 `/r/`。
 - `manifest.json` 在静态服务根目录之外，记录版本、干净工作区的 Git 提交、CLI 版本、锁文件 SHA-256、直接运行依赖和每一份静态文件的 SHA-256。无 Git 或有本地修改时 revision 为空，只作试验。校验模式按归档清单检查文件集合及内容，不重新构建。清单与验收结果应独立保管。
 
-运行 `pnpm test:release` 会在临时目录完成两次候选构建、HTTP 实装、独立静态目录部署、从部署地址复装以及文档推荐回切。默认使用临时构造的兼容上一版，浅克隆也可执行。要复现[本轮历史对照](./stage-3.md)，先按其中的升级步骤提取旧源码和对应站点，再执行以下命令。
+运行 `pnpm test:release` 会在临时目录完成两次候选构建、HTTP 实装、独立静态目录部署、从部署地址复装以及文档推荐回切。默认使用临时构造的兼容上一版，浅克隆也可执行。要复现[阶段 4 对照](./stage-4.md)，将阶段 3 末的清单、源码和文档站一起导出。版本路径只提供各自清单列出的条目。旧版没有的组件应返回 404。
 
 ```sh
+previous="$(mktemp -d)"
+git archive 50cb37a site registry registry.json | tar -xf - -C "$previous"
 WEIMO_PREVIOUS="$previous" WEIMO_ARCHIVE="$(mktemp -d)" pnpm test:release
 ```
 

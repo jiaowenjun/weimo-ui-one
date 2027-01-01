@@ -290,6 +290,14 @@
 :is(.button, .pair)[data-variant='glass'][data-bordered='false'] {
   border-color: transparent;
 }
+/* As in Core, tint the glass behind the icon, never over its strokes. */
+.button[data-variant='glass'][data-shape='icon'] {
+  isolation: isolate;
+  overflow: hidden;
+}
+.button[data-variant='glass'][data-shape='icon']::after {
+  z-index: -1;
+}
 .button[data-variant='glass']::after {
   content: '';
   position: absolute;

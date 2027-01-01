@@ -53,6 +53,7 @@ test('控件仅导出成品与约定类型，单装只带本项源码、样式�
   for (const [name, symbols, deps] of [
     ['slider', ['Slider', 'SliderProps'], []],
     ['switch', ['Switch', 'SwitchProps'], []],
+    ['toolbar', ['Toolbar', 'ToolbarProps'], []],
   ] as const) {
     const entry = catalog.items.find((item) => item.name === name)
     assert(entry?.files)

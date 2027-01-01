@@ -1,8 +1,7 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Ellipsis, Menu, Share } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
-import { Slider } from '../registry/weimo/slider'
-import { Switch } from '../registry/weimo/switch'
+import { Preview } from './Preview'
 import { Examples } from './Examples'
 import { SaveButton } from './examples/save'
 import save from './examples/save.tsx?raw'
@@ -10,65 +9,6 @@ import { StarButton } from './examples/star'
 import star from './examples/star.tsx?raw'
 import { TagButton } from './examples/tag'
 import tag from './examples/tag.tsx?raw'
-
-type PreviewProps = {
-  title: string
-  hint: string
-  glass?: 'dark' | 'light'
-  toggle?: readonly [name: string, off: string, on: string] | false
-  children: (checked: boolean) => ReactNode
-}
-
-function stripes(level: number) {
-  const position = (level - 12) / 88
-  const strength = Math.sin(position * Math.PI)
-  const stops = [220, 262, 316, 18, 44].map((hue, index) => {
-    const saturation = [58, 55, 50, 64, 72][index]! * strength
-    const lightness = level + (index - 2) * 8 * strength
-    return `hsl(${hue} ${saturation}% ${lightness}%) ${index * 48}px ${(index + 1) * 48}px`
-  })
-  return `repeating-linear-gradient(90deg, ${stops.join(', ')}) ${-position * 240}px 0`
-}
-
-function Preview({ title, hint, glass, toggle, children }: PreviewProps) {
-  const [checked, setChecked] = useState(toggle === undefined)
-  const [gray, setGray] = useState<number>()
-  useEffect(() => setGray(undefined), [glass])
-  const level = gray ?? (glass === 'dark' ? 12 : 100)
-  const [name, off, on] = toggle || ['启用' + title, '禁用', '启用']
-  return (
-    <section className="surface preview" aria-label={title}>
-      <div className="row">
-        <h2>
-          {title} <code>{hint}</code>
-        </h2>
-        {toggle !== false && (
-          <Switch
-            ariaLabel={name}
-            checked={checked}
-            labelOn={on}
-            labelOff={off}
-            onCheckedChange={setChecked}
-          />
-        )}
-      </div>
-      <div className="canvas" style={glass ? { background: stripes(level) } : undefined}>
-        {children(checked)}
-      </div>
-      {glass && (
-        <div className="shade">
-          <Slider
-            ariaLabel={title + '背景灰度'}
-            min={12}
-            max={100}
-            value={level}
-            onValueChange={setGray}
-          />
-        </div>
-      )}
-    </section>
-  )
-}
 
 const samples = [
   { name: '文字', Demo: SaveButton, source: save },

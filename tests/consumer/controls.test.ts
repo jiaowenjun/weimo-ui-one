@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
+import { checkToolbar } from '../components/toolbar.checks.ts'
 import { checkSwitch } from '../components/switch.checks.ts'
 import { checkSlider } from '../components/slider.checks.ts'
 import { temporaryDirectory } from './fixture.ts'
@@ -18,7 +19,7 @@ import {
 } from './host.ts'
 
 const profiles: Profile[] = process.argv.includes('--presets') ? ['base', 'radix'] : ['minimal']
-const checks = { slider: checkSlider, switch: checkSwitch }
+const checks = { slider: checkSlider, switch: checkSwitch, toolbar: checkToolbar }
 for (const profile of profiles) {
   for (const [name, check] of Object.entries(checks)) {
     // The three slider installations with golden screenshots run separately on macOS.

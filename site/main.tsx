@@ -14,6 +14,8 @@ const SliderPage = lazy(() => import('./SliderPage'))
 
 const SwitchPage = lazy(() => import('./SwitchPage'))
 
+const ToolbarPage = lazy(() => import('./ToolbarPage'))
+
 const modes = {
   auto: { next: 'light', label: '切换到浅色主题', Icon: Monitor },
   light: { next: 'dark', label: '切换到深色主题', Icon: Sun },
@@ -167,6 +169,7 @@ function App() {
               {selected.name === 'breadcrumb' && <BreadcrumbPage />}
               {selected.name === 'slider' && <SliderPage />}
               {selected.name === 'switch' && <SwitchPage />}
+              {selected.name === 'toolbar' && <ToolbarPage dark={dark} />}
             </Suspense>
           </>
         ) : (

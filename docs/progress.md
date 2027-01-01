@@ -1,8 +1,8 @@
 # 开发进度与 Mac 换机指南
 
-2027-01-01 · `main` · [阶段 3 交付工具 34da77b](https://github.com/jiaowenjun/weimo-ui-one/commit/34da77baf632d356a48244802a8305c04989f08f) · [验收记录](./stage-3.md)
+2027-01-01 · `main` · [阶段 4 控件验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**阶段 3 已完成本地试接和发布演练，下一步是阶段 4 的 Core 其余成品。** One 可独立构建、安装、升级与回退。Douban 和 Biji 只在本地试接分支修改，各自 main 继续使用原组件。版本化 Registry 只在隔离环境演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+**阶段 4 已完成滑块、开关、浮动工具栏三项，下一组是菜单和对话框。** One 可独立构建、安装、升级与回退。Douban 和 Biji 只在本地试接分支修改，各自 main 继续使用原组件。版本化 Registry 只在隔离环境演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 
 ## 在另一台 Mac 启动
 
@@ -23,7 +23,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 打开 [标签树](http://127.0.0.1:4173/components/tree/)、[标签面包屑](http://127.0.0.1:4173/components/breadcrumb/) 或 [按钮](http://127.0.0.1:4173/components/button/)。展开「按需安装」可复制当前站点的命令。试装时保持预览服务运行，在已初始化 shadcn 的**宿主项目**里执行命令。端口被占用时改用空闲端口，命令以站点显示为准。
 
-日常开发用 `pnpm dev`。站点热更新后，若要让安装结果也包含最新源码，在另一个终端执行 `pnpm build:registry`。生产预览读取 `dist/`，变更后重新 `pnpm build` 并刷新。切换机器时重新安装依赖和浏览器，构建产物由源码生成。
+日常开发用 `pnpm dev`。本机开发服务使用 5173 端口时可直接打开[滑块](http://127.0.0.1:5173/components/slider/)、[开关](http://127.0.0.1:5173/components/switch/)或[浮动工具栏](http://127.0.0.1:5173/components/toolbar/)。站点热更新后，若要让安装结果也包含最新源码，在另一个终端执行 `pnpm build:registry`。生产预览读取 `dist/`，变更后重新 `pnpm build` 并刷新。切换机器时重新安装依赖和浏览器，构建产物由源码生成。
 
 ## 当前可用范围
 
@@ -32,17 +32,20 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 | `button` | [Button](../registry/weimo/button.tsx) · [预览](../site/ButtonPage.tsx) | 文本、图标与胶囊共用入口。检查禁用、移除、磨砂背景与降级 |
 | `tree` | [TagTree](../registry/weimo/tree.tsx) · [状态计算](../registry/weimo/_internal/tree-state.ts) · [分面](../site/examples/facets.tsx) | 按 `children` 定层级。受控展开等待宿主回传，选中项的祖先保持可见。纯导航不请求行菜单 |
 | `breadcrumb` | [TagBreadcrumb](../registry/weimo/breadcrumb.tsx) · [联动](../site/examples/linked.tsx) | 上级返回完整路径，省略菜单保留中间层级，非路径层级使用 `items` |
+| `slider` | [Slider](../registry/weimo/slider.tsx) · [示例](../site/examples/slider.tsx) | 步长、禁用、表单、鼠标或触摸拖动、打断动画 |
+| `switch` | [Switch](../registry/weimo/switch.tsx) · [表单](../site/examples/switch-form.tsx) | 状态文字、空格与回车、约束校验、受控重置 |
+| `toolbar` | [Toolbar](../registry/weimo/toolbar.tsx) · [示例](../site/examples/toolbar.tsx) | 三槽、点击穿透、方向键、操作移除后焦点、窄屏滚动 |
 
-仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、菜单和共享主题随需要它们的组件交付。滑块已在[阶段 4](./stage-4.md)进入正式清单。Agent、OCR 及下载的调研项目源码均不在交付范围。
+仅通过官方 shadcn CLI 分发。[registry.json](../registry.json) 是安装清单，`registry/weimo/` 是站点和安装共用的源码。行、菜单和共享主题随需要它们的组件交付。[阶段 4 首批三项](./stage-4.md)各自可以单装，无新增运行包。Agent、OCR 及下载的调研项目源码均不在交付范围。
 
 **视觉复核**　在深浅主题下选择「研究 / 论文 / 已发表」，移开指针。三级行缩进 42px，圆角 8px，只有一层中性底色，左侧无亮条。点击面包屑「研究」可返回上级。窗口宽度低于 700px 时检查侧栏与遮罩同步进退。站点沿用 Core 的简洁预览卡，说明和源码默认收起。
 
 ## 验收与定位
 
-- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 3 的检查共 65 项。远端结果见 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。
+- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 4 首批验收共 75 项。远端结果见 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
 - Linux WebKit 冷启动时可能在第一次悬停前等待稳定帧超时。`test:site` 逐文件执行，首个文本按钮悬停最多等待 15 秒。Chromium 磨砂回归分别模拟「降低透明度」开启和关闭，核对不透明底色和正常磨砂前景。
-- CI 在 Linux 执行 `pnpm check:delivery`（59 项），在 macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
+- CI 在 Linux 执行 `pnpm check:delivery`（69 项），在 macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
 - [阶段 2 记录](./migration-baseline.md#阶段-2-的标签导航验收)与[阶段 3 记录](./stage-3.md)包含安装增量、行为差异与回退方式。[交付契约](./registry-delivery.md)说明如何核对实际落盘文件。CLI 退出成功后仍需确认文件和导入路径。
 - 仓库已包含[复验基准](../tests/migration/golden/)。原机的 `.backups/`、调研项目源码及应用构建未上传。
 
@@ -67,20 +70,22 @@ pnpm --filter weimo-ui-core-site... --filter weimo-ui-tagtree-site... build
 
 ## 复验升级、部署和回退
 
-在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。要对照阶段 3 与当前版本，使用包含 `3cd7d33` 的完整 Git 历史。
+在 One 根目录执行。普通 `pnpm check` 会自动使用临时兼容样例，浅克隆也能运行。使用完整 Git 历史时分两组复核。升级测试需要树的真实样式差异，取 `3cd7d33`。版本化快照取 `50cb37a` 的三个入口，与当前六个入口对照。
 
 ```sh
 pnpm build
+upgrade="$(mktemp -d)"
 previous="$(mktemp -d)"
 archive="$(mktemp -d)"
 git archive 50cb37a site registry registry.json | tar -xf - -C "$previous"
-WEIMO_PREVIOUS="$previous" pnpm test:upgrade
+git archive 3cd7d33 registry registry.json | tar -xf - -C "$upgrade"
+WEIMO_PREVIOUS="$upgrade" pnpm test:upgrade
 WEIMO_PREVIOUS="$previous" WEIMO_ARCHIVE="$archive" pnpm test:release
 pnpm snapshot 0.1.0-preview.1 "$archive" --check
 pnpm snapshot 0.1.0-preview.2 "$archive" --check
 ```
 
-每次用新的归档目录。保留两版 dist 和各自的 manifest.json，勿提交构建结果。需要复现本轮构建工具与文档站时，检出 `34da77b`。常规开发以最新 main 为准。演练不向外部上传产物。完整分发与回退方式见[交付规则](./registry-delivery.md#6-版本快照与首次发布演练)。
+每次用新的归档目录。保留两版 dist 和各自的 manifest.json，勿提交构建结果。阶段 3 原始演练步骤见[历史记录](./stage-3.md)。常规开发以最新 main 为准。演练不向外部上传产物。完整分发与回退方式见[交付规则](./registry-delivery.md#6-版本快照与首次发布演练)。
 
 ## 复查两个应用（可选）
 
@@ -103,4 +108,4 @@ node scripts/trials/baseline.ts "$trials"
 
 ## 下一阶段
 
-先按[阶段 4 计划](./implementation-plan.md#阶段-4--core-其余成品)对照原 Core 的控件与现有试迁样例。每个成品独立验收，未通过者不进入公开清单。现有三个入口的回归和两份预览回退演练保持启用。未启动阶段 4 或生产发布。
+按[阶段 4 计划](./implementation-plan.md#阶段-4--core-其余成品)继续对照原 Core 的 `menu`、`dialog`，逐个迁移、验收和提交。优先检查独立命令、子菜单、嵌套焦点、重复提交、失败留值和打开时换肤。现有六项入口和两份预览回退演练保持启用。展示与布局组尚未启动，生产发布仍需单独确认。

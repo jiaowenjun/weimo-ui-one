@@ -40,8 +40,9 @@
 | 标签树与面包屑 | React 状态、纯函数、语义化 HTML 和 CSS Modules | 维护完整标签、同级互斥和祖先保护即可。层级、计数、键盘操作与动效可分别测试 |
 | 标签行操作、长路径折叠、通用菜单 | [Radix Dropdown Menu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu) | 将菜单定位、方向键、Esc 关闭和焦点恢复交给同一套原语。菜单项结构及事件在内部转换 |
 | 对话框和侧栏 | [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) 与局部 CSS | 对话框和窄屏侧栏共用焦点管理，侧栏从侧边滑入。滑动手势独立评估 |
-| 滑块试验 | 优先保留原生 range 和局部绘制 | 阶段 1 验证盒模型、键盘、鼠标和分发。阶段 4 再以步长、禁用、触摸和边界值决定是否需要 Radix Slider |
-| 开关和工具栏 | [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/introduction) 对应的分包 | 按实际引用声明 `@radix-ui/react-switch`、`@radix-ui/react-toolbar` 等依赖。锁文件和组合安装测试检查版本重复 |
+| 滑块 | 原生 range 和局部绘制 | [阶段 4](./stage-4.md)验证小数步长、禁用、触摸、表单、动画中断和边界值，保留原版拖动行为 |
+| 开关 | 原生 checkbox 与 switch 语义 | 直接使用浏览器的表单、约束与空格行为，补齐原站回车操作，保留受控回传和轨道动画 |
+| 浮动工具栏 | 三个 React 插槽与原生按钮、链接 | 保留 Core 的组合方式，方向键能跨已有按钮组移动。无需给宿主的每个操作加一层包装或单独安装子项 |
 | 按钮、卡片、统计和静态内容 | 原生 HTML、React 和 CSS | 无需为静态内容或简单按钮加载交互库。具体功能需要弹层时再按项声明 |
 
 [Base UI Menu](https://base-ui.com/react/components/menu) 也能覆盖标签行操作，[Drawer](https://base-ui.com/react/components/drawer) 支持滑动手势。旧侧栏已有向左滑动关闭功能。Radix 是候选，必须同时验证手势、焦点与断点切换后方可替换。下表的体积实验不包含抽屉。Weimo 自身仅使用一套交互原语。

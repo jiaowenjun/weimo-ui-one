@@ -16,6 +16,8 @@ weimo-ui-one/
     slider.module.css
     switch.tsx
     switch.module.css
+    toolbar.tsx
+    toolbar.module.css
     tree.tsx
     tree.module.css
     breadcrumb.tsx
@@ -38,7 +40,7 @@ weimo-ui-one/
 
 | 位置 | 负责什么 | 不应依赖什么 |
 | --- | --- | --- |
-| `button.tsx`、`tree.tsx`、`breadcrumb.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
+| `button.tsx`、`tree.tsx`、`breadcrumb.tsx`、`slider.tsx`、`switch.tsx`、`toolbar.tsx` | 用户 API、语义 DOM、交互组合、受控与非受控状态 | 站点、旧项目、其他成品的内部路径、宿主工具别名 |
 | `_internal/tree-state.ts` | 索引、祖先、展开决策及选择意图的纯计算 | React 运行时、DOM、菜单库、网络 |
 | `_internal/tag-actions.tsx` | 菜单原语、动作展示、焦点恢复、Portal 目标 | 树组件本身、业务权限、路由、存储 |
 | CSS Module | 组件布局、状态选择器、响应式细节 | 其他成品类名、宿主 DOM 顺序、品牌名 |
@@ -192,7 +194,20 @@ export type TagTreeProps = {
 
 `maxVisible` 默认为 4，最少显示首尾两级。超出限制时将中间层级放进菜单。上级按钮和省略菜单都向 `onSelect` 回传完整值，由宿主更新路径。省略回调时仅展示路径。`label` 定义导航的可访问名称，`prefix`、`separator` 自定义前缀和分隔符。局部换肤的 `portalContainer` 语义与树一致。面包屑直接引入 Radix 菜单，单装无需树的私有状态与操作文件。见[独立示例](../site/examples/levels.tsx)和[联动示例](../site/examples/linked.tsx)。
 
-## 5. 后续成品沿用的边界
+## 5. Core 控件
+
+[Slider](../registry/weimo/slider.tsx) 和 [Switch](../registry/weimo/switch.tsx) 均为受控组件。`ariaLabel` 是稳定的可访问名称。`name`、`form` 和 `disabled` 交给原生表单控件。回调只报告意图，展示值由宿主回传。
+
+- 滑块的 `min`、`max` 和 `value` 是数值，`onValueChange` 返回数值。步长从下界开始，默认 1。未对齐时取最近的有效档位，最后一档不超过上界。上下界相同或反向时固定为下界并禁用。
+- 开关的 `checked` 与 `onCheckedChange` 使用布尔值。`labelOn`、`labelOff` 是可选的状态提示，点击文字保持原状态。`value` 只用于选中时的表单值。`required` 使用原生校验，重置由宿主 `onReset` 更新受控值。
+
+[Toolbar](../registry/weimo/toolbar.tsx) 要求提供 `aria-label`。根节点为横向工具栏，`ref` 指向根 div。沿用 `leftSlot`、`centerSlot`、`rightSlot`，保留 `className`、`frameClassName` 和三个 `*SlotClassName`。应用负责操作内容、路由与权限。放入相对定位的容器时默认浮在顶部，普通布局可通过自有类改成静态定位。
+
+- 在当前工具栏的可见可用 `button` 和 `a[href]` 之间保留一个 Tab 停靠点。左右键循环，RTL 反转方向，Home / End 直达首尾。内部工具栏、输入框和滑块自己处理按键。
+- 聚焦操作移除或禁用时，优先选择同一位置的下一项，末项消失则退到前一项。焦点在外部时不抢焦点。卸载时断开观察并还原原先的 tabindex。
+- 空白区域默认让下层接收指针事件。内容超过可用宽度时本栏横向滚动，键盘切换会将目标带入视口。独立安装可直接放原生操作。[文档站](../site/ToolbarPage.tsx)另用 `button` 演示磨砂效果，预览标题仅供站点使用。
+
+## 6. 后续成品沿用的边界
 
 | 场景 | 留在组件内 | 留给应用 | 必须先验证的风险 |
 | --- | --- | --- | --- |

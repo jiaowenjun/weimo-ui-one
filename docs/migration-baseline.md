@@ -121,3 +121,15 @@ diff -ru -x versions.json tests/migration/golden "$next/observed"
 | Biji | `c829820` | `cdd3f37` | 受控展开、游客菜单、路径重映射、取消和确认删除、回焦、窄屏抽屉 |
 
 两条分支均名为 `trial/one-stage3`，只保存在各自本地仓库。应用原版仍在各自 main。复查旧版时从原版提交新建工作树，保留当前改动。验证脚本、增量、复现条件、实际差异和预览回退点见[阶段 3 验收记录](./stage-3.md)。版本化演练的旧 Registry 来自 One 的 `3cd7d33`，不要用滑块样例代替它。
+
+## 阶段 4 的控件基准
+
+[验收记录](./stage-4.md)以 One `50cb37a` 的三个入口和原仓库 `4ddb134` 的 Core 0.4.0 为起点。用独立导出的原站比较，未改变阶段 1 的滑块截图、历史交互反例或允许差异。复核时在同一浏览器、相同明暗偏好、DPR 1 与 1100 × 850 视口操作，等待页面字体与过渡完成。
+
+| Core 文档路由（相对 `/weimo-ui/core/`） | One 路由 | 复核方式 |
+| --- | --- | --- |
+| `components/slider/` | `/components/slider/` | 比较 0、50、100 及方向键、端点、点击事件。正式条目直接与[旧版截图](../tests/migration/golden/)比较 |
+| `components/labeled-switch/` | `/components/switch/` | 固定在同一整数坐标和底色，截取两态轨道。另量文字框与间距，比较点文字、空格、回车、点轨道的事件 |
+| `components/bar/` 的 FloatBar | `/components/toolbar/` | 同一 672 × 80px 预览画布，居中截取 592 × 28px 工具栏。Core 的磨砂层在祖先样式变化时交替平移 0.001px，取其回到原位时的截图。另测按压、换色、焦点和窄屏 |
+
+`pnpm check` 依赖本仓库已审核的滑块基准，以及开关、工具栏的几何和交互断言。跨站截图是开发时的额外实测，不要求 CI 克隆原仓库。跨版本复验分别使用 `3cd7d33` 的树升级差异和 `50cb37a` 的旧版文档及 Registry，见[换机步骤](./progress.md#复验升级部署和回退)。

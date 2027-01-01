@@ -15,6 +15,7 @@ test('组件目录与 Registry 一致，详情页和接入指南可直接访问'
     'tag-actions',
     'delivery-probe',
     'slider-probe',
+    'toolbar-button',
     'retired',
     'theme',
     'missing',

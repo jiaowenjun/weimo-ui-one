@@ -2,7 +2,7 @@
 
 **首个发布目标是让用户在自己的应用里独立装好、用好并安全升级一个成品。** 先用 `button` 验证最小安装，再用 `tree` 验证复杂交互与私有依赖。先通过验收的成品可以独立发布，未成熟的功能继续留在候选中。
 
-**当前进度**　已采纳 [One 渐进迁移](./core-migration-assessment.md)。阶段 0 至 3 已通过本地验收，文档站可独立安装 `button`、`tree` 和 `breadcrumb`。已完成[应用试接与预览回退](./stage-3.md)。尚未向外部发布，阶段 4 待启动。[23 个候选入口](./component-inventory.md)覆盖 25 个使用场景，agent 与 OCR 排除在外。设计依据见[三库源码调研](./component-library-research.md)与[品牌交互预览](./theme-preview.html)。
+**当前进度**　已采纳 [One 渐进迁移](./core-migration-assessment.md)。阶段 0 至 3 已通过本地验收，已完成[应用试接与预览回退](./stage-3.md)。[阶段 4 控件组](./stage-4.md)已通过本地验收，文档站可独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch` 和 `toolbar`。弹层、展示、布局仍待执行，尚未向外部发布。[23 个候选入口](./component-inventory.md)覆盖 25 个使用场景，agent 与 OCR 排除在外。设计依据见[三库源码调研](./component-library-research.md)与[品牌交互预览](./theme-preview.html)。
 
 ## 一、这次调整了什么
 
@@ -89,10 +89,12 @@
 
 | 分组 | 候选 | 独立验收 |
 | --- | --- | --- |
-| 控件 | `slider`、`switch`、`toolbar` | 比较原生滑块与需求，验证步长、禁用、触屏、表单同步、方向键和窄屏溢出 |
+| 控件（已通过） | `slider`、`switch`、`toolbar` | 比较原生滑块与需求，验证步长、禁用、触屏、表单同步、方向键和窄屏溢出 |
 | 弹层 | `menu`、`dialog` | 独立命令、子菜单、嵌套焦点、提交防重、失败留值、打开时换肤 |
 | 展示 | `card`、`glass-label`、`animated-number`、`notice` | 空位、媒体对比、动画中断、负数小数、状态播报和清理 |
 | 布局 | `sidebar` | 699 / 700 / 701px 断点、向左滑动关闭、焦点与滚动恢复 |
+
+**控件验收**　[按顺序迁入的三项记录](./stage-4.md)包含原站对照、安装增量与浏览器回归。原生 range 和 checkbox 已覆盖步长、表单与受控回传。工具栏复用 Core 三槽接口，直接管理插槽内原生按钮和链接的焦点。三项均无新增运行依赖。下一组从 `menu` 和 `dialog` 开始。
 
 ### 阶段 5 · 业务包
 

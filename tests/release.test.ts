@@ -130,7 +130,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     const sample = (name: string) =>
       readFileSync('site/examples/' + name + '.tsx', 'utf8').replaceAll('../../registry/', '@/parts/')
     put(host, 'src/save.tsx', sample('save'))
-    const controls = ['slider', 'switch'].filter((name) => names.includes(name))
+    const controls = ['slider', 'switch', 'toolbar'].filter((name) => names.includes(name))
     for (const name of controls) put(host, 'src/' + name + '.tsx', sample(name))
     const imports = controls
       .map((name, i) => 'import { Example as Control' + i + ' } from "./' + name + '"')
@@ -163,6 +163,13 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
       const toggle = page.getByRole('switch', { name: '启用' })
       await toggle.press('Space')
       assert.equal(await toggle.isChecked(), false)
+    }
+    if (controls.includes('toolbar')) {
+      const favorite = page
+        .getByRole('toolbar', { name: '笔记操作' })
+        .getByRole('button', { name: '收藏' })
+      await favorite.click()
+      assert.equal(await favorite.getAttribute('aria-pressed'), 'true')
     }
     await page.close()
   }
@@ -207,6 +214,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
       'theme',
       'retired',
       'slider-probe',
+      'toolbar-button',
       'unknown',
     ]) {
       assert.equal((await fetch(origin + prefix(id) + name + '.json')).status, 404, name)

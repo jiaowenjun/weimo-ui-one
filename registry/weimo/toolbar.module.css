@@ -1,0 +1,108 @@
+:where(.root) {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 1;
+  min-inline-size: 0;
+  pointer-events: none;
+}
+.frame {
+  display: grid;
+  min-inline-size: min-content;
+  grid-template-columns: minmax(max-content, 1fr) max-content minmax(max-content, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.center {
+  justify-content: center;
+}
+.right {
+  justify-content: flex-end;
+}
+.slot > * {
+  pointer-events: auto;
+  flex: none;
+}
+
+/* Keep the glass shadows unclipped and the empty area transparent to clicks
+   until the toolbar actually needs a scrollable viewport. */
+.root[data-overflow] {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  pointer-events: auto;
+  padding-block: 8px;
+  margin-block: -8px;
+  scrollbar-width: thin;
+}
+.root[data-overflow] .frame {
+  padding-inline: 6px;
+}
+
+/* Bare native actions get a default treatment. Custom controls own their surface. */
+.slot > :is(button, a[href]):not([class], [hidden]) {
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  min-height: 28px;
+  min-width: 28px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--wm-text);
+  background: var(--wm-surface);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 4%),
+    0 2px 8px rgb(0 0 0 / 6%);
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.slot > :is(button, a[href]):not([class]):focus-visible {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+.slot > button:not([class]):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.slot > button:not([class])[aria-pressed='true'] {
+  background: var(--wm-selected);
+  color: var(--wm-selected-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .slot > :is(button:enabled, a[href]):not([class]):hover {
+    background-color: var(--wm-subtle);
+  }
+}
+.slot > :is(button:enabled, a[href]):not([class]):active {
+  transform: scale(1.05);
+}
+@media (pointer: coarse) {
+  .slot > :is(button, a[href]):not([class], [hidden]) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot > :is(button, a[href]):not([class], [hidden]) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .slot > :is(button, a[href]):not([class], [hidden]) {
+    border-color: ButtonText;
+  }
+}

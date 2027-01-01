@@ -96,6 +96,35 @@ test('预览版双向混装、定制保护与宿主 Git 回退', { timeout: 360_
 
     if (first === 'button') {
       assert.notDeepEqual(locks, packages)
+      // The original button and the new controls must share a single theme.
+      const controls = ['slider', 'switch', 'toolbar']
+      await add(...controls)
+      checkInstallation(host, process.cwd(), parts, merged, ...controls)
+      assert.equal(sourceSnapshot(host).size - merged.size, 6)
+      assert.deepEqual(packageSnapshot(host), packages)
+      for (const name of controls) {
+        appendFileSync(join(host, 'src', parts, 'weimo', name + '.tsx'), '\n// custom-' + name + '\n')
+      }
+      const customized = sourceSnapshot(host)
+      const preview = (...options: string[]) =>
+        shadcn(host, 'add', ...controls.map((name) => '@weimo/' + name), ...options)
+      const plan = await preview('--dry-run')
+      for (const name of controls) assert(plan.includes(name + '.tsx'), plan)
+      assert.deepEqual(sourceSnapshot(host), customized)
+      assert.deepEqual(packageSnapshot(host), packages)
+      // The CLI only prints the first five files of a combined diff. Check all
+      // three customized entries, including files beyond that preview.
+      const summary = await preview('--diff')
+      assert.deepEqual(sourceSnapshot(host), customized)
+      assert.deepEqual(packageSnapshot(host), packages)
+      for (const name of controls) {
+        const file = 'src/' + parts + '/weimo/' + name + '.tsx'
+        const report = summary.includes(file) ? summary : await preview('--diff', file)
+        assert(report.includes(file), report)
+        assert(report.includes('custom-' + name), report)
+        assert.deepEqual(sourceSnapshot(host), customized)
+        assert.deepEqual(packageSnapshot(host), packages)
+      }
       await commit('combined')
       await git('restore', '--source=HEAD~1', '--staged', '--worktree', '--', ...tracked)
       await run(host, 'npm', 'ci', '--include=dev')
