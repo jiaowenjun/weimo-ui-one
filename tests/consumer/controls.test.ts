@@ -6,6 +6,7 @@ import { chromium, webkit } from 'playwright'
 import { serve } from '../browser.ts'
 import { checkMiniSite } from '../components/mini-site.checks.ts'
 import { checkHeatmap } from '../components/heatmap.checks.ts'
+import { checkStats } from '../components/stats.checks.ts'
 import { checkSiteShell } from '../components/site-shell.checks.ts'
 import { checkCard } from '../components/card.checks.ts'
 import { checkGlassLabel } from '../components/glass-label.checks.ts'
@@ -43,11 +44,13 @@ const checks = {
   card: checkCard,
 }
 const business = {
+  stats: checkStats,
   heatmap: checkHeatmap,
   'mini-site': checkMiniSite,
   'site-shell': checkSiteShell,
 }
 const fileCounts: Record<string, number> = {
+  stats: 5,
   heatmap: 4,
   'mini-site': 8,
   'glass-label': 5,
@@ -139,4 +142,29 @@ for (const profile of profiles) {
       }
     })
   }
+}
+
+if (profiles.includes('minimal')) {
+  test('应用布局、单页、热力图和统计组 · 合装与倒序逐项添加均写入 22 份文件', async (t) => {
+    const names = ['site-shell', 'mini-site', 'heatmap', 'stats']
+    const url = await serve(t, process.cwd())
+    const combined = temporaryDirectory(t)
+    const parts = await createHost(combined, 'minimal', url)
+    const before = sourceSnapshot(combined)
+    const add = (host: string, items: string[]) =>
+      shadcn(host, 'add', ...items.map((name) => '@weimo/' + name), '-y')
+    await add(combined, names)
+    checkInstallation(combined, process.cwd(), parts, before, ...names)
+    const installed = sourceSnapshot(combined)
+    assert.equal(installed.size - before.size, 22)
+    const reverse = temporaryDirectory(t)
+    await createHost(reverse, 'minimal', url)
+    for (const name of names.toReversed()) await add(reverse, [name])
+    assert.deepEqual(sourceSnapshot(reverse), installed)
+    assert.deepEqual(dependencies(reverse), dependencies(combined))
+    const locks = packageSnapshot(reverse)
+    await add(reverse, ['animated-number', 'button', 'glass-label', 'sidebar'])
+    assert.deepEqual(sourceSnapshot(reverse), installed)
+    assert.deepEqual(packageSnapshot(reverse), locks)
+  })
 }

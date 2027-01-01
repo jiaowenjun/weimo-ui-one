@@ -73,6 +73,11 @@ npx shadcn add @weimo/button --dry-run
 | `card`、`animated-number` 中任一项 | 入口、CSS Module 与共享主题，共 3 份 | 无 |
 | `glass-label`、`notice` 中任一项 | 入口、CSS Module、`_internal/glass.ts`、`_internal/glass.module.css` 和共享主题，共 5 份 | 无 |
 | `sidebar` | `sidebar.tsx`、`sidebar.module.css`、`_internal/theme.css`，共 3 份 | 无 |
+| `site-shell` | 入口与样式、共享站点逻辑与样式、完整的 sidebar、button 和 glass-label，去重共 13 份 | `lucide-react` |
+| `mini-site` | 入口与样式、共享站点逻辑与样式、完整的 button，共 8 份 | `lucide-react` |
+| `heatmap` | 入口与样式、私有日期模型、共享主题，共 4 份 | 无 |
+| `stats` | 入口与样式、完整的 animated-number，共 5 份 | 无 |
+| 四个业务组件合装 | 共 22 份，完整清单 17 项合装共 42 份 | 本组仅 `lucide-react` |
 | 四个展示组件合装 | 四个入口、四个 CSS Module、共享主题、私有底图采样和磨砂材质，共 11 份 | 无 |
 | `button` 与 `tree` 合装 | 两个入口、两个 CSS Module、两个树私有文件、一份磨砂采样、一份共享主题，共 8 份 | 同单装 `tree` |
 

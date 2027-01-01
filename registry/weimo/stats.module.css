@@ -1,0 +1,43 @@
+.stats {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 243px;
+  min-width: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 auto 12px;
+  font:
+    400 16px/1.55 'Segoe UI',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+.item {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.value {
+  max-width: 100%;
+  color: light-dark(hsl(0 0% 28%), hsl(0 0% 64%));
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.label {
+  max-width: calc(100% - 1px);
+  margin: 8px 0 0 1px;
+  color: light-dark(hsl(0 0% 74%), hsl(0 0% 35%));
+  font-size: 13px;
+  line-height: 1;
+}

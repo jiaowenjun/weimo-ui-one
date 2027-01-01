@@ -503,6 +503,39 @@
           "target": "@components/weimo/_internal/heatmap.ts"
         }
       ]
+    },
+    {
+      "name": "stats",
+      "type": "registry:component",
+      "title": "统计组",
+      "description": "横向比较多项指标，数字变化时平滑滚动，支持逐项格式化和自定义内容。",
+      "files": [
+        {
+          "path": "registry/weimo/stats.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/stats.tsx"
+        },
+        {
+          "path": "registry/weimo/stats.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/stats.module.css"
+        },
+        {
+          "path": "registry/weimo/_internal/theme.css",
+          "type": "registry:file",
+          "target": "@components/weimo/_internal/theme.css"
+        },
+        {
+          "path": "registry/weimo/animated-number.tsx",
+          "type": "registry:component",
+          "target": "@components/weimo/animated-number.tsx"
+        },
+        {
+          "path": "registry/weimo/animated-number.module.css",
+          "type": "registry:file",
+          "target": "@components/weimo/animated-number.module.css"
+        }
+      ]
     }
   ]
 }

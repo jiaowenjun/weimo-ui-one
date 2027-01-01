@@ -164,6 +164,7 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     }
     put(host, 'src/save.tsx', sample('save'))
     const controls = [
+      'stats',
       'heatmap',
       'sidebar',
       'notice',
@@ -280,6 +281,15 @@ function NestedDrawer(){
     if (controls.includes('card')) {
       await page.getByRole('button', { name: '展开元信息' }).click()
       await page.getByText('更新于今天 14:06').waitFor()
+    }
+    if (controls.includes('stats')) {
+      const stats = page.getByRole('group', { name: '笔记统计' })
+      await stats.getByText('1.2', { exact: true }).waitFor()
+      assert.deepEqual(await stats.locator(':scope > div > span:last-child').allTextContents(), [
+        '笔记',
+        '万字',
+        '天',
+      ])
     }
     if (controls.includes('heatmap')) {
       const today = page.locator('[aria-current=date]')

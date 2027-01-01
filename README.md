@@ -2,7 +2,7 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site` 和 `heatmap`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap` 和 `stats`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
@@ -143,6 +143,24 @@ export function NotesNavigation() {
 ```
 
 `drawerAction` 可替换内置关闭按钮。抽屉中使用 One 菜单时，通过 `portalRef` 取得挂载节点并交给 `Menu` 的 `portalContainer`，让菜单与焦点留在抽屉内。详见[布局与嵌套示例](./docs/source-architecture.md#8-侧边栏)。
+
+## 安装页面布局和统计组件
+
+每行是一条独立命令。选择所需的入口，示例地址指向本地生产预览。
+
+```sh
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/site-shell.json
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/mini-site.json
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/heatmap.json
+npx shadcn@4.24.1 add http://127.0.0.1:4173/r/stats.json
+```
+
+- [SiteShell](./site/examples/site-shell.tsx) 用于带导航的页面。通过 `activeItemId` 控制当前页，或用 `sidebar` 自定义整块侧栏。切换到抽屉时保留正文状态。
+- [MiniSite](./site/examples/mini-site.tsx) 用于全宽单页。只传 `siteName` 和正文即可，标题区可选。两种布局默认管理页面标题，主题只作用于当前页面容器。
+- [Heatmap](./site/examples/heatmap.tsx) 接收 `{ date, count }` 数组。日期按本地 `YYYY-MM-DD` 表示，用 `onDateSelect` 更新 `activeDate`。
+- [Stats](./site/examples/stats.tsx) 接收 `{ key, value, label, format }` 数组。数字更新时滚动，缺失值显示为「—」。无需另装滚动数字。
+
+示例里的相对引用按实际安装目录替换，例如 `import { Stats } from "@/components/weimo/stats"`。查看[实装范围和原版对照](./docs/stage-5.md)。
 
 ## 本地预览与验收
 

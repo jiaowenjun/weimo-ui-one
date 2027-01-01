@@ -273,3 +273,18 @@ test('热力图独立安装，只公开成品与数据类型，日期模型和�
     'HeatmapProps',
   ])
 })
+
+test('统计组只组合完整滚动数字，不含热力图或额外依赖', () => {
+  const items = readRegistry(process.cwd()).items
+  const stats = items.find(({ name }) => name === 'stats')!
+  const number = items.find(({ name }) => name === 'animated-number')!
+  assert.deepEqual(stats.dependencies ?? [], [])
+  assert.deepEqual(
+    stats.files!.map((file) => file.path).sort(),
+    [
+      ...number.files!.map((file) => file.path),
+      'registry/weimo/stats.tsx',
+      'registry/weimo/stats.module.css',
+    ].sort(),
+  )
+})
