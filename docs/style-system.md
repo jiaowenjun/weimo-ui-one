@@ -17,6 +17,12 @@
 
 对使用方承诺的是品牌与明暗输入、公开的组件属性及 `className` 扩展点。内部 CSS Module 类名、Radix DOM 层级、计算中间值和私有文件路径都可能演进。局部调整写在宿主样式中，保留组件升级时的差异可读性。
 
+## 迁移时的对照与例外
+
+先固定旧组件的实际几何、色阶、状态、动效与宿主 CSS，再把局部规则迁入 CSS Modules。首轮对照使用相同字体、设备像素比、视口和盒模型，另在没有全局重置的宿主测量。每个稳定场景按浏览器独立比较，禁止用跨平台统一误差掩盖漂移。主题色、焦点、触摸目标和缺陷修正要记录新旧预期，单独检查动态效果和回调。
+
+磨砂表面的验收顺序为显式 `data-wm-backdrop`、实际覆盖的可读媒体、普通 CSS 背景与渐变。读取失败要有可辨认的回退。分组只采样一次，滚动时合并重复工作，卸载清理监听。保留单项安装边界，按[迁移计划](./implementation-plan.md)记录体积与滚动开销。
+
 ## 选择品牌
 
 | 设置 | 主色 | 辅助色 | 适用场景 |
@@ -31,7 +37,7 @@
 ```tsx
 <main data-wm-brand="orange-blue" data-wm-mode="auto">
   <TagTree label="笔记标签" nodes={tags} />
-  <Button>新建笔记</Button>
+  <Button variant="solid">新建笔记</Button>
 </main>
 ```
 
@@ -63,7 +69,7 @@
 
 ## 颜色如何落到组件
 
-1. **品牌输入**。`--wm-brand` 和 `--wm-accent` 定义色相与彩度来源。插画和标识可以直接使用原色。亮橙色直接配白字容易看不清，默认按钮使用更深的橙色。
+1. **品牌输入**。`--wm-brand` 和 `--wm-accent` 定义色相与彩度来源。插画和标识可以直接使用原色。亮橙色直接配白字容易看不清，品牌实色按钮使用更深的橙色。
 2. **语义色**。主题文件在 `[data-wm-ui]` 根上重新计算角色。按 [CSS Color 5](https://www.w3.org/TR/css-color-5/) 使用相对 OKLCH 控制明度和彩度上限，用 `light-dark()` 切换明暗，用 `color-mix()` 生成悬停和选中底色。主按钮的背景和前景成对变化。
 3. **组件局部样式**。CSS Modules 根据用途取用变量。组件不检查品牌名、不硬编码品牌色，不需要复制深色样式。特殊色阶留在自己的组件中。
 
@@ -97,31 +103,23 @@
 
 `registry/weimo/_internal/theme.css` 是唯一共享主题文件。每个可独立安装的入口都显式引入它并在最外层标记 `data-wm-ui=""`，视觉细节仍由自己的 CSS Module 负责。
 
-```tsx
-import "./_internal/theme.css"
-import styles from "./button.module.css"
+[按钮入口](../registry/weimo/button.tsx)和[按钮样式](../registry/weimo/button.module.css)展示了完整实现。主题只在 `weimo.theme` 层和专用属性选择器中生效，无全局 reset。每个 shadcn 安装项列出同一文件和目标 `@components/weimo/_internal/theme.css`，构建时比较内容。没有主题安装命令或额外安装项。
 
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button type="button" data-wm-ui="" className={styles.primary}>{children}</button>
-}
-```
+### 按钮与 weimo-ui-core 的对照
 
-```css
-.primary {
-  background: var(--wm-action);
-  color: var(--wm-on-action);
-  border-radius: var(--wm-radius-sm);
-  min-height: var(--wm-control-height);
-  transition: background-color var(--wm-fast) var(--wm-ease);
-}
-@media (hover: hover) {
-  .primary:hover:not(:disabled) { background: var(--wm-action-hover); }
-}
-.primary:active:not(:disabled) { background: var(--wm-action-pressed); }
-.primary:focus-visible { outline: 2px solid var(--wm-focus); outline-offset: 3px; }
-```
+以 Core 的按钮和胶囊按钮页面为参照，在相同浏览器、16px 根字号和桌面指针下测量。数值来自最终构建页面，文字宽度随宿主字体变化。见[实际用法](./source-architecture.md#2-button-的用户边界)和[浏览器回归测试](../tests/components/button.test.ts)。
 
-主题只在 `weimo.theme` 层和专用属性选择器中生效，无全局 reset。每个 shadcn 安装项列出同一文件和目标 `@components/weimo/_internal/theme.css`，构建时比较内容。没有主题安装命令或额外安装项。
+| 用法 | 调整前 | 当前与 Core 对齐的效果 |
+| --- | --- | --- |
+| 文本 | 40px 品牌底色，字重 600 | 默认高 34px、圆角 8px、14px 字号、字重 560。普通按钮中性描边，幽灵文本按钮保留卡片底色并隐藏描边 |
+| 幽灵图标 | 48、40、32px，使用品牌色 | `md`、`sm`、`xs` 分别为 44、28、16px，图标为 20、16、13px。默认透明，悬停出现圆形底色，`aria-pressed` 表达选中 |
+| 磨砂与分组 | 12px 模糊，每个按钮有底色和边框 | 14px 模糊，明亮背景用投影，深色背景用浅色前景和描边。同组只有一层磨砂，单项悬停高亮向内收 |
+| 操作反馈 | 主要改变背景色 | 按下放大到 1.05 倍，图标提示打开时放大到 1.02 倍。支持键盘聚焦、Esc 关闭提示和禁用状态 |
+| 胶囊 | 40px 高，主操作和叉号之间有分隔线 | 27px 高、13px 字号。普通胶囊的底色止于 1px 透明边框内侧。默认井号前缀，可隐藏或自定义。支持磨砂、后缀收起、独立移除和长短标签过渡 |
+
+保留的 Weimo One 约定包括单一安装名 `button`、显式 `variant="solid"` 品牌主操作、2px 焦点环加 3px 间隔和触摸设备至少 44px 的操作目标。移除操作使用与主按钮并列的原生按钮，支持独立 Tab 聚焦。减少动态效果时取消过渡。
+
+迁移前的按钮会读取祖先的 CSS 背景色和渐变色标，随主题与样式变化更新。图片、视频、Canvas 等动态内容没有逐像素采样，必要时在按钮外层指定 `data-wm-backdrop="dark"` 或 `"light"`，表示底图的明暗。对比度需按实际背景复核。没有背景模糊支持、要求减少透明度或启用强制颜色时使用不透明回退。
 
 ### 弹层继承规则
 

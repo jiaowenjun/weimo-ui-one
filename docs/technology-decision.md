@@ -1,5 +1,9 @@
 # 技术选型与验证
 
+## 迁移决策
+
+依据[迁移试验](./core-migration-assessment.md)，One 保持独立仓库和分发边界，逐项吸收成熟实现。先在相同宿主、状态和操作序列下核对原版，再做局部重构。替换原语需要同时核对交互、可访问性、首屏和操作成本。参考实现只出现在采集或对比环境里。
+
 ## 调研后的决策
 
 **首批采用 React 19、严格 TypeScript、CSS Modules 和按功能引入的 Radix Primitives。** 保持一套可读源码、一个 shadcn Registry、每个成品一个入口。安装后用户只需理解它的业务参数。技术选择按用户要完成的任务、独立安装成本、可访问性、样式隔离与长期维护量评估。
@@ -21,7 +25,7 @@
 
 ## 先明确要解决的交互
 
-依据 `weimo-ui-tagtree`、Biji 侧栏及 Douban 分面筛选的行为重新设计。旧工程仅用于核对需求。
+依据 `weimo-ui-tagtree`、Biji 侧栏及 Douban 分面筛选的行为重新设计。迁入经过验证的标签算法，用 One 的受控状态、语义与焦点契约修正已知偏差。
 
 - **Biji** 需要标签计数、同级互斥、保持选中标签可见、重命名和删除，以及「未标签」单行禁用菜单。
 - **Douban** 需要纯导航。完整标签值用于标识筛选条件，显示名、路径段数和实际父子层级可各不相同。再次点击同一选项仍要通知应用。
@@ -36,10 +40,11 @@
 | 标签树与面包屑 | React 状态、纯函数、语义化 HTML 和 CSS Modules | 维护完整标签、同级互斥和祖先保护即可。层级、计数、键盘操作与动效可分别测试 |
 | 标签行操作、长路径折叠、通用菜单 | [Radix Dropdown Menu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu) | 将菜单定位、方向键、Esc 关闭和焦点恢复交给同一套原语。菜单项结构及事件在内部转换 |
 | 对话框和侧栏 | [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) 与局部 CSS | 对话框和窄屏侧栏共用焦点管理，侧栏从侧边滑入。滑动手势独立评估 |
-| 开关、滑块和工具栏 | [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/introduction) 对应的分包 | 按实际引用声明 `@radix-ui/react-switch`、`@radix-ui/react-slider`、`@radix-ui/react-toolbar` 等依赖。锁文件和组合安装测试检查版本重复 |
+| 滑块试验 | 优先保留原生 range 和局部绘制 | 阶段 1 验证盒模型、键盘、鼠标和分发。阶段 4 再以步长、禁用、触摸和边界值决定是否需要 Radix Slider |
+| 开关和工具栏 | [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/introduction) 对应的分包 | 按实际引用声明 `@radix-ui/react-switch`、`@radix-ui/react-toolbar` 等依赖。锁文件和组合安装测试检查版本重复 |
 | 按钮、卡片、统计和静态内容 | 原生 HTML、React 和 CSS | 无需为静态内容或简单按钮加载交互库。具体功能需要弹层时再按项声明 |
 
-[Base UI Menu](https://base-ui.com/react/components/menu) 也能覆盖标签行操作，[Drawer](https://base-ui.com/react/components/drawer) 支持滑动手势。当前侧栏验收重点是响应式布局、开关与焦点恢复，Radix 能覆盖，且下表中各组合的实测体积更小。若滑动打开、拖动关闭成为核心需求，再以真实侧栏比较手势维护成本和体积。Weimo 自身仅使用一套交互原语。
+[Base UI Menu](https://base-ui.com/react/components/menu) 也能覆盖标签行操作，[Drawer](https://base-ui.com/react/components/drawer) 支持滑动手势。旧侧栏已有向左滑动关闭功能。Radix 是候选，必须同时验证手势、焦点与断点切换后方可替换。下表的体积实验不包含抽屉。Weimo 自身仅使用一套交互原语。
 
 **为什么没有跟随 shadcn 的默认底层。** [shadcn 新项目默认使用 Base UI](https://github.com/shadcn-ui/ui/blob/00d00f6a6c64c5854dcfa5be1351d9f00c57383c/apps/v4/content/docs/changelog/2026-07-base-ui-default.mdx)。在已有 Base UI 的应用里继续使用它有复用机会，但包清单中存在某个包并不能证明同一页面已经加载了菜单代码。先以同一功能原型选 Radix，接入真实应用时再测移除旧组件前后的路由增量、重复依赖、焦点和触摸行为。如果 Base UI 方案可稳定减少真实成本且行为用例全部通过，可以替换私有实现，安装名和公开类型保持不变。
 
