@@ -18,10 +18,11 @@
     "test:registry": "node --test tests/registry.test.ts",
     "test:site": "node --test --test-concurrency=1 tests/theme.test.mjs tests/site.test.ts tests/components/button.test.ts tests/components/tree-state.test.ts tests/components/tags.test.ts",
     "test:migration": "node --test tests/migration/*.test.ts",
+    "test:upgrade": "node --test tests/upgrade.test.ts",
     "test:consumer": "node --test tests/consumer/*.test.ts",
     "test:presets": "node tests/consumer/install.test.ts --presets && node tests/consumer/tags.test.ts --presets",
     "test": "pnpm build && pnpm check:registry && pnpm test:registry && pnpm test:site && pnpm test:consumer",
-    "check:delivery": "pnpm format:check && pnpm test && pnpm test:presets",
+    "check:delivery": "pnpm format:check && pnpm test && pnpm test:presets && pnpm test:upgrade",
     "check": "pnpm check:delivery && pnpm test:migration"
   },
   "devDependencies": {

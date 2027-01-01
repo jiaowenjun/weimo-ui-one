@@ -69,3 +69,18 @@ node scripts/trials/biji.ts "$BIJI_AFTER" test-results/stage-3/biji-new-report -
 两端都只新增一个直接运行依赖 `@radix-ui/react-dropdown-menu`，锁定 2.3.3。仍有旧包调用方，保留应用已有依赖。Biji 有菜单，增加的 JS 包括按需加载的操作模块。应用自身首屏预算口径为登录 110.5 → 110.6 / 115 KiB、游客 357.5 → 360.0 / 455 KiB、个人 364.4 → 366.8 / 455 KiB。该口径不累计后续动态请求。
 
 桌面本地单轮观察，按 Chromium / WebKit 顺序，Douban 就绪为 115 → 115 / 124 → 129 ms，Biji 登录工作区就绪为 886 → 867 / 880 → 900 ms，首次激活至菜单可见为 29 → 16 / 29 → 18 ms。就绪点由脚本等待页面控件确定，包含自动化开销。这些数字仅用于排查明显阻塞，不能推断公网速度或真机性能。
+
+## 升级、定制保护与应用回退
+
+从 One 的 `3cd7d33` 提取原始清单及 Registry 源码，与 `6e35737` 完成宿主修复后的条目对照。无历史的浅克隆用临时兼容样例区分前后版本。实际复验和样例分别通过。消费者执行器移除了强制优先读离线缓存的设置，原机默认缓存也通过，保留 npm 的 peer 检查。
+
+```sh
+pnpm build
+previous="$(mktemp -d)"
+git archive 3cd7d33 registry registry.json | tar -xf - -C "$previous"
+WEIMO_PREVIOUS="$previous" pnpm test:upgrade
+```
+
+- 两个独立 HTTP 来源、两个临时 React 宿主。先旧按钮再新树、先旧树再新按钮，均 7 份源码，主题逐字节相同。重复安装后源码、配置和锁文件不变。切换蓝色品牌、保存和筛选正常。
+- 在完全匹配旧树的副本中预演后替换为新树，核实实际文件变化并重新构建操作。手改按钮和主题后，`--dry-run` 与 `--diff` 均列出两份文件，差异含本地标记，所有原文件及锁文件摘要保持不变。真实定制由使用者审阅合并。
+- 旧按钮宿主先保存 Git 提交，升级来源并加入树和 Radix 后再提交。只在临时宿主中从前一提交恢复 src、components.json、package.json 与 package-lock.json，执行 `npm ci`，全部摘要匹配旧版。再做类型检查、Vite 构建和浏览器换肤及保存操作，全部通过。

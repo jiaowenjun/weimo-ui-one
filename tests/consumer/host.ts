@@ -33,7 +33,6 @@ export async function run(cwd: string, command: string, ...args: string[]) {
         ...env,
         CI: 'true',
         npm_config_ignore_scripts: 'true',
-        npm_config_prefer_offline: 'true',
         npm_config_audit: 'false',
         npm_config_fund: 'false',
         npm_config_fetch_retries: '1',
@@ -130,7 +129,7 @@ export function sourceSnapshot(root: string) {
   function collect(relative = '') {
     for (const file of readdirSync(join(root, relative), { withFileTypes: true })) {
       const path = join(relative, file.name)
-      if (['node_modules', 'dist', 'package.json', 'package-lock.json'].includes(path)) continue
+      if (['.git', 'node_modules', 'dist', 'package.json', 'package-lock.json'].includes(path)) continue
       if (file.isDirectory()) collect(path)
       else snapshot.set(path, digest(join(root, path)))
     }
