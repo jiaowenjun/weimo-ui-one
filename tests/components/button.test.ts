@@ -50,7 +50,8 @@ for (const engine of [chromium, webkit]) {
     assert.equal(start.color, 'rgb(23, 23, 23)')
     assert.equal(start.border, 'rgb(230, 230, 230)')
     assert.equal(start.duration, '0s')
-    await normal.hover()
+    // Linux WebKit can take several seconds to produce its first stable frame on a cold runner.
+    await normal.hover({ timeout: 15_000 })
     assert.equal((await style(normal)).background, 'rgb(233, 231, 226)')
     await page.mouse.down()
     assert.equal((await style(normal)).scale, 1.05)

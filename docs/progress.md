@@ -39,7 +39,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 - 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。阶段 2 最终本机复验共 56 项通过。远端结果见 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml)。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
-- 首次在 Linux 上并发跑站点测试时，三个 WebKit 用例在首次悬停或点击前等待元素稳定超时。`test:site` 改为逐文件执行，保留双浏览器覆盖、原有断言和超时。
+- Linux WebKit 冷启动时可能在第一次悬停前等待稳定帧超时。`test:site` 逐文件执行，首个文本按钮悬停最多等待 15 秒。Chromium 磨砂回归分别模拟「降低透明度」开启和关闭，核对不透明底色和正常磨砂前景。
 - CI 在 Linux 执行 `pnpm check:delivery`（50 项），在 macOS 执行 `pnpm build && pnpm test:migration`（6 项）。滑块截图基准采自 macOS。Linux WebKit 对比浅色 0 值截图时出现 20 个差异像素，超过 12 个的上限。保留原图和阈值，在采集平台复验。Mac 本地仍可用 `pnpm check` 一次跑完。
 - [验收记录](./migration-baseline.md#阶段-2-的标签导航验收)包含安装增量、行为差异与回退方式。[交付契约](./registry-delivery.md)说明如何核对实际落盘文件。CLI 退出成功后仍需确认文件和导入路径。
 - 仓库已包含[复验基准](../tests/migration/golden/)。原机的 `.backups/`、下载源码及应用构建未上传，正常开发和测试无需这些目录。只有重放旧站或[重新采集](./migration-baseline.md#重放与复采)时才需要另行准备。旧 `weimo-ui` 本地提交 `4ddb134` 增加了 Core Registry，交接时其公开仓库的 `3cc04bd` 尚无这份改动，不可直接用来复采全部素材。

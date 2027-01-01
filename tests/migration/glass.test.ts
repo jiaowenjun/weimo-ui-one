@@ -35,6 +35,7 @@ for (const engine of [chromium, webkit]) {
     t.after(() => browser.close())
     const page = await browser.newPage({
       viewport: { width: 1200, height: 1000 },
+      colorScheme: 'light',
       reducedMotion: 'reduce',
     })
     page.setDefaultTimeout(4500)
@@ -46,6 +47,27 @@ for (const engine of [chromium, webkit]) {
     const record = engine === chromium ? baseline.chromium : baseline.webkit
     await paint(button, 'black')
     await tone(button, record.slider.light.tone)
+    if (engine === chromium) {
+      // The macOS runner can request opaque surfaces even with a dark canvas underneath.
+      const session = await page.context().newCDPSession(page)
+      const transparency = (value: string) =>
+        session.send('Emulation.setEmulatedMedia', {
+          features: [
+            { name: 'prefers-color-scheme', value: 'light' },
+            { name: 'prefers-reduced-motion', value: 'reduce' },
+            { name: 'prefers-reduced-transparency', value },
+          ],
+        })
+      await transparency('reduce')
+      assert.deepEqual(
+        await button.evaluate((el) => {
+          const style = getComputedStyle(el)
+          return [style.backgroundColor, style.color, style.backdropFilter]
+        }),
+        ['rgb(255, 255, 255)', 'rgb(23, 23, 23)', 'none'],
+      )
+      await transparency('no-preference')
+    }
     assert.equal(await button.evaluate((e) => getComputedStyle(e).color), 'rgba(255, 255, 255, 0.9)')
     await page.emulateMedia({ colorScheme: 'dark' })
     await tone(button, record.slider.dark.tone)
