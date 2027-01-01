@@ -1,3 +1,5 @@
+import type { ButtonProps } from '../registry/weimo/button'
+import { Api } from './Api'
 import { useState } from 'react'
 import { Ellipsis, Menu, Share } from 'lucide-react'
 import { Button } from '../registry/weimo/button'
@@ -156,6 +158,36 @@ export default function ButtonPage({ dark }: { dark: boolean }) {
           图标按钮需提供可访问名称。默认按钮不提交表单，显式设置 <code>type="submit"</code> 才会提交。
         </p>
       </Examples>
+      <Api<ButtonProps>
+        name="Button"
+        types={['ButtonProps']}
+        rows={[
+          [
+            ['children', 'shape'],
+            '必填按钮内容。外形默认 default，可选 icon 或 pill。后四项胶囊设置只用于 pill。',
+          ],
+          [['aria-label', 'aria-labelledby'], '纯图标按钮必须提供其中一种可访问名称。'],
+          [
+            ['variant', 'size'],
+            '样式默认 default，可选 solid、transparent、glass。尺寸为 xs、sm、md（默认）或 lg。',
+          ],
+          [
+            ['type', 'onClick', 'ref'],
+            '主按钮接受原生 button 属性，默认 type 为 button。提交表单需显式传 submit。ref 指向主按钮。',
+          ],
+          [
+            ['bordered', 'tooltip', 'disabled'],
+            '边框默认开启。提示文字用于悬停或聚焦。禁用时同时停用主操作和移除操作。',
+          ],
+          [['prefixIcon'], '胶囊前缀默认为 #，传图标元素替换，传 null 隐藏。'],
+          [['suffixIcon', 'suffixCollapsed'], '设置胶囊尾部图标及折叠状态。'],
+          [['animateWidth'], '传 true 时，胶囊内容变化会触发宽度过渡。'],
+          [
+            ['onRemove', 'removeLabel'],
+            '同时提供移除事件和按钮名称。回调接收点击事件，由宿主移除标签，不触发主按钮。',
+          ],
+        ]}
+      />
     </>
   )
 }
