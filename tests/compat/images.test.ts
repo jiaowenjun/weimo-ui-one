@@ -6,6 +6,7 @@ import { chromium, firefox, webkit } from 'playwright'
 import { serve } from '../browser.ts'
 import { temporaryDirectory } from '../consumer/fixture.ts'
 import { bundle, checkInstallation, createHost, shadcn, sourceSnapshot } from '../consumer/host.ts'
+import { launch } from './pages.ts'
 
 test('实装图片组件 · 跨域读取、上传、中止与重试', async (t) => {
   const host = temporaryDirectory(t)
@@ -64,8 +65,7 @@ test('实装图片组件 · 跨域读取、上传、中止与重试', async (t) 
       const address = server.address()
       assert(address && typeof address === 'object')
       const endpoint = 'http://127.0.0.1:' + address.port
-      const browser = await engine.launch()
-      t.after(() => browser.close())
+      const browser = await launch(t, engine)
       const page = await browser.newPage()
       page.setDefaultTimeout(10000)
       const errors: string[] = []

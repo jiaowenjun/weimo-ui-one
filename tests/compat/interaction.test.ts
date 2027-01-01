@@ -2,13 +2,12 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { chromium, firefox, webkit, type Locator } from 'playwright'
 import { serve } from '../browser.ts'
-import { visit } from './pages.ts'
+import { launch, visit } from './pages.ts'
 
 for (const engine of [chromium, firefox, webkit]) {
   test(engine.name() + ' · 键盘、名称、状态与弹层回焦', async (t) => {
     const origin = await serve(t, process.cwd())
-    const browser = await engine.launch()
-    t.after(() => browser.close())
+    const browser = await launch(t, engine)
     const page = await browser.newPage({ viewport: { width: 1120, height: 860 } })
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))

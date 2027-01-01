@@ -137,6 +137,7 @@ npx shadcn@4.24.1 add @weimo/button --dry-run
 | 精简 Vite 应用 | 无 Tailwind、无工具函数，空全局 CSS。默认与自定义别名分别安装，单项均能独立编译、打包并挂载 |
 | 已初始化的 shadcn 应用 | Base UI 与 Radix 两种预设各保留同名 `ui/button.tsx`。安装前后核对原文件、全局 CSS、`components.json`、TS 与 Vite 配置的摘要。页面显式导入并操作 Weimo 入口 |
 | 组件文档 | 对照实际导出及组件自有属性、README 命令、写入文件数和直接依赖。用 `pnpm test:examples` 原样编译页面示例并在双浏览器挂载 |
+| 使用环境 | 构建后运行 `pnpm test:compat`。检查三引擎回流、键盘、触摸与减少动态效果，Chromium 强制颜色，Chromium 与 Firefox 的 axe 结果。实装验证跨域图片和上传。读屏、移动真机与中文输入的范围另见[环境记录](./stage-7-environments.md) |
 | `button` 和 `tree` 组合 | 同次安装、两个方向依次安装、重复安装。核对 8 个目标、共享主题摘要、CSS 构建结果、实际新增 npm 包和页面交互，不依赖某个命令的退出码 |
 | 升级与冲突 | 上一版按钮配新版树、上一版树配新版按钮。修改本地主题及入口后预演差异，检查原文件未变。冲突需人工合并，不能把保留的旧文件记成新版通过 |
 | 删除与拒绝 | 删除模拟条目再发布。旧的测试 URL、`row`、`tag-actions`、`tree-state`、`theme` 和未验收名称均不能从新版本安装。归档版本独立验证 |

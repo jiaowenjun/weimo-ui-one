@@ -4,13 +4,12 @@ import axe from 'axe-core'
 import { chromium, firefox } from 'playwright'
 import catalog from '../../registry.json' with { type: 'json' }
 import { serve } from '../browser.ts'
-import { expand, visit } from './pages.ts'
+import { expand, launch, visit } from './pages.ts'
 
 for (const engine of [chromium, firefox]) {
   test(engine.name() + ' · 组件页、展开的示例与安装说明通过 axe 检查', async (t) => {
     const origin = await serve(t, process.cwd())
-    const browser = await engine.launch()
-    t.after(() => browser.close())
+    const browser = await launch(t, engine)
     const issues: string[] = []
     const review = new Set<string>()
     for (const width of [1160, 320]) {

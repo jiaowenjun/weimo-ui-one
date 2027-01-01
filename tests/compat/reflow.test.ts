@@ -3,13 +3,12 @@ import { test } from 'node:test'
 import { chromium, firefox, webkit } from 'playwright'
 import { serve } from '../browser.ts'
 import catalog from '../../registry.json' with { type: 'json' }
-import { visit, expand } from './pages.ts'
+import { launch, visit, expand } from './pages.ts'
 
 for (const engine of [chromium, firefox, webkit]) {
   test(engine.name() + ' · 全部入口窄屏与两倍缩放后可读且没有整页横向滚动', async (t) => {
     const origin = await serve(t, process.cwd())
-    const browser = await engine.launch()
-    t.after(() => browser.close())
+    const browser = await launch(t, engine)
     const errors: string[] = []
     const page = await browser.newPage({ reducedMotion: 'reduce' })
     page.on('pageerror', (err) => errors.push(err.message))

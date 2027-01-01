@@ -2,13 +2,12 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { chromium, firefox, webkit, type Locator } from 'playwright'
 import { serve } from '../browser.ts'
-import { visit } from './pages.ts'
+import { launch, visit } from './pages.ts'
 
 for (const engine of [chromium, firefox, webkit]) {
   test(engine.name() + ' · 触摸与减少动态效果', async (t) => {
     const origin = await serve(t, process.cwd())
-    const browser = await engine.launch()
-    t.after(() => browser.close())
+    const browser = await launch(t, engine)
     const page = await browser.newPage({
       hasTouch: true,
       reducedMotion: 'reduce',
@@ -55,8 +54,7 @@ for (const engine of [chromium, firefox, webkit]) {
 
 test('Chromium · 强制颜色下的状态、原生滑块、选中标签和菜单焦点', async (t) => {
   const origin = await serve(t, process.cwd())
-  const browser = await chromium.launch()
-  t.after(() => browser.close())
+  const browser = await launch(t, chromium)
   const page = await browser.newPage({ forcedColors: 'active', reducedMotion: 'reduce' })
   page.setDefaultTimeout(10000)
   await visit(page, origin, 'switch')

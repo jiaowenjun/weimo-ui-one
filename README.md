@@ -213,13 +213,15 @@ pnpm dev
 打开终端显示的本地地址会进入 `/components/button/`。文档站采用与 `weimo-ui-core` 一致的侧栏、折叠安装区和交互预览卡，独立构建，无需旧仓库。`pnpm dev` 启动时会构建 Registry，修改交付源码后用 `pnpm build:registry` 刷新安装文件。要查看生产构建，先运行 `pnpm build`，再运行 `pnpm preview`。`/r/registry.json` 列出当前可安装项。
 
 ```sh
-pnpm exec playwright install chromium webkit
+pnpm exec playwright install chromium firefox webkit
 pnpm check
 ```
 
 `pnpm test` 执行类型检查、生产构建、清单与产物比对、浏览器测试，以及无 Tailwind 的 Vite 应用实装。`pnpm check` 还会检查格式，并通过官方 CLI 初始化 Base UI 和 Radix 两种预设再实装。独立应用均建在仓库外的临时目录中，实装需要访问 npm，预设初始化还需要访问 shadcn 官方服务。测试组件只在临时目录生成。
 
-`pnpm check` 还会执行跨版本升级、[版本化预览与回退](./docs/registry-delivery.md#6-版本快照与首次发布演练)以及 `pnpm test:migration`。新增的 `pnpm test:examples` 逐页将 30 份示例用法复制到独立宿主，严格检查、构建并用 Chromium 和 WebKit 挂载。单独运行示例或迁移测试前先执行 `pnpm build`。测试读取审核过的旧版截图和事件，滑块从正式 Registry 在仓库外试装。原仓库仅用于主动复采。
+`pnpm check` 还会执行跨版本升级、[版本化预览与回退](./docs/registry-delivery.md#6-版本快照与首次发布演练)以及 `pnpm test:migration`。`pnpm test:examples` 逐页将 30 份示例用法复制到独立宿主，严格检查、构建并用 Chromium 和 WebKit 挂载。单独运行示例或迁移测试前先执行 `pnpm build`。测试读取审核过的旧版截图和事件，滑块从正式 Registry 在仓库外试装。原仓库仅用于主动复采。
+
+完整验收包含 `pnpm test:compat`。单独复验时运行 `pnpm build && pnpm test:compat`。测试使用三个浏览器引擎验证页面缩放、窄屏、键盘、触摸与显示偏好，在 Chromium 和 Firefox 上运行 axe，并通过两个本机 HTTP 服务验证图片跨域与上传。[使用环境记录](./docs/stage-7-environments.md)另列真机、读屏和系统中文输入的人工验收范围。
 
 ## 项目文档
 
