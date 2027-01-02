@@ -29,6 +29,9 @@ jobs:
             suite: macos-latest
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    env:
+      # npm still fetches missing packages when the temporary hosts install.
+      npm_config_prefer_offline: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,7 +40,19 @@ jobs:
         with:
           node-version: 26
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+          cache_dependency_path: |
+            package.json
+            pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      # The Linux suites also create fresh npm projects with different dependencies.
+      - name: Cache npm downloads for temporary hosts
+        if: runner.os == 'Linux'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm/_cacache
+          key: npm-${{ runner.os }}-${{ runner.arch }}-node26-${{ matrix.suite }}-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'registry.json', 'tests/consumer/host.ts') }}
       - if: matrix.suite != 'examples'
         run: pnpm exec playwright install --with-deps chromium webkit
       - if: matrix.suite == 'examples'

@@ -12,6 +12,13 @@
 
 **[应用上线与恢复](./app-upgrade-0.1.0.md#上线与恢复)**　保留两份 `preview.7` 原始归档和[应用备份](#阶段-6-交接)，本地 `migration/one-stage6` 仍指向 `8570ab9`、`46bb978`。升级工作树分别为 `../weimo-douban-one-010` 和 `../weimo-biji-one-010`。新克隆可直接检出两款应用对应的主线提交。离线换机另行转移 `test-results/one-0.1.0/` 的增量备份、签名包、日志和截图，见[换机与回退](./app-upgrade-0.1.0.md#换机与回退)。
 
+## 阶段 8.1 发布收尾与工程稳定性
+
+- [实施计划](./implementation-plan.md#81-发布收尾与工程稳定性)以 [`f57c3c7` 的 224 项](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53250958898)为基准。正式索引与归档逐字节相同，23 个名称与清单和 README 命令一致。正式版及两份 `preview.7` 归档均通过 `pnpm snapshot … --check`。没有改写标签或线上文件。
+- [六项任务分工](#验收与定位)保持原来的平台、超时与独立构建。原 Ubuntu 主任务曾耗时 [14 分 35 秒](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53242373872/job/164880420409)。展开脚本逐项对照，只有升级、发布两条命令移动。工作流通过 actionlint，核心预设任务的新组合在干净副本通过 12 项。推送结果按 [main 的工作流](https://github.com/jiaowenjun/weimo-ui-one/actions/workflows/verify.yml?query=branch%3Amain)核对，测试名及出现次数与基准一致才算通过。
+- pnpm 按系统、架构、`package.json` 和锁文件缓存 store。Linux 各任务另存临时宿主的 npm 下载缓存，键包含 Node 主版本、任务、清单和宿主创建逻辑。每次仍执行冻结安装和真实 CLI，缺包可联网获取。缓存不含 `node_modules`、浏览器、凭据、生产目录和验收归档。
+- 本机两个空目录分别冷装和复用缓存安装。pnpm 首次下载 345 个包，第二次复用 345 个。精简 npm 宿主两次生成的锁文件一致。远端首次写入缓存和后续命中应分别观察。若怀疑缓存异常，可在 Actions 清除对应键后复验。恢复原分工可按逆序撤销缓存和分工提交，无需切换 Registry。
+
 ## 在另一台 Mac 启动
 
 7.4 应用复验日志、签名静态包与 One 增量备份位于本机 `test-results/stage-7/7.4-20270102-103826/`，不随 Git 克隆传输。`one-7.4.bundle` 的前置提交是 `b096c9c`。
