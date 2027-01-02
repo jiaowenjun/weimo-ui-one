@@ -6,7 +6,7 @@
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
-**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3、[阶段 4 控件、弹层、展示与布局](./docs/stage-4.md)和[阶段 5 业务组件](./docs/stage-5.md)已通过本地验收。[阶段 6 整体复验](./docs/stage-6-acceptance.md#preview7-整体复验)已通过，覆盖 [Douban Web](./docs/stage-6.md) 和 [Biji 普通版、WDF 版](./docs/stage-6-biji.md) 的 `preview.7` 升级、交互与回退。应用迁移分支只保留在本地，两款应用主线和生产环境保持原状。
+**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3、[阶段 4 控件、弹层、展示与布局](./docs/stage-4.md)和[阶段 5 业务组件](./docs/stage-5.md)已通过本地验收。[阶段 6 整体复验](./docs/stage-6-acceptance.md#preview7-整体复验)已通过，覆盖 [Douban Web](./docs/stage-6.md) 和 [Biji 普通版、WDF 版](./docs/stage-6-biji.md) 的 `preview.7` 升级、交互与回退。[阶段 7 发布决策](./docs/stage-7-decision.md)已完成。两款应用的 main 已合入迁移，已上线 [Douban Web](https://weimo.ink/douban/) 和 [Biji WDF 测试站](https://weimo.ink/biji-wdf/)。Biji 旧站未切换，One 的 `preview.8` 仍是本机候选。
 
 ## 品牌主题
 
@@ -225,7 +225,7 @@ pnpm check
 
 ## 项目文档
 
-- [阶段 7 发布准备](./docs/stage-7.md)记录逐项 API、安装与可运行示例复审、[兼容性和辅助功能](./docs/stage-7-environments.md)及[本机候选验收](./docs/stage-7-candidate.md)。
+- [阶段 7 发布准备](./docs/stage-7.md)记录逐项 API、安装与可运行示例复审、[兼容性和辅助功能](./docs/stage-7-environments.md)、[本机候选验收](./docs/stage-7-candidate.md)及[发布范围和回退路径](./docs/stage-7-decision.md)。
 - [迁移基准](./docs/migration-baseline.md)记录旧版调用、输入、差异与复采方法。
 - [组件清单](./docs/component-inventory.md)列出 23 个可在本地安装的成品与验收场景。
 - [分步实施计划](./docs/implementation-plan.md)列出首批工作、后续顺序与发布条件。

@@ -2,13 +2,15 @@
 
 2027-01-02 · `main` · [阶段 7 发布准备](./stage-7.md) · [阶段 6 整体验收](./stage-6-acceptance.md) · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 7.3 本机候选](./stage-7-candidate.md) 已通过验收。** 7.2 的 12 个提交已推送至 `main`，`4ed90ce` 通过 [GitHub Actions 六项任务、223 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53159929054)。从该提交生成本机候选 `0.1.0-preview.8`。本轮新增的验收代码和记录仍在本地。下一步为[阶段 7.4 发布决策](./implementation-plan.md#阶段-7--正式发布准备)。
+**[阶段 7.4 发布决策](./stage-7-decision.md)已完成。** 7.3 的 7 个提交已推送至 `main`，`b096c9c` 通过 [GitHub Actions 六项任务、223 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53235560480)。7.4 的 23 项单装和 3 项隔离演练全部通过。One 的正式来源和版本仍需单独确认，`example.invalid` 为占位地址。
 
-候选保存在 `test-results/stage-7/7.3/archive/0.1.0-preview.8/`，仅在验收期间提供 `http://127.0.0.1:4178/r/0.1.0-preview.8/`。换机时单独转移本地提交、候选原件和两份回退归档，按[复验方式](./stage-7-candidate.md#复验方式)核验。已有[六个条目的内容变化](./migration-baseline.md#阶段-72-的有意差异)，两款应用未升级到候选。
+从 `4ed90ce` 冻结的本机候选保存在 `test-results/stage-7/7.3/archive/0.1.0-preview.8/`，仅在验收期间提供 `http://127.0.0.1:4178/r/0.1.0-preview.8/`。换机时单独转移尚未推送的文档提交、候选原件和两份回退归档，按[复验方式](./stage-7-candidate.md#复验方式)核验。已有[六个条目的内容变化](./migration-baseline.md#阶段-72-的有意差异)，两款应用未升级到候选。
 
-[Douban](./stage-6.md#douban-升级到-preview7) 和 [Biji 普通版及 WDF 版](./stage-6-biji.md#biji-升级到-preview7) 的本地迁移分支均已升级到 `0.1.0-preview.7`。保留该版本为回退基准。换机时按[交接步骤](#阶段-6-交接)单独转移应用备份。One 可独立构建、安装、升级与回退。两个应用主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
+[Douban Web](https://weimo.ink/douban/) 和 [Biji WDF 测试站](https://weimo.ink/biji-wdf/) 已发布。应用 main 分别为 `8570ab9` 和 `46bb978`，均沿用 `0.1.0-preview.7`。Biji 普通版已完成构建和本机验收，线上 `/biji/` 仍运行旧协议。保留两份 `preview.7` 原始归档和[应用备份](#阶段-6-交接)。站点恢复和源码回退见[应用发布与恢复](./stage-7-decision.md#应用发布与恢复)。
 
 ## 在另一台 Mac 启动
+
+本次复验日志、签名静态包与 7.4 的 One 增量备份位于本机 `test-results/stage-7/7.4-20270102-103826/`，不随 Git 克隆传输。`one-7.4.bundle` 的前置提交是 `b096c9c`。
 
 换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出二十三个成品。
 
@@ -142,11 +144,11 @@ node scripts/trials/baseline.ts "$trials"
 
 Douban 使用同级工作树 `../weimo-douban-one`，本地分支 `migration/one-stage6` 已升级至 `8570ab9`。换机转移 `test-results/stage-6/douban-preview7.bundle`，前置为 `5a68873`。退回上次 One 版本用 `aca3274`，退出整个迁移用 `5a68873`。旧 `douban.bundle` 只到 `aca3274`，不要覆盖新版。见[升级、浏览器对照和备份说明](./stage-6.md#douban-升级到-preview7)。
 
-Biji 使用同级工作树 `../weimo-biji-one`，本地分支 `migration/one-stage6` 已升级至 `46bb978`。换机转移 `test-results/stage-6/biji-preview7.bundle`，前置为 `c829820`，包含主线未推送的 4 个提交和 17 个迁移提交。退回上次 One 版本用 `3e6efc1`，退出整个迁移用 `d262f61`。旧 `biji.bundle` 只到 `3e6efc1`。原工作树中未提交的 Skyline 私有配置不在备份内，勿覆盖。见[双版本复验与恢复步骤](./stage-6-biji.md#biji-升级到-preview7)。
+Biji 使用同级工作树 `../weimo-biji-one`，本地分支 `migration/one-stage6` 已升级至 `46bb978`。换机转移 `test-results/stage-6/biji-preview7.bundle`，前置为 `c829820`，包含阶段 6 时尚未推送的 4 个前置提交和 17 个迁移提交。退回上次 One 版本用 `3e6efc1`，退出整个迁移用 `d262f61`。旧 `biji.bundle` 只到 `3e6efc1`。原工作树中未提交的 Skyline 私有配置不在备份内，勿覆盖。见[双版本复验与恢复步骤](./stage-6-biji.md#biji-升级到-preview7)。
 
 One 的 `5fe3b4c` 记录 Douban 迁移，`78cbd26` 修复 document-card 延迟首帧和几何过渡，`d0ad7e8` 至 `3b9173f` 记录 Biji 迁移，`09014ea` 记录整体验收。按钮引用修复 `a835ab5`、Douban 升级记录 `86e99be`、Biji 回焦脚本 `05101fb` 和双版本验收记录 `554977a` 均已推送。新克隆可直接用 `a835ab5` [重建快照](./stage-6.md#安装与验收)，用 `554977a` [复验两款应用](./stage-6-acceptance.md#preview7-整体复验)。旧 `one-preview7.bundle` 和 `one-biji-preview7.bundle` 仅作历史备份。
 
-**恢复顺序**　先核对 One 源码和两份应用备份，再按各自的验收记录导入应用仓库。使用独立工作树复验，保留原主线、试接分支和未提交文件。
+**恢复顺序**　两款应用的新版提交均可从 GitHub 获取。先核对 One 源码和应用提交。离线恢复时可按验收记录从增量包导入已有前置历史的应用仓库。使用独立工作树复验，保留原主线、试接分支和未提交文件。
 
 ```sh
 git show -s --oneline 5c6bac5 d0ad7e8 e1eaac4 3b9173f 09014ea a835ab5 86e99be 05101fb 554977a

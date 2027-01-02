@@ -1,6 +1,6 @@
 # 迁移基准与重放
 
-2027-01-01　[计划](./implementation-plan.md) · [来源和摘要](../tests/migration/golden/versions.json) · [旧版观察值](../tests/migration/golden/observed.json) · [对照截图](../tests/migration/golden/)
+2027-01-02　[阶段 7.4 应用交付基准](#阶段-74-应用交付基准) · [计划](./implementation-plan.md) · [来源和摘要](../tests/migration/golden/versions.json) · [旧版观察值](../tests/migration/golden/observed.json) · [对照截图](../tests/migration/golden/)
 
 ## 阶段 7.2 的有意差异
 
