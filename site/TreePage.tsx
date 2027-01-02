@@ -1,3 +1,4 @@
+import { sitePath } from './paths'
 import type { TagTreeProps } from '../registry/weimo/tree'
 import { Api } from './Api'
 import { Examples } from './Examples'
@@ -27,7 +28,8 @@ export default function TreePage() {
             source: linked,
             note: (
               <>
-                同时安装<a href="/components/breadcrumb/">标签面包屑</a>，用当前标签同步路径。
+                同时安装<a href={sitePath('/components/breadcrumb/')}>标签面包屑</a>
+                ，用当前标签同步路径。
               </>
             ),
           },

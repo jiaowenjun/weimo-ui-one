@@ -1,3 +1,4 @@
+import { sitePath } from './paths'
 import type { TagBreadcrumbProps } from '../registry/weimo/breadcrumb'
 import { Api } from './Api'
 import { Examples } from './Examples'
@@ -31,7 +32,8 @@ export default function BreadcrumbPage() {
             source: linked,
             note: (
               <>
-                同时安装<a href="/components/tree/">标签树</a>，点击面包屑即可同步树的选中项。
+                同时安装<a href={sitePath('/components/tree/')}>标签树</a>
+                ，点击面包屑即可同步树的选中项。
               </>
             ),
           },

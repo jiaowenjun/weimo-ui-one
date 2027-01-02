@@ -13,11 +13,11 @@ import {
   shadcn,
   sourceSnapshot,
 } from '../consumer/host.ts'
-import { origin, type Snapshot } from './site.ts'
+import type { Snapshot } from './site.ts'
 
 export async function checkProtection(t: TestContext, previous: string, old: Snapshot, next: Snapshot) {
   const host = temporaryDirectory(t)
-  const parts = await createHost(host, 'minimal', origin, old.prefix)
+  const parts = await createHost(host, 'minimal', old.url, old.prefix)
   const changes = new Map([
     ['card', 'card.module.css'],
     ['heatmap', 'heatmap.module.css'],
@@ -29,7 +29,7 @@ export async function checkProtection(t: TestContext, previous: string, old: Sna
   const names = [...changes.keys()]
   const files = new Set([...changes.values(), '_internal/theme.css'])
   const local = (path: string) => 'src/' + parts + '/weimo/' + path
-  const url = (name: string) => origin + next.prefix + name + '.json'
+  const url = (name: string) => next.url + next.prefix + name + '.json'
   const tracked = ['src', 'components.json', 'package.json', 'package-lock.json']
   const git = (...args: string[]) =>
     run(

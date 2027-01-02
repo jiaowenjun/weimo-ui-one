@@ -1,8 +1,9 @@
+import { sitePath } from './paths'
 import { useState } from 'react'
 import type catalog from '../registry.json'
 import { devDependencies } from '../package.json'
 
-const registry = location.origin + (import.meta.env.WEIMO_REGISTRY_PATH ?? '/r/')
+const registry = location.origin + sitePath(import.meta.env.WEIMO_REGISTRY_PATH ?? '/r/')
 
 function Copy({ text, label }: { text: string; label: string }) {
   const [message, setMessage] = useState('')
@@ -46,7 +47,7 @@ export function Install({ item }: { item: (typeof catalog.items)[number] }) {
       </summary>
       <div className="instructions">
         <p>
-          在已初始化 shadcn 的 React 19 项目中运行。<a href="/guide/">首次接入</a>
+          在已初始化 shadcn 的 React 19 项目中运行。<a href={sitePath('/guide/')}>首次接入</a>
         </p>
         <div className="row">
           <code>{name}</code>
@@ -95,7 +96,7 @@ export function Guide() {
         <h2>接入指南</h2>
         <p>
           适用于 React 19、TypeScript 和支持 CSS Modules 的 Vite 应用。已有 shadcn 配置时，直接在
-          <a href="/components/button/">按钮页面</a>复制安装命令，保留原有组件、预设和主题。
+          <a href={sitePath('/components/button/')}>按钮页面</a>复制安装命令，保留原有组件、预设和主题。
         </p>
       </section>
       <section className="surface prose">
@@ -118,7 +119,7 @@ export function Guide() {
           文件夹。
         </p>
         <Code label="终端" source={'npx shadcn@' + devDependencies.shadcn + ' add @weimo/button'} />
-        <a href="/components/button/#examples">查看按钮用法</a>
+        <a href={sitePath('/components/button/#examples')}>查看按钮用法</a>
       </section>
     </>
   )

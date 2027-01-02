@@ -51,7 +51,16 @@ async function snapshot(parent: string, version: string) {
   mkdirSync(path)
   const dist = join(path, 'dist')
   const prefix = '/r/' + version + '/'
+  const homepage = new URL(JSON.parse(readFileSync('registry.json', 'utf8')).homepage)
+  const base = version.includes('-preview.') ? '/' : homepage.pathname
+  assert(/^\/(?:[a-z0-9-]+\/)*$/.test(base), '文档路径应以斜杠结尾')
+  if (!version.includes('-preview.')) {
+    assert.equal(homepage.protocol, 'https:')
+    assert.equal(homepage.href, homepage.origin + base)
+    assert(!homepage.hostname.endsWith('.invalid'), '需要正式首页')
+  }
   await build({
+    base,
     publicDir: false,
     define: { 'import.meta.env.WEIMO_REGISTRY_PATH': JSON.stringify(prefix) },
     build: { outDir: dist, emptyOutDir: false },
@@ -61,6 +70,7 @@ async function snapshot(parent: string, version: string) {
   const { items } = await compileRegistry(process.cwd(), output)
   const manifest = {
     version,
+    base,
     revision: revisionId,
     shadcn: pkg.devDependencies.shadcn,
     lock: sha256(readFileSync('pnpm-lock.yaml')),

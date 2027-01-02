@@ -1,3 +1,4 @@
+import { sitePath } from './paths'
 import type { MiniSiteProps } from '../registry/weimo/mini-site'
 import type { SiteShellProps } from '../registry/weimo/site-shell'
 import { Api } from './Api'
@@ -43,7 +44,7 @@ export default function SitePage({ mini = false }: { mini?: boolean }) {
             <div ref={stage}>
               <div className="site-viewport" data-resizing={drag} style={{ width: layout * scale }}>
                 <iframe
-                  src={'/site/preview.html' + (mini ? '?mini' : '')}
+                  src={sitePath('/site/preview.html') + (mini ? '?mini' : '')}
                   title={title + '实时预览'}
                   onLoad={() => setLoaded(true)}
                   style={{

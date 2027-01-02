@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import type { Page } from 'playwright'
 import { sha256 } from '../../scripts/snapshot.ts'
 import { missingEntries } from '../consumer/delivery.ts'
-import { origin, type Snapshot } from './site.ts'
+import type { Snapshot } from './site.ts'
 
 const immutable = 'public, max-age=31536000, immutable'
 const fetchPath = (path: string, tag?: string) =>
-  fetch(origin + path, { headers: { Connection: 'close', ...(tag ? { 'If-None-Match': tag } : {}) } })
+  fetch(path, { headers: { Connection: 'close', ...(tag ? { 'If-None-Match': tag } : {}) } })
 
 export async function missing(path: string) {
   const response = await fetchPath(path)
@@ -17,7 +17,7 @@ export async function missing(path: string) {
 
 export async function checkFiles(snapshot: Snapshot, preview = false) {
   for (const [path, hash] of Object.entries(snapshot.files)) {
-    const response = await fetchPath('/' + path)
+    const response = await fetchPath(snapshot.url + '/' + path)
     assert.equal(response.status, 200, path)
     const registry = path.startsWith('r/')
     assert.equal(
@@ -32,12 +32,12 @@ export async function checkFiles(snapshot: Snapshot, preview = false) {
 
 export async function checkRegistry(snapshot: Snapshot) {
   for (const path of snapshot.registry.keys()) {
-    const response = await fetchPath(path)
+    const response = await fetchPath(snapshot.url + path)
     assert.equal(response.status, 200, path)
     assert.equal(response.headers.get('cache-control'), immutable, path)
     const hash = snapshot.files[path.slice(1)]
     assert.equal(sha256(new Uint8Array(await response.arrayBuffer())), hash, path)
-    const cached = await fetchPath(path, '"' + hash + '"')
+    const cached = await fetchPath(snapshot.url + path, '"' + hash + '"')
     assert.equal(cached.status, 304)
     assert.equal(cached.headers.get('cache-control'), immutable)
   }
@@ -45,7 +45,7 @@ export async function checkRegistry(snapshot: Snapshot) {
 
 export async function checkPrivate(snapshot: Snapshot) {
   for (const name of [...missingEntries, '_internal/theme', 'agent', 'ocr'])
-    await missing(snapshot.prefix + name + '.json')
+    await missing(snapshot.url + snapshot.prefix + name + '.json')
   for (const path of [
     '/r/button.json',
     '/r/registry.json',
@@ -55,32 +55,32 @@ export async function checkPrivate(snapshot: Snapshot) {
     '/components/unknown/',
     '/components/row/',
   ])
-    await missing(path)
+    await missing(snapshot.url + path)
 }
 
 export async function checkHome(page: Page, snapshot: Snapshot, previous?: Snapshot) {
-  const response = await page.goto(origin + '/')
+  const response = await page.goto(snapshot.url + '/')
   assert(response?.ok())
   const catalog = JSON.parse(snapshot.registry.get(snapshot.prefix + 'registry.json')!.toString())
   const names: string[] = catalog.items.map((i: { name: string }) => i.name)
   await page.locator('.command').waitFor({ state: 'attached' })
-  assert.equal(page.url(), origin + '/components/' + names[0] + '/')
-  const links = page.locator('nav a[href^="/components/"]')
+  assert.equal(page.url(), snapshot.url + '/components/' + names[0] + '/')
+  const links = page.locator(`nav a[href^="${snapshot.mount}/components/"]`)
   assert.deepEqual(
     await links.evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
-    names.map((name) => '/components/' + name + '/'),
+    names.map((name) => snapshot.mount + '/components/' + name + '/'),
   )
   assert(
     (await page.locator('.command').textContent())?.endsWith(
-      origin + snapshot.prefix + names[0] + '.json',
+      snapshot.url + snapshot.prefix + names[0] + '.json',
     ),
   )
   if (previous) {
     const prior = '"' + previous.files['index.html'] + '"'
-    const current = await fetchPath('/', prior)
+    const current = await fetchPath(snapshot.url + '/', prior)
     assert.equal(current.status, 200)
     assert.equal(current.headers.get('cache-control'), 'no-cache')
     assert.equal(sha256(new Uint8Array(await current.arrayBuffer())), snapshot.files['index.html'])
-    assert.equal((await fetchPath('/', current.headers.get('etag')!)).status, 304)
+    assert.equal((await fetchPath(snapshot.url + '/', current.headers.get('etag')!)).status, 304)
   }
 }

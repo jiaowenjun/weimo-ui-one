@@ -4,7 +4,7 @@ import { openBrowser } from '../browser.ts'
 import { deliveryChecks } from '../consumer/delivery.ts'
 import { checkProtection } from './protection.ts'
 import { checkFiles, checkHome, checkPrivate, checkRegistry, missing } from './routes.ts'
-import { listen, load, origin } from './site.ts'
+import { listen, load } from './site.ts'
 
 const [candidate, baseline, source] = process.argv.slice(2)
 assert(
@@ -22,7 +22,7 @@ test('候选预览 · 独立站点、清单、全部静态文件与拒绝路径'
   await checkHome(await browser.newPage(), next)
   await checkFiles(next, true)
   await checkPrivate(next)
-  await missing(old.prefix + 'button.json')
+  await missing(old.url + old.prefix + 'button.json')
 })
 
 test('隔离部署 · 实装后切换、验证缓存、回切后复装', { timeout: 480000 }, async (t) => {
@@ -34,8 +34,8 @@ test('隔离部署 · 实装后切换、验证缓存、回切后复装', { timeo
   await checkFiles(old)
   await checkPrivate(old)
   await checkRegistry(old)
-  const menu = next.prefix + 'menu.json'
-  await missing(menu)
+  const menu = next.mount + next.prefix + 'menu.json'
+  await missing(next.url + next.prefix + 'menu.json')
   const read = () =>
     page.evaluate(async (path) => {
       const response = await fetch(path)
@@ -49,18 +49,18 @@ test('隔离部署 · 实装后切换、验证缓存、回切后复装', { timeo
   await checkPrivate(next)
   const expected = [200, next.registry.get(menu)!.toString()]
   assert.deepEqual(await read(), expected)
-  await recommendation(origin, old.version)
+  await recommendation(old.url, old.version)
   t.diagnostic('新条目可用，原文档仍推荐 ' + old.version)
-  await install(origin, next.version, true)
+  await install(next.url, next.version, true)
   t.diagnostic('候选已从版本地址复装并通过宿主交互')
   site.recommend(next)
   await checkHome(page, next, old)
   await checkFiles(next)
-  await recommendation(origin, next.version)
+  await recommendation(next.url, next.version)
   await checkRegistry(old)
   site.recommend(old)
   await checkHome(page, old, next)
-  await recommendation(origin, old.version)
+  await recommendation(old.url, old.version)
   await checkFiles(old)
   await checkRegistry(next)
   await page.context().setOffline(true)
@@ -69,7 +69,7 @@ test('隔离部署 · 实装后切换、验证缓存、回切后复装', { timeo
   } finally {
     await page.context().setOffline(false)
   }
-  await install(origin, old.version, true)
+  await install(old.url, old.version, true)
   t.diagnostic('文档、命名空间和旧版复装均已回切，两版 JSON 各自可读')
 })
 

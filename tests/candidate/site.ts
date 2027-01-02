@@ -7,7 +7,7 @@ import { sha256, verifySnapshot } from '../../scripts/snapshot.ts'
 import { checkOutput } from '../../scripts/registry.ts'
 import pkg from '../../package.json' with { type: 'json' }
 
-export const origin = 'http://127.0.0.1:4178'
+const origin = 'http://127.0.0.1:4178'
 const types = new Map([
   ['.html', 'text/html; charset=utf-8'],
   ['.js', 'text/javascript'],
@@ -39,7 +39,11 @@ export function load(folder: string, source: string) {
       registry.set('/' + path, data)
     } else docs.set('/' + path, data)
   }
-  return { version, prefix, files, docs, registry }
+  // Archived previews before the first public release were served at the root.
+  const base = manifest.base ?? '/'
+  assert.match(base, /^\/(?:[a-z0-9-]+\/)*$/)
+  const mount = String(base).slice(0, -1)
+  return { version, prefix, files, docs, registry, mount, url: origin + mount }
 }
 
 export type Snapshot = ReturnType<typeof load>
@@ -50,9 +54,10 @@ export async function listen(initial: Snapshot, mode: 'preview' | 'deployment') 
   const server = createServer((req, res) => {
     let path = req.url!.split('?')[0]!
     if (path.endsWith('/')) path += 'index.html'
-    const version = path.split('/')[2]
-    const api = path.startsWith('/r/')
-    const data = api ? versions.get(version ?? '')?.registry.get(path) : current.docs.get(path)
+    const api = [...versions.values()].find((v) => path.startsWith(v.mount + v.prefix))
+    const data = api
+      ? api.registry.get(path.slice(api.mount.length))
+      : path.startsWith(current.mount + '/') && current.docs.get(path.slice(current.mount.length))
     if (!data || (req.method !== 'GET' && req.method !== 'HEAD')) {
       res.writeHead(404, { 'Cache-Control': 'no-store' }).end()
       return

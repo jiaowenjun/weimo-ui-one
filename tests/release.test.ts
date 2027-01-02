@@ -136,3 +136,57 @@ test('版本化产物复装、切换推荐文档与回退', { timeout: 480_000 }
     assert.equal((await probe(route)).status, 404)
   }
 })
+
+test('正式快照在独立子路径中提供目录、联动页面、内嵌预览和版本命令', async (t) => {
+  const archive = temporaryDirectory(t)
+  const version = '0.1.0'
+  await run(process.cwd(), process.execPath, resolve('scripts/snapshot.ts'), version, archive)
+  const source = snapshotPath(archive, version)
+  const root = temporaryDirectory(t)
+  cpSync(join(source, 'dist'), join(root, 'dist/one'), { recursive: true })
+  const origin = await serve(t, root)
+  const site = origin + '/one'
+  const registry = site + '/r/' + version + '/'
+  const index = await (await fetch(registry + 'registry.json')).json()
+  assert.equal(index.homepage, 'https://weimo.ink/one/')
+  assert.equal((await fetch(origin + '/r/' + version + '/button.json')).status, 404)
+  assert.equal((await fetch(site + '/r/button.json')).status, 404)
+  const page = await (await openBrowser(t)).newPage()
+  page.setDefaultTimeout(10000)
+  const escaped: string[] = []
+  page.on('request', (request) => {
+    if (request.url().startsWith(origin + '/') && !request.url().startsWith(site + '/'))
+      escaped.push(request.url())
+  })
+  await page.goto(site + '/?test=1#examples')
+  await page.locator('.command').waitFor({ state: 'attached' })
+  assert.equal(page.url(), site + '/components/button/?test=1#examples')
+  assert((await page.locator('.command').textContent())?.endsWith(registry + 'button.json'))
+  assert.equal(await page.locator('nav a[href^="/one/components/"]').count(), index.items.length)
+  await page.goto(site + '/guide/')
+  await page.locator('pre').first().waitFor({ state: 'attached' })
+  assert(
+    (await page.locator('pre').allTextContents()).some((text) =>
+      text.includes(registry + '{name}.json'),
+    ),
+  )
+  for (const [from, to] of [
+    ['tree', 'breadcrumb'],
+    ['breadcrumb', 'tree'],
+  ]) {
+    await page.goto(site + '/components/' + from + '/#examples')
+    await page.getByRole('button', { name: '路径联动', exact: true }).click()
+    await page.locator(`main a[href="/one/components/${to}/"]`).click()
+    await page.waitForURL(site + '/components/' + to + '/')
+  }
+  await page.goto(site + '/components/mini-site/')
+  await page
+    .frameLocator('iframe[src="/one/site/preview.html?mini"]')
+    .locator('body > #root > *')
+    .first()
+    .waitFor({ state: 'attached' })
+  await page.locator('nav a[href^="/one/docs/theme-preview.html"]').first().click()
+  await page.locator('.wordmark').click()
+  await page.waitForURL(site + '/components/button/')
+  assert.deepEqual(escaped, [])
+})

@@ -1,3 +1,4 @@
+import { sitePath } from './paths'
 import { lazy, Suspense, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChevronLeft, Menu, Monitor, Moon, Sun, X } from 'lucide-react'
@@ -52,13 +53,19 @@ function subscribe(onChange: () => void) {
   return () => system.removeEventListener('change', onChange)
 }
 const components = catalog.items
-const path = location.pathname.replace(/(?:\/index)?\.html$|\/$/, '')
+const path = location.pathname
+  .slice(import.meta.env.BASE_URL.length - 1)
+  .replace(/(?:\/index)?\.html$|\/$/, '')
 const guide = path === '/guide'
 const selected = guide
   ? undefined
   : (components.find((item) => path === '/components/' + item.name) ?? components[0])
 if (selected && !path)
-  history.replaceState(null, '', '/components/' + selected.name + '/' + location.search + location.hash)
+  history.replaceState(
+    null,
+    '',
+    sitePath(`/components/${selected.name}/`) + location.search + location.hash,
+  )
 const title = selected?.title ?? '接入指南'
 document.title = title + ' - weimo-ui-one'
 
@@ -70,7 +77,7 @@ function App() {
   const systemDark = useSyncExternalStore(subscribe, () => system.matches)
   const dark = mode === 'auto' ? systemDark : mode === 'dark'
   const { next, label, Icon } = modes[mode]
-  const preview = '/docs/theme-preview.html?brand=' + brand + '&mode=' + mode
+  const preview = sitePath('/docs/theme-preview.html') + '?brand=' + brand + '&mode=' + mode
   const closeDrawer = () => setOpen(false)
   function navigation() {
     return (
@@ -83,7 +90,7 @@ function App() {
           {components.map((item) => (
             <a
               key={item.name}
-              href={'/components/' + item.name + '/'}
+              href={sitePath(`/components/${item.name}/`)}
               aria-current={selected === item ? 'page' : undefined}
             >
               {item.title}
@@ -92,7 +99,7 @@ function App() {
         </div>
         <div className="links">
           <p>使用指南</p>
-          <a href="/guide/" aria-current={guide ? 'page' : undefined}>
+          <a href={sitePath('/guide/')} aria-current={guide ? 'page' : undefined}>
             接入指南
           </a>
           <a href={preview}>品牌主题</a>
@@ -152,7 +159,7 @@ function App() {
           </button>
           <a
             className="tool"
-            href={guide ? '/' : '/guide/'}
+            href={sitePath(guide ? '/' : '/guide/')}
             aria-label={guide ? '返回组件目录' : '返回接入指南'}
           >
             <ChevronLeft />

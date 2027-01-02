@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { after, test } from 'node:test'
 import { webkit } from 'playwright'
 import { readRegistry } from '../scripts/registry.ts'
-import { listen, load, origin as candidateOrigin } from './candidate/site.ts'
+import { listen, load } from './candidate/site.ts'
 import { openBrowser, serve } from './browser.ts'
 import { put, temporaryDirectory } from './consumer/fixture.ts'
 import {
@@ -29,7 +29,7 @@ if (candidate) {
 // dependency cannot be masked by a previous example.
 for (const { name } of readRegistry(process.cwd()).items) {
   test('App.tsx · ' + name, async (t) => {
-    const origin = candidate ? candidateOrigin : await serve(t, process.cwd())
+    const origin = candidate?.url ?? (await serve(t, process.cwd()))
     const browser = await openBrowser(t)
     const page = await browser.newPage()
     const errors: string[] = []
