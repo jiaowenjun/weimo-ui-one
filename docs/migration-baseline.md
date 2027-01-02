@@ -2,6 +2,10 @@
 
 2027-01-02　[阶段 7.4 应用交付基准](#阶段-74-应用交付基准) · [计划](./implementation-plan.md) · [来源和摘要](../tests/migration/golden/versions.json) · [旧版观察值](../tests/migration/golden/observed.json) · [对照截图](../tests/migration/golden/)
 
+## 阶段 8.2 Home 基准
+
+[独立 Home](https://github.com/jiaowenjun/weimo-home/tree/d67a34a) 的原提交为 `d67a34a81593961e62452d8fbc18285c06ff6324`。使用 Node 24.14.1、pnpm 11.9.0、Vite 8.1.4、TypeScript 6.0.3。原锁文件 SHA-256 为 `4c740dcdbcd01e4c9d02a91a11900e89c84b1d2a71aab18cddadb0db06f3defe`。从 Core 0.4.0、Template 0.4.9 和 Base UI 1.9.0 迁至正式 `mini-site`。正式 JSON SHA-256 为 `72746ff09e4558861bb43336ce9f10c9436ca7cb1fbe24fd706cf7a1a08d4f6a`。本地 `4e5043a` 的新锁文件 SHA-256 为 `dc97d9285d9affcea8c0c586f0aa6f6ac41ba43b40e2f24e7c2891520424ab75`。见[逐项验收和恢复](./stage-8-home.md)。
+
 ## 应用升级到正式 Registry 的基准
 
 2027-01-02。[0.1.0 验收记录](./app-upgrade-0.1.0.md)以升级前两款应用的 preview.7 为基线。Douban `8570ab9` → `dfd2295` 只更新三个组件样式和说明，Biji `46bb978` → `d90a9a2` 另更新 `menu.tsx`。两款应用从固定公网版本安装，各自的 `upgrade/one-0.1.0` 已快进合入 main。保留旧截图和请求记录。此次对照的两侧均为 One，触摸行都应为 44px。Biji 两版的游客标签菜单均只提供重命名。

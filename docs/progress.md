@@ -19,6 +19,10 @@
 - pnpm 按系统、架构、`package.json` 和锁文件缓存 store。Linux 各任务另存临时宿主的 npm 下载缓存，键包含 Node 主版本、任务、清单和宿主创建逻辑。每次仍执行冻结安装和真实 CLI，缺包可联网获取。缓存不含 `node_modules`、浏览器、凭据、生产目录和验收归档。
 - 本机两个空目录分别冷装和复用缓存安装。pnpm 首次下载 345 个包，第二次复用 345 个。精简 npm 宿主两次生成的锁文件一致。首次远端写入两份 pnpm 和五份 npm 缓存。五个 Linux 任务同时尝试保存同一份 store，先完成的核心预设保存成功，其余四项报告重复写入警告。后续按平台只指定一个写入任务。所有任务均可读取，未命中时仅核心预设与 macOS 在冻结安装成功后保存对应平台的 store。若怀疑缓存异常，可在 Actions 清除对应键后复验。恢复原工作流可从 `f57c3c7` 取回 `.github/workflows/verify.yml`，无需切换 Registry。
 
+## 阶段 8.2 Home
+
+[隔离迁移与恢复](./stage-8-home.md)已通过。工作树 `../weimo-home-one-010` 在本地 `migration/one-0.1.0` 分支，4 个提交到 `4e5043a`。Home 原工作树和远端 main 保持 `d67a34a`。换机时单独保留 `test-results/stage-8/8.2/` 中的两个 bundle、摘要与浏览器对照结果。尚未合入或上线。
+
 ## 在另一台 Mac 启动
 
 7.4 应用复验日志、签名静态包与 One 增量备份位于本机 `test-results/stage-7/7.4-20270102-103826/`，不随 Git 克隆传输。`one-7.4.bundle` 的前置提交是 `b096c9c`。
