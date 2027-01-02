@@ -21,7 +21,9 @@
 
 ## 阶段 8.2 Home
 
-[隔离迁移与恢复](./stage-8-home.md)已通过。工作树 `../weimo-home-one-010` 在本地 `migration/one-0.1.0` 分支，4 个提交到 `4e5043a`。Home 原工作树和远端 main 保持 `d67a34a`。换机时单独保留 `test-results/stage-8/8.2/` 中的两个 bundle、摘要与浏览器对照结果。尚未合入或上线。
+**[Home](https://weimo.ink/) 已上线。** [One 的三个验收提交](https://github.com/jiaowenjun/weimo-ui-one/compare/43f9ce3...8e4da44)已推送至 main，本轮未查询 Actions。Home 的四个提交已快进合入 [main 的 `4e5043a`](https://github.com/jiaowenjun/weimo-home/commit/4e5043ae20f18343acc552db502f37a5cec0ce54)。2027-01-02 13:59（北京时间）切换独立首页。两种浏览器的新版 8 张公网截图与干净构建一致。保留 `d67a34a` 及旧指纹资源，见[上线与回退](./stage-8-home.md#上线与回退)。
+
+保留同级工作树 `../weimo-home-one-010` 与本地 `migration/one-0.1.0` 分支。新克隆可直接检出两个版本。换机时另行转移 `test-results/stage-8/8.2/` 的两个 bundle 与 `test-results/stage-8/8.2-release/` 的签名制品、上线检查及浏览器报告。
 
 ## 在另一台 Mac 启动
 

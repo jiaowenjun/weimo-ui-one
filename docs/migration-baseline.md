@@ -4,7 +4,7 @@
 
 ## 阶段 8.2 Home 基准
 
-[独立 Home](https://github.com/jiaowenjun/weimo-home/tree/d67a34a) 的原提交为 `d67a34a81593961e62452d8fbc18285c06ff6324`。使用 Node 24.14.1、pnpm 11.9.0、Vite 8.1.4、TypeScript 6.0.3。原锁文件 SHA-256 为 `4c740dcdbcd01e4c9d02a91a11900e89c84b1d2a71aab18cddadb0db06f3defe`。从 Core 0.4.0、Template 0.4.9 和 Base UI 1.9.0 迁至正式 `mini-site`。正式 JSON SHA-256 为 `72746ff09e4558861bb43336ce9f10c9436ca7cb1fbe24fd706cf7a1a08d4f6a`。本地 `4e5043a` 的新锁文件 SHA-256 为 `dc97d9285d9affcea8c0c586f0aa6f6ac41ba43b40e2f24e7c2891520424ab75`。见[逐项验收和恢复](./stage-8-home.md)。
+[独立 Home](https://github.com/jiaowenjun/weimo-home/tree/d67a34a) 的原提交为 `d67a34a81593961e62452d8fbc18285c06ff6324`。使用 Node 24.14.1、pnpm 11.9.0、Vite 8.1.4、TypeScript 6.0.3。原锁文件 SHA-256 为 `4c740dcdbcd01e4c9d02a91a11900e89c84b1d2a71aab18cddadb0db06f3defe`。从 Core 0.4.0、Template 0.4.9 和 Base UI 1.9.0 迁至正式 `mini-site`。正式 JSON SHA-256 为 `72746ff09e4558861bb43336ce9f10c9436ca7cb1fbe24fd706cf7a1a08d4f6a`。[已上线的 `4e5043a`](./stage-8-home.md#上线与回退) 的新锁文件 SHA-256 为 `dc97d9285d9affcea8c0c586f0aa6f6ac41ba43b40e2f24e7c2891520424ab75`。见[逐项验收和恢复](./stage-8-home.md)。
 
 ## 应用升级到正式 Registry 的基准
 

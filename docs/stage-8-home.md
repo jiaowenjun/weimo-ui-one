@@ -1,6 +1,6 @@
-# 阶段 8.2 · Home 隔离迁移
+# 阶段 8.2 · Home 迁移与上线
 
-2027-01-02　**本机通过，未合入或上线。** [原站源码](https://github.com/jiaowenjun/weimo-home/tree/d67a34a)与远端 main 均为 `d67a34a`。开发工作树为同级 `../weimo-home-one-010`，本地分支 `migration/one-0.1.0` 在 `4e5043a`。Home 的版本号仍为 0.2.3。One、Douban、Biji 线上版本均未切换。
+2027-01-02　**[Home](https://weimo.ink/) 已上线。** [四个提交](https://github.com/jiaowenjun/weimo-home/compare/d67a34a...4e5043a)已合入 Home main，线上版本为 `4e5043a`，应用版本号仍为 0.2.3。独立工作树 `../weimo-home-one-010` 与本地分支 `migration/one-0.1.0` 保留。回退使用[原站 `d67a34a`](https://github.com/jiaowenjun/weimo-home/tree/d67a34a)。
 
 ## 交付边界
 
@@ -38,9 +38,36 @@
 
 按脚本从实际请求文件用 gzip 级别 9 计量。JS 与 CSS 合计减少 35645 B（32.2%）。请求含 HTML、JS、CSS、图标与数据集图片各一份，排除两次模拟业务导航。运行时没有 Registry 请求。普通文字对比度按 4.5∶1 检查，GitHub 图标按 3∶1 检查。原版保留低对比度实测值供比较。
 
+## 上线与回退
+
+2027-01-02 13:59:36（北京时间）。One 的 `afc5173`、`6d01aab`、`8e4da44` 已[推送至 main](https://github.com/jiaowenjun/weimo-ui-one/compare/43f9ce3...8e4da44)。本轮以远端分支指向为准，未查询六项 Actions 的结果。从 Home 迁移分支的干净克隆冻结安装，复跑 4 项测试、oxlint、类型检查、生产构建和双引擎对照。8 个组件文件与正式条目逐字节相符，dist 与前次独立恢复版一致。随后以 `--ff-only` 将 Home main 从 `d67a34a` 快进到 [`4e5043a`](https://github.com/jiaowenjun/weimo-home/commit/4e5043ae20f18343acc552db502f37a5cec0ce54)，推送并核对远端完整提交号。
+
+### 静态制品与公网验收
+
+- 按独立站的 `/opt/weimo-home/DEPLOYMENT.md` 操作。先验证旧版签名、摘要和共享资源。用本次临时签名密钥对含 `REVISION` 和 5 份站点文件的清单签名。仅传输静态文件、版本标识、清单、公钥与签名。公钥与清单摘要通过已认证 SSH 独立核对，两端均验签成功。签名私钥未落盘。
+- 发布目录为 `/opt/weimo-home/releases/4e5043ae20f18343acc552db502f37a5cec0ce54/`。先核对同名图片，只向 `shared/assets/` 新增 `index-CnmBgQWo.js` 和 `index-DPS6tn3T.css`。确认 Nginx 用户可读，新资产在公网可取且首页仍是原版，再用同目录临时软链接原子替换 `current`。未更改 Nginx 配置、其他站点、服务和数据库。
+- `/` 和 `/index.html` 均为新版 HTML，使用 `no-cache`。携带旧 ETag 取得新版，携带新版 ETag 返回 304。图标及 3 份指纹资源与签名清单一致。新旧 JS、CSS 与共用图片均为一年不可变缓存，JS、CSS 返回 gzip。两个应用入口分别 301 到 [Douban](https://weimo.ink/douban/) 和[康熙字典版面数据集](https://weimo.ink/kxzd-dataset/)，目标均返回 200。
+- 上线前后分别用 Chromium、WebKit 访问生产首页，限制为页面静态资源的只读请求，在浏览器内拦截业务导航与 GitHub 新窗口并检查目标。复验 8 个宽度、系统及手动明暗、触摸、键盘、焦点、对比度及磨砂反馈。新版公网 8 张截图与干净构建逐像素一致。旧版 WebKit 桌面两张截图与旧本机记录的差异限于数据集图标区域。
+- 另比对 22 项相邻页面、资源及健康检查。21 份 GET 响应摘要和字体 HEAD 响应元数据与上线前一致。Nginx 及 Timu、Biji、Biji WDF、Douban、OCR 的进程号和启动时间未变。One 正式版及两份 `preview.7` 本机原件复验通过。
+
+| 留存文件 | SHA-256 |
+| --- | --- |
+| 新版 `signer.pub` | `d48ffc246060236b16f55282b4e8d239b7be21222221866f31cb89b0395d98eb` |
+| 新版 `SHA256SUMS` | `ad89f4f8cc28db1ed93d397cfa0fc29552462da308a418a450419a46838b3f4f` |
+| 新版 `dist/index.html` | `79db3b8a058349c07cdeda5808667aa82d354e9de372aba467ff378eca0dee63` |
+| 原版 `signer.pub` | `787c69783a60c5ef4bace9f4cf46c87296208962c9b6a5772c10c797eb4b79bf` |
+| 原版 `dist/index.html` | `273caa9f70a8977a190a1d5bb4c26e9b78186dc835541435a19cc19818b4a7f6` |
+
+### 线上回退
+
+1. 在 `/opt/weimo-home` 确认 `current` 仍指向上述新版。若已有后续版本，先核对新版本记录。回退目标为 `releases/d67a34a81593961e62452d8fbc18285c06ff6324`。
+2. 核对目标的 `REVISION`、上述公钥摘要和旧首页摘要。在目标目录运行 `openssl dgst -sha256 -verify signer.pub -signature SHA256SUMS.sig SHA256SUMS`、`sha256sum --strict -c SHA256SUMS`，确认每个指纹文件与 `shared/assets/` 对应文件相同且 Nginx 用户可读。
+3. 需要回退时在站点根目录创建指向目标的独立临时软链接，再次核对当前版本，使用 `mv -Tf` 原子替换 `current`。保留两版目录和全部共享资源。复核两个 HTML 入口、图标、脚本、样式、图片、相邻应用与字体。无需重载 Nginx。
+4. 本次上线后已只读验证回退前置条件，未在公网切回旧版。签名制品、验收日志、截图与切换脚本在 One 本机 `test-results/stage-8/8.2-release/`，不跟踪进 Git。
+
 ## 独立恢复与复验
 
-本次保存在 One 的 `test-results/stage-8/8.2/`，不提交副本、bundle、日志、截图或 dist。迁移前提交已在 Home 远端。迁移分支仅在本机，换机需另行转移以下文件并核对 SHA-256。
+本次保存在 One 的 `test-results/stage-8/8.2/`，不提交副本、bundle、日志、截图或 dist。两个版本均可从 Home 远端 main 的历史检出。以下为仅使用本地备份的独立恢复方式，离线转移时核对 SHA-256。
 
 | 文件 | SHA-256 |
 | --- | --- |
