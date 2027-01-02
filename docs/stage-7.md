@@ -1,6 +1,6 @@
 # 阶段 7 · 正式发布准备
 
-**2027-01-02，7.1 和 [7.2 使用环境](./stage-7-environments.md) 已通过本地与远端验收，[7.3 候选](./stage-7-candidate.md) 本机通过。** 以 `8c569bc` 为起点，先在 `a9cbf16` 更新计划，`ec226d9` 修复共用示例和安装面板。下面列出 23 次逐项验收。`7047662` 补充公开属性和安装说明的自动核对，并将示例实装加入完整验证。
+**2027-01-02，7.1 和 [7.2 使用环境](./stage-7-environments.md) 已通过本地与远端验收，[7.3 候选](./stage-7-candidate.md) 已通过本机隔离验收，验收工具的远端回归通过。** 以 `8c569bc` 为起点，先在 `a9cbf16` 更新计划，`ec226d9` 修复共用示例和安装面板。下面列出 23 次逐项验收。`7047662` 补充公开属性和安装说明的自动核对，并将示例实装加入完整验证。
 
 ## 7.1 入口复审
 
@@ -96,7 +96,22 @@
 
 ## 7.3 本机候选
 
-[`preview.8` 验收记录](./stage-7-candidate.md)包含来源提交、两版清单摘要、索引与 23 个条目的逐项 HTTP 摘要、隔离部署、用户修改保护和[复验命令](./stage-7-candidate.md#复验方式)。候选从远端通过的 `4ed90ce` 构建，其后的本地提交只更新测试和文档。没有对既有快照追加文件。
+[`preview.8` 验收记录](./stage-7-candidate.md)包含来源提交、两版清单摘要、索引与 23 个条目的逐项 HTTP 摘要、隔离部署、用户修改保护和[复验命令](./stage-7-candidate.md#复验方式)。候选从远端通过的 `4ed90ce` 构建，其后至 `b096c9c` 的提交只更新测试和文档。没有对既有快照追加文件。
+
+### 7.3 远端复验
+
+2027-01-02 将 `4ed90ce..b096c9c` 的 7 个提交推送至 main。[Verify delivery](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53235560480) 首次运行六项均成功。逐项核对任务日志，结果如下。
+
+| 执行任务 | 通过 |
+| --- | ---: |
+| [Ubuntu 主任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53235560480/job/164858608995) | 132 |
+| [核心预设](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53235560480/job/164858609248) | 8 |
+| [控件预设](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53235560480/job/164858609253) | 18 |
+| [业务预设](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53235560480/job/164858609260) | 20 |
+| [示例实装与兼容性](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53235560480/job/164858609287) | 23 + 16 |
+| [macOS 迁移基准](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53235560480/job/164858609446) | 6 |
+
+合计 223 项通过，测试无失败、取消或跳过。Ubuntu 主任务包含 30 项 Registry、69 项站点、30 项消费端、1 项升级和 2 项发布演练。CI 在临时目录生成演练版本。使用两份冻结版本的 23 项单装和 3 项隔离演练在本机单独执行。
 
 ## 回退基准与下一步
 
