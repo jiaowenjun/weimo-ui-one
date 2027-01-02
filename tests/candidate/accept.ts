@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { openBrowser } from '../browser.ts'
 import { deliveryChecks } from '../consumer/delivery.ts'
+import { checkProtection } from './protection.ts'
 import { checkFiles, checkHome, checkPrivate, checkRegistry, missing } from './routes.ts'
 import { listen, load, origin } from './site.ts'
 
@@ -70,4 +71,11 @@ test('隔离部署 · 实装后切换、验证缓存、回切后复装', { timeo
   }
   await install(origin, old.version, true)
   t.diagnostic('文档、命名空间和旧版复装均已回切，两版 JSON 各自可读')
+})
+
+test('宿主定制 · 六个条目、共享源码、差异保护与 Git 回退', { timeout: 300000 }, async (t) => {
+  const site = await listen(old, 'deployment')
+  t.after(() => site.close())
+  site.publish(next)
+  await checkProtection(t, source, old, next)
 })
