@@ -248,10 +248,13 @@ test('逐页核对公开导出、组件自有属性、安装命令与依赖', as
   const project = new Project({ tsConfigFilePath: 'tsconfig.json', skipAddingFilesFromTsConfig: true })
   project.addSourceFilesAtPaths('registry/weimo/*.tsx')
   const readme = readFileSync('README.md', 'utf8').split('\n')
+  const manifest = readRegistry(process.cwd())
+  const published = manifest.homepage + 'r/' + pkg.version + '/'
   const cli = 'npx shadcn@' + pkg.devDependencies.shadcn + ' add '
-  for (const { name, dependencies, files } of readRegistry(process.cwd()).items) {
+  assert(readme.join('\n').includes(cli + 'http://127.0.0.1:4173/r/button.json'))
+  for (const { name, dependencies, files } of manifest.items) {
     const path = '/r/' + name + '.json'
-    assert(readme.includes(cli + 'http://127.0.0.1:4173' + path), name)
+    assert(readme.includes(cli + published + name + '.json'), name)
     await page.goto(origin + '/components/' + name + '/')
     const api = page.locator('#api')
     await api.locator('summary').click()

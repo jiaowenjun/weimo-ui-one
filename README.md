@@ -2,11 +2,13 @@
 
 选择一个组件，用 shadcn 把它的源码、样式和必要依赖装进自己的 React 项目。安装后可直接修改源码，无需安装 Weimo 整库。
 
-**仅通过 shadcn Registry 按需分发。** 本地文档站支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout`、`document-view`、`document-card` 和 `composer`。文字、图标和可移除胶囊共用 `button` 入口。项目还没有公开发布地址。
+**仅通过 shadcn Registry 按需分发。** [正式文档站](https://weimo.ink/one/)支持独立安装 `button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout`、`document-view`、`document-card` 和 `composer`。文字、图标和可移除胶囊共用 `button` 入口。
+
+**当前版本为 `0.1.0`。** [接入指南](https://weimo.ink/one/guide/) · [版本索引](https://weimo.ink/one/r/0.1.0/registry.json) · [发布与回退](./docs/registry-release.md)
 
 目标环境为 React 19、TypeScript 和 Vite 客户端应用，可使用 CSS Modules。已有 shadcn 项目可保留自己的组件、主题和底层预设。无 Tailwind 的项目也可接入，需先配置路径别名和 `components.json`。见[安装配置与升级](./docs/registry-delivery.md)。
 
-**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3、[阶段 4 控件、弹层、展示与布局](./docs/stage-4.md)和[阶段 5 业务组件](./docs/stage-5.md)已通过本地验收。[阶段 6 整体复验](./docs/stage-6-acceptance.md#preview7-整体复验)已通过，覆盖 [Douban Web](./docs/stage-6.md) 和 [Biji 普通版、WDF 版](./docs/stage-6-biji.md) 的 `preview.7` 升级、交互与回退。[阶段 7 发布决策](./docs/stage-7-decision.md)已完成。两款应用的 main 已合入迁移，已上线 [Douban Web](https://weimo.ink/douban/) 和 [Biji WDF 测试站](https://weimo.ink/biji-wdf/)。Biji 旧站未切换，One 的 `preview.8` 仍是本机候选。
+**继续开发**　从[开发进度与 Mac 换机指南](./docs/progress.md)开始。阶段 0–3、[阶段 4 控件、弹层、展示与布局](./docs/stage-4.md)和[阶段 5 业务组件](./docs/stage-5.md)已通过本地验收。[阶段 6 整体复验](./docs/stage-6-acceptance.md#preview7-整体复验)已通过，覆盖 [Douban Web](./docs/stage-6.md) 和 [Biji 普通版、WDF 版](./docs/stage-6-biji.md) 的 `preview.7` 升级、交互与回退。[阶段 7 发布决策](./docs/stage-7-decision.md)已完成。两款应用的 main 已合入迁移，已上线 [Douban Web](https://weimo.ink/douban/) 和 [Biji WDF 测试站](https://weimo.ink/biji-wdf/)。Biji 旧站未切换。两款应用沿用 `preview.7`，与 One 公开站点独立升级。
 
 ## 品牌主题
 
@@ -26,13 +28,13 @@
 
 ## 安装按钮
 
-在文档站的「按钮」页展开「按需安装」，复制当前地址对应的命令，在已初始化 shadcn 的项目中运行。如果本地预览端口是 4173，可直接使用下面的命令。
+在已初始化 shadcn 的 React 项目中运行以下命令。也可从[按钮页](https://weimo.ink/one/components/button/)复制。首次安装或升级时可先加 `--dry-run` 核对改动。
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/button.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/button.json
 ```
 
-安装时保持本地预览运行。按默认目录安装后，应用可直接导入按钮。
+按默认目录安装后，应用可直接导入按钮。
 
 ```tsx
 import { Button } from "@/components/weimo/button"
@@ -48,11 +50,11 @@ export function SaveNote({ save }: { save: () => void }) {
 
 ## 安装标签导航
 
-浏览与筛选多级标签选 `tree`。仅展示当前路径并返回上级选 `breadcrumb`。下面两条命令可以单独运行，地址以本地文档站显示的端口为准。
+浏览与筛选多级标签选 `tree`。仅展示当前路径并返回上级选 `breadcrumb`。下面两条命令可以单独运行。
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/tree.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/breadcrumb.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/tree.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/breadcrumb.json
 ```
 
 ```tsx
@@ -75,12 +77,12 @@ export function Categories() {
 
 ## 安装滑块、开关和浮动工具栏
 
-根据需要单独执行。命令使用本地生产预览地址，使用开发服务时请替换为实际端口。
+按需选择一条命令安装。
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/slider.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/switch.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/toolbar.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/slider.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/switch.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/toolbar.json
 ```
 
 - [Slider](./site/examples/slider.tsx) 用 `value` 和 `onValueChange` 控制数值，`step` 从 `min` 起算。
@@ -92,7 +94,7 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/toolbar.json
 ## 安装操作菜单
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/menu.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/menu.json
 ```
 
 [Menu](./site/examples/menu.tsx) 接收 `ariaLabel` 和 `items`。命令、链接、分组、复选、单选和子菜单都用数据描述。自带更多操作按钮，也能用 `trigger` 传入现有按钮。独立安装使用 `@radix-ui/react-dropdown-menu`，已装树或面包屑的项目可以复用相同版本。
@@ -100,7 +102,7 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/menu.json
 ## 安装操作对话框
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/dialog.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/dialog.json
 ```
 
 [Dialog](./site/examples/dialog.tsx) 通过 `title` 命名，`trigger` 接收按钮。传入 `onSubmit` 时自带表单和保存按钮，处理函数接收 `FormData`。保存成功后请求关闭，抛出错误或 Promise 拒绝时显示 `errorMessage` 并保留输入。只依赖 `@radix-ui/react-dialog` 和宿主的 React 环境。两种弹层均可指定同一局部主题下的 `portalContainer`。
@@ -110,10 +112,10 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/dialog.json
 每行可独立执行，按需选择下表中的入口。
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/card.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/glass-label.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/animated-number.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/notice.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/card.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/glass-label.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/animated-number.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/notice.json
 ```
 
 | 入口 | 用法 |
@@ -126,7 +128,7 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/notice.json
 ## 安装侧边栏
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/sidebar.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/sidebar.json
 ```
 
 从 `@/components/weimo/sidebar` 导入 `Sidebar`。视口宽度达到 700px 时，侧栏固定在左侧，正文需自行留出 290px 的栏宽及间距。窄屏下用 `open` 控制抽屉，在 `onClose` 中决定是否收起。选择 `drawerOnly` 可以在所有宽度使用抽屉，见[笔记目录示例](./site/examples/sidebar.tsx)。
@@ -157,13 +159,13 @@ export function NotesNavigation() {
 
 ## 安装页面布局和统计组件
 
-每行是一条独立命令。选择所需的入口，示例地址指向本地生产预览。
+每行是一条独立命令，选择所需的入口。
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/site-shell.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/mini-site.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/heatmap.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/stats.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/site-shell.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/mini-site.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/heatmap.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/stats.json
 ```
 
 - [SiteShell](./site/examples/site-shell.tsx) 用于带导航的页面。通过 `activeItemId` 控制当前页，或用 `sidebar` 自定义整块侧栏。切换到抽屉时保留正文状态。
@@ -176,9 +178,9 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/stats.json
 ## 安装图片组件
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-viewer.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-uploader.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-cutout.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/image-viewer.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/image-uploader.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/image-cutout.json
 ```
 
 [ImageViewer](./site/examples/image-viewer.tsx) 输入 `src` 和 `alt`，双击或按 Enter 查看原图。提供 `imageWidth`、`imageHeight` 可提前留出位置。使用 `displayMode` 和 `onDisplayModeChange` 在页面内切换三种模式。错误时可原地址重试，也可通过 `onRetry` 更新图片地址。
@@ -190,9 +192,9 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/image-cutout.json
 ## 安装文档组件
 
 ```sh
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/document-view.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/document-card.json
-npx shadcn@4.24.1 add http://127.0.0.1:4173/r/composer.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/document-view.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/document-card.json
+npx shadcn@4.24.1 add https://weimo.ink/one/r/0.1.0/composer.json
 ```
 
 [DocumentView](./site/examples/document-view.tsx) 用 `content` 接收 WDF 文档。只读场景仅安装此项，格式无效时通过 `onInvalidDocument` 获取诊断。
@@ -202,6 +204,8 @@ npx shadcn@4.24.1 add http://127.0.0.1:4173/r/composer.json
 使用 [Composer](./site/examples/composer.tsx) 时，给每张新卡分配稳定的 `clientId`。默认展开但不抢键盘焦点。传入 `onSave(document, signal)`，返回请求的 Promise。成功后卡片原地显示保存结果，失败时保留输入。取消新建或仅提交一个空白段落会收起卡片。要自行控制退场，在 `onCancel` 中将 `isClosing` 设为真，收到 `onExitAnimationEnd` 再移除。创建下一条时使用新的 `clientId`。站内示例只保存在内存中。
 
 ## 本地预览与验收
+
+上面的命令安装固定正式版。验收本地修改时，启动本地预览并从本地页面复制命令，例如 `npx shadcn@4.24.1 add http://127.0.0.1:4173/r/button.json`。本地路径不带版本号。
 
 在本仓库使用 Node.js 24.14 及以上版本、npm 和 pnpm 12.26.0。以下命令用于维护文档站和 Registry。组件使用者无需克隆仓库。
 

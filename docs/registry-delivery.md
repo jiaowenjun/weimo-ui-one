@@ -1,6 +1,6 @@
 # 用 shadcn 安装与升级
 
-本地文档站提供[按钮](../README.md#安装按钮)、[标签导航](../README.md#安装标签导航)、[滑块、开关、浮动工具栏](../README.md#安装滑块开关和浮动工具栏)、[菜单](../README.md#安装操作菜单)、[对话框](../README.md#安装操作对话框)、[展示组件](../README.md#安装展示组件)、[侧边栏](../README.md#安装侧边栏)、[页面布局和统计](../README.md#安装页面布局和统计组件)、[图片](../README.md#安装图片组件)与[文档读写](../README.md#安装文档组件)。在对应组件页展开「按需安装」即可复制完整的条目 URL 命令，无需配置命名空间。也可将 `@weimo` 配置为本站的 `/r/{name}.json` 完整地址。正式域名和版本尚未分配，`example.invalid` 仅为占位符。
+[正式文档站](https://weimo.ink/one/)提供[按钮](../README.md#安装按钮)、[标签导航](../README.md#安装标签导航)、[滑块、开关、浮动工具栏](../README.md#安装滑块开关和浮动工具栏)、[菜单](../README.md#安装操作菜单)、[对话框](../README.md#安装操作对话框)、[展示组件](../README.md#安装展示组件)、[侧边栏](../README.md#安装侧边栏)、[页面布局和统计](../README.md#安装页面布局和统计组件)、[图片](../README.md#安装图片组件)与[文档读写](../README.md#安装文档组件)。在对应组件页展开「按需安装」即可复制完整的条目 URL 命令，无需配置命名空间。[正式索引](https://weimo.ink/one/r/0.1.0/registry.json)固定在 `0.1.0`。使用命名空间时按下文配置版本化地址。
 
 ## 1. 用户只选成品
 
@@ -18,7 +18,7 @@ export function Filter() {
 }
 ```
 
-**已有 shadcn 项目**只在 `components.json` 的 `registries` 中增加 `"@weimo": "https://example.invalid/r/<版本>/{name}.json"`，保留其他来源、样式、别名和现有组件。若别名冲突，换一个本地命名空间并同步命令。站点提供完整、固定版本的地址供复制。品牌切换和宿主的 Base UI / Radix 风格都不改变下载地址。[命名空间规则](https://ui.shadcn.com/docs/registry/namespace)
+**已有 shadcn 项目**只在 `components.json` 的 `registries` 中增加 `"@weimo": "https://weimo.ink/one/r/0.1.0/{name}.json"`，保留其他来源、样式、别名和现有组件。若别名冲突，换一个本地命名空间并同步命令。站点提供完整、固定版本的地址供复制。品牌切换和宿主的 Base UI / Radix 风格都不改变下载地址。[命名空间规则](https://ui.shadcn.com/docs/registry/namespace)
 
 **没有 Tailwind 的 Vite 项目**需要 React 19、TypeScript、CSS Modules、可解析的路径别名和一个现有 CSS 入口。可手工建立以下 `components.json`。`style` 和 `tailwind` 供 CLI 读取配置，Weimo 源码不依赖 Tailwind 插件、`cn` 或预先生成的 `ui/button.tsx`。有些入口会由 CLI 安装 `lucide-react` 等直接依赖，具体版本见组件页。任意示例地址均需替换后才能使用。[配置字段](https://ui.shadcn.com/docs/components-json)
 
@@ -39,7 +39,7 @@ export function Filter() {
     "utils": "@/lib/utils"
   },
   "registries": {
-    "@weimo": "https://example.invalid/r/<版本>/{name}.json"
+    "@weimo": "https://weimo.ink/one/r/0.1.0/{name}.json"
   }
 }
 ```
@@ -180,7 +180,7 @@ pnpm snapshot 0.1.0-preview.2 "$archive" --check
 
 [快照构建](../scripts/snapshot.ts)为每个版本独占一个新目录，不覆盖既有版本。版本号使用三段数字，可加 `-preview.n`。构建复用日常 Registry 的源码与产物校验。版本目录内有两部分。
 
-- `dist/` 只包含文档静态站与 `r/<版本>/`。站内完整命令和指南中的命名空间都使用这个固定版本。日常 `pnpm build` 继续使用无版本的本地 `/r/`。
+- `dist/` 只包含文档静态站与 `r/<版本>/`。站内完整命令和指南中的命名空间都使用这个固定版本。日常 `pnpm build` 继续使用无版本的本地 `/r/`。正式版本从清单的 homepage 读取部署路径，`0.1.0` 的 dist 挂载在 `/one/`，因此安装路径是 `/one/r/0.1.0/`。预览版本仍在站点根路径验证。
 - `manifest.json` 在静态服务根目录之外，记录版本、干净工作区的 Git 提交、CLI 版本、锁文件 SHA-256、直接运行依赖和每一份静态文件的 SHA-256。无 Git 或有本地修改时 revision 为空，只作试验。校验模式按归档清单检查文件集合及内容，不重新构建。清单与验收结果应独立保管。
 
 运行 `pnpm test:release` 会在临时目录完成两次候选构建、HTTP 实装、独立静态目录部署、从部署地址复装以及文档推荐回切。默认使用临时构造的兼容上一版，浅克隆也可执行。要复现[阶段 4 对照](./stage-4.md)，将阶段 3 末的清单、源码和文档站一起导出。只复查展示组件时，将下文的 `50cb37a` 换为 `92d843e`。只检查侧边栏时换为 `25e9502`，从 12 项切换到 13 项并回退。版本路径只提供各自清单列出的条目。旧版没有的组件应返回 404。
@@ -202,7 +202,7 @@ WEIMO_PREVIOUS="$previous" WEIMO_ARCHIVE="$(mktemp -d)" pnpm test:release
 3. 部署地址复装通过后，再把文档根目录指向这一版已验收站点。保留其他版本的 Registry 目录。站点链接、安装命令及指南必须一致。
 4. 发现问题先把文档根目录和推荐地址一起切回上一份，刷新可变页面缓存。从旧 URL 再次试装和操作。保持已归档版本内容不变，宿主用上节的 Git 步骤单独回退。
 
-[演练测试](../tests/release.test.ts)使用本地 HTTP 和浏览器缓存，未配置外部站点、域名或 CDN。实际发布前需复核部署端路由、缓存策略与辅助技术体验。[当前发布决策](./stage-7-decision.md#one-正式发布前)保留 `preview.7` 作为本机回退基准。首次公开时不能假设旧版已有外部 URL。
+[演练测试](../tests/release.test.ts)使用本地 HTTP 和浏览器缓存，未配置外部站点、域名或 CDN。实际发布前需复核部署端路由、缓存策略与辅助技术体验。[首版发布记录](./registry-release.md)保留 `preview.7` 作为本机回退基准。它没有外部安装 URL。
 
 ### 阶段 5 的组合安装
 
