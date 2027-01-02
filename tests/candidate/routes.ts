@@ -43,9 +43,9 @@ export async function checkRegistry(snapshot: Snapshot) {
   }
 }
 
-export async function checkPrivate(snapshot: Snapshot) {
+export function* privatePaths(snapshot: Snapshot) {
   for (const name of [...missingEntries, '_internal/theme', 'agent', 'ocr'])
-    await missing(snapshot.url + snapshot.prefix + name + '.json')
+    yield snapshot.prefix + name + '.json'
   for (const path of [
     '/r/button.json',
     '/r/registry.json',
@@ -55,7 +55,11 @@ export async function checkPrivate(snapshot: Snapshot) {
     '/components/unknown/',
     '/components/row/',
   ])
-    await missing(snapshot.url + path)
+    yield path
+}
+
+export async function checkPrivate(snapshot: Snapshot) {
+  for (const path of privatePaths(snapshot)) await missing(snapshot.url + path)
 }
 
 export async function checkHome(page: Page, snapshot: Snapshot, previous?: Snapshot) {
