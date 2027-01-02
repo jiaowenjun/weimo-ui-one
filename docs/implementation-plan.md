@@ -2,7 +2,7 @@
 
 **首个发布目标是让用户在自己的应用里独立装好、用好并安全升级一个成品。** 先用 `button` 验证最小安装，再用 `tree` 验证复杂交互与私有依赖。先通过验收的成品可以独立发布，未成熟的功能继续留在候选中。
 
-**当前进度**　已采纳 [One 渐进迁移](./core-migration-assessment.md)。阶段 0 至 3 已通过本地验收，已完成[应用试接与预览回退](./stage-3.md)。[阶段 4 控件、弹层、展示与布局](./stage-4.md)已通过本地验收。[阶段 5 业务组件](./stage-5.md#阶段-5-整体验收)已通过本地验收，见[可安装清单](./progress.md)。[阶段 6 整体验收](./stage-6-acceptance.md)已通过，覆盖 Douban 和 Biji 两个 Web 应用的本地迁移分支。[阶段 7.1](./stage-7.md) 已完成 23 个入口的本地与远端复审。[阶段 7.2](./stage-7-environments.md) 已通过本地和远端使用环境验收。[阶段 7.3](./stage-7-candidate.md) 的隔离验收和远端回归通过。[阶段 7.4 发布决策](./stage-7-decision.md)已完成。两款应用已发布获准的 Web 范围。One 公开 Registry 待单独确认。[23 个成品入口](./component-inventory.md)覆盖 25 个使用场景，agent 与 OCR 排除在外。设计依据见[三库源码调研](./component-library-research.md)与[品牌交互预览](./theme-preview.html)。
+**当前进度**　已采纳 [One 渐进迁移](./core-migration-assessment.md)。阶段 0 至 3 已通过本地验收，已完成[应用试接与预览回退](./stage-3.md)。[阶段 4 控件、弹层、展示与布局](./stage-4.md)已通过本地验收。[阶段 5 业务组件](./stage-5.md#阶段-5-整体验收)已通过本地验收，见[可安装清单](./progress.md)。[阶段 6 整体验收](./stage-6-acceptance.md)已通过，覆盖 Douban 和 Biji 两个 Web 应用的本地迁移分支。[阶段 7.1](./stage-7.md) 已完成 23 个入口的本地与远端复审。[阶段 7.2](./stage-7-environments.md) 已通过本地和远端使用环境验收。[阶段 7.3](./stage-7-candidate.md) 的隔离验收和远端回归通过。[阶段 7.4 发布决策](./stage-7-decision.md)已完成。两款应用已发布获准的 Web 范围。[One Registry 0.1.0](./registry-release.md) 已公开发布。[23 个成品入口](./component-inventory.md)覆盖 25 个使用场景，agent 与 OCR 排除在外。设计依据见[三库源码调研](./component-library-research.md)与[品牌交互预览](./theme-preview.html)。
 
 ## 一、这次调整了什么
 
@@ -143,7 +143,9 @@
 
 **7.3 验收**　采用已确认的 `http://127.0.0.1:4178/` 和 `/r/0.1.0-preview.8/`。从 `4ed90ce` 干净克隆生成 158 份静态文件。核对 23 个入口实装与重复安装、索引和全部 HTTP 摘要、私有名称拒绝、缓存与版本切换。先把文档切回 `preview.7` 并从旧地址复装，再验证宿主定制和 Git 回退。原有两份回退归档保持不变。[`b096c9c` 远端六项任务](./stage-7.md#73-远端复验)共 223 项通过。
 
-**7.4 决策**　冻结版本的 23 项单装、3 项隔离演练均再次通过，保留 `preview.7`。两款应用已分别快进并推送 main。仅上线 Douban Web 和 Biji WDF 测试站。旧版 Biji、数据库及后端服务保持原状。One 的正式域名、发布版本、首页元数据和公网缓存验证仍待处理，见[公开前检查](./stage-7-decision.md#one-正式发布前)。
+**7.4 决策**　冻结版本的 23 项单装、3 项隔离演练均再次通过，保留 `preview.7`。两款应用已分别快进并推送 main。仅上线 Douban Web 和 Biji WDF 测试站。旧版 Biji、数据库及后端服务保持原状。[公开前检查](./stage-7-decision.md#one-正式发布前)在后续正式发布中完成。
+
+**首次公开发布**　[0.1.0 发布记录与回退流程](./registry-release.md)已落实。先通过 7.4 的 223 项远端检查，再通过发布提交的 224 项检查。23 个入口在 [固定版本目录](https://weimo.ink/one/r/0.1.0/registry.json)完成真实安装，随后切换[文档](https://weimo.ink/one/)。159 份公开文件摘要通过核对。保留 `preview.7` 为本机回退基准。
 
 保持官方 shadcn CLI 单一分发方式和成品边界。涉及共享逻辑时复验全部使用方。出现交互差异先对照来源与基准，保留原断言并补充回归。组件源码和预览快照未变时，独立验证文档与实装结果，不重写历史归档。
 

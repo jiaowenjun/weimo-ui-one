@@ -1,16 +1,18 @@
 # 开发进度与 Mac 换机指南
 
-2027-01-02 · `main` · [阶段 7 发布准备](./stage-7.md) · [阶段 6 整体验收](./stage-6-acceptance.md) · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
+2027-01-02 · `main` · [正式发布记录](./registry-release.md) · [阶段 7 发布准备](./stage-7.md) · [阶段 6 整体验收](./stage-6-acceptance.md) · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 7.4 发布决策](./stage-7-decision.md)已完成。** 7.3 的 7 个提交已推送至 `main`，`b096c9c` 通过 [GitHub Actions 六项任务、223 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53235560480)。7.4 的 23 项单装和 3 项隔离演练全部通过。One 的正式来源和版本仍需单独确认，`example.invalid` 为占位地址。
+**[One Registry 0.1.0](https://weimo.ink/one/) 已正式发布。** [接入指南](https://weimo.ink/one/guide/)和[版本索引](https://weimo.ink/one/r/0.1.0/registry.json)已上线。7.4 的 6 个提交在 [`83c2078` 六项 CI](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53238907207) 通过 223 项测试。发布源码 [`ed87c21` 六项 CI](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53240609953) 通过 224 项，标签为 [v0.1.0](https://github.com/jiaowenjun/weimo-ui-one/tree/v0.1.0)。23 个入口已完成公网实装、重复安装和宿主操作。
 
-从 `4ed90ce` 冻结的本机候选保存在 `test-results/stage-7/7.3/archive/0.1.0-preview.8/`，仅在验收期间提供 `http://127.0.0.1:4178/r/0.1.0-preview.8/`。换机时单独转移尚未推送的文档提交、候选原件和两份回退归档，按[复验方式](./stage-7-candidate.md#复验方式)核验。已有[六个条目的内容变化](./migration-baseline.md#阶段-72-的有意差异)，两款应用未升级到候选。
+本机原件为 `test-results/stage-7/first-public/archive/0.1.0/`。保留完整 dist、清单和[独立摘要](./registry-release.md#冻结版本和复验)，使用包含 `3eed93a` 的验收工具复验。后续发布另建版本，保留旧安装地址。
+
+从 `4ed90ce` 冻结的本机候选保存在 `test-results/stage-7/7.3/archive/0.1.0-preview.8/`，仅在验收期间提供 `http://127.0.0.1:4178/r/0.1.0-preview.8/`。换机时单独转移正式版原件、候选原件和两份回退归档，用 `83c2078` 的代码按[复验方式](./stage-7-candidate.md#复验方式)核验本机候选。已有[六个条目的内容变化](./migration-baseline.md#阶段-72-的有意差异)，两款应用未升级到候选。
 
 [Douban Web](https://weimo.ink/douban/) 和 [Biji WDF 测试站](https://weimo.ink/biji-wdf/) 已发布。应用 main 分别为 `8570ab9` 和 `46bb978`，均沿用 `0.1.0-preview.7`。Biji 普通版已完成构建和本机验收，线上 `/biji/` 仍运行旧协议。保留两份 `preview.7` 原始归档和[应用备份](#阶段-6-交接)。站点恢复和源码回退见[应用发布与恢复](./stage-7-decision.md#应用发布与恢复)。
 
 ## 在另一台 Mac 启动
 
-本次复验日志、签名静态包与 7.4 的 One 增量备份位于本机 `test-results/stage-7/7.4-20270102-103826/`，不随 Git 克隆传输。`one-7.4.bundle` 的前置提交是 `b096c9c`。
+7.4 应用复验日志、签名静态包与 One 增量备份位于本机 `test-results/stage-7/7.4-20270102-103826/`，不随 Git 克隆传输。`one-7.4.bundle` 的前置提交是 `b096c9c`。
 
 换机前运行 `git status -sb` 和 `git log --oneline origin/main..HEAD`。仅保存在本机的提交不会出现在新克隆中。对照本页时确认 `registry.json` 已列出二十三个成品。
 
