@@ -79,7 +79,7 @@ export async function listen(initial: Snapshot, mode: 'preview' | 'deployment') 
       versions.set(next.version, next)
     },
     recommend(next: Snapshot) {
-      assert.equal(versions.get(next.version), next)
+      assert(versions.get(next.version) === next, '只允许推荐已部署的同一份快照')
       current = next
     },
     async close() {
