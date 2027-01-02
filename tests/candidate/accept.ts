@@ -34,13 +34,13 @@ test('隔离部署 · 实装后切换、验证缓存、回切后复装', { timeo
   await checkFiles(old)
   await checkPrivate(old)
   await checkRegistry(old)
-  const menu = next.mount + next.prefix + 'menu.json'
-  await missing(next.url + next.prefix + 'menu.json')
+  const menu = next.prefix + 'menu.json'
+  await missing(next.url + menu)
   const read = () =>
     page.evaluate(async (path) => {
       const response = await fetch(path)
       return [response.status, await response.text()]
-    }, menu)
+    }, next.mount + menu)
   assert.deepEqual(await read(), [404, ''])
   assert.throws(() => site.recommend(next), /只允许推荐已部署的同一份快照/)
   site.publish(next)
