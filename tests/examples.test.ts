@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
 import { webkit } from 'playwright'
 import { readRegistry } from '../scripts/registry.ts'
+import { listen, load, origin as candidateOrigin } from './candidate/site.ts'
 import { openBrowser, serve } from './browser.ts'
 import { put, temporaryDirectory } from './consumer/fixture.ts'
 import {
@@ -15,12 +16,20 @@ import {
 } from './consumer/host.ts'
 import pkg from '../package.json' with { type: 'json' }
 
+const folder = process.argv.includes('--candidate') ? process.argv.at(-1) : undefined
+const candidate = folder ? load(folder, process.cwd()) : null
+const prefix = candidate?.prefix ?? '/r/'
+if (candidate) {
+  const server = await listen(candidate, 'preview')
+  after(() => server.close())
+}
+
 // Exercise the text the visitor gets, including the selected alias. No rewriting exports
 // or imports in the host. Keep the linked tree/breadcrumb demo last so a missing
 // dependency cannot be masked by a previous example.
 for (const { name } of readRegistry(process.cwd()).items) {
   test('App.tsx · ' + name, async (t) => {
-    const origin = await serve(t, process.cwd())
+    const origin = candidate ? candidateOrigin : await serve(t, process.cwd())
     const browser = await openBrowser(t)
     const page = await browser.newPage()
     const errors: string[] = []
@@ -30,13 +39,13 @@ for (const { name } of readRegistry(process.cwd()).items) {
     const alias = examples.getByLabel('组件目录')
     await alias.waitFor()
     await page.locator('summary').filter({ hasText: '按需安装' }).click()
-    const url = origin + '/r/' + name + '.json'
+    const url = origin + prefix + name + '.json'
     assert.equal(
       await page.locator('.command').innerText(),
       'npx shadcn@' + pkg.devDependencies.shadcn + ' add ' + url,
     )
     const host = temporaryDirectory(t)
-    const parts = await createHost(host, 'minimal', origin)
+    const parts = await createHost(host, 'minimal', origin, prefix)
     const before = sourceSnapshot(host)
     const add = (...flags: string[]) => shadcn(host, 'add', url, '-y', ...flags)
     const initial = packageSnapshot(host)
