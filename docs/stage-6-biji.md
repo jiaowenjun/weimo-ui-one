@@ -2,6 +2,8 @@
 
 下文保留阶段 6 的本地迁移和回退记录。后续上线范围以阶段 7.4 的[Biji 主线与 WDF 站点发布](./stage-7-decision.md#biji-web)为准。
 
+后续 [0.1.0 正式 Registry 升级、双版本对照和恢复](./app-upgrade-0.1.0.md#biji)使用独立工作树。
+
 2027-01-01。Biji 本地分支 `migration/one-stage6` 已完成 12 个成品入口迁移，普通版和独立 WDF 测试版都已[升级到 preview.7](#biji-升级到-preview7)。当前提交为 `46bb978`，撤回升级用 `3e6efc1`，回到迁移前用 `d262f61`。One 和应用可分别构建。未推送 Biji，未部署生产站点，未公开发布 Registry。
 
 [preview.7 整体复验](./stage-6-acceptance.md#preview7-整体复验)和[换机步骤](#回退演练和换机)使用升级后的备份。下文先记录首次迁移至 `preview.5` 的过程。

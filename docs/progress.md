@@ -10,6 +10,8 @@
 
 [Douban Web](https://weimo.ink/douban/) 和 [Biji WDF 测试站](https://weimo.ink/biji-wdf/) 已发布。应用 main 分别为 `8570ab9` 和 `46bb978`，均沿用 `0.1.0-preview.7`。Biji 普通版已完成构建和本机验收，线上 `/biji/` 仍运行旧协议。保留两份 `preview.7` 原始归档和[应用备份](#阶段-6-交接)。站点恢复和源码回退见[应用发布与恢复](./stage-7-decision.md#应用发布与恢复)。
 
+**本地应用升级**　[Douban 与 Biji 使用正式 Registry 0.1.0](./app-upgrade-0.1.0.md)的 52 组浏览器对照及回退恢复已通过。两条 `upgrade/one-0.1.0` 分支分别在 `../weimo-douban-one-010`（`dfd2295`）和 `../weimo-biji-one-010`（`d90a9a2`），未合入应用 main 或部署。换机时另行保留 One 本机 `test-results/one-0.1.0/` 下的两个应用增量 bundle、原始日志和截图，按[换机与回退](./app-upgrade-0.1.0.md#换机与回退)导入。
+
 ## 在另一台 Mac 启动
 
 7.4 应用复验日志、签名静态包与 One 增量备份位于本机 `test-results/stage-7/7.4-20270102-103826/`，不随 Git 克隆传输。`one-7.4.bundle` 的前置提交是 `b096c9c`。
