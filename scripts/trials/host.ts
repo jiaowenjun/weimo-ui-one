@@ -6,7 +6,7 @@ import { chromium, webkit, type Page, type Locator } from 'playwright'
 import { preview } from 'vite'
 
 export async function trial(
-  app: 'douban' | 'biji' | 'biji-wdf',
+  app: 'douban' | 'biji' | 'biji-wdf' | 'home',
   scenario: (
     page: Page,
     touch: boolean,
@@ -19,7 +19,7 @@ export async function trial(
   const [dist, output] = process.argv.slice(2)
   assert(dist && output, '请传入生产目录与独立记录目录')
   mkdirSync(output, { recursive: true })
-  const base = '/' + app + '/'
+  const base = app === 'home' ? '/' : '/' + app + '/'
   const server = await preview({
     root: resolve(dist),
     base,
