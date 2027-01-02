@@ -42,17 +42,31 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium webkit
       - if: matrix.suite == 'examples'
         run: pnpm exec playwright install --with-deps chromium firefox webkit
-      # Split the five parts of check:delivery. Each runner builds its own registry.
       - if: matrix.suite == 'ubuntu-latest'
-        run: pnpm check:main
+        run: pnpm format:check
+      # Build on every runner. Keep the registry and host installs local to the job.
+      - run: pnpm build
+      - if: matrix.suite == 'ubuntu-latest'
+        run: pnpm check:registry && pnpm test:registry
+      - if: matrix.suite == 'ubuntu-latest'
+        run: pnpm test:site
+      - if: matrix.suite == 'ubuntu-latest'
+        run: pnpm test:consumer
+      # Run the two version exercises alongside the shorter core preset suite.
       - if: matrix.suite == 'presets-core'
-        run: pnpm build && pnpm test:presets:core
+        run: pnpm test:presets:core
+      - if: matrix.suite == 'presets-core'
+        run: pnpm test:upgrade
+      - if: matrix.suite == 'presets-core'
+        run: pnpm test:release
       - if: matrix.suite == 'presets-controls'
-        run: pnpm build && pnpm test:presets:controls
+        run: pnpm test:presets:controls
       - if: matrix.suite == 'presets-business'
-        run: pnpm build && pnpm test:presets:business
+        run: pnpm test:presets:business
       - if: matrix.suite == 'examples'
-        run: pnpm build && pnpm test:examples && pnpm test:compat
+        run: pnpm test:examples
+      - if: matrix.suite == 'examples'
+        run: pnpm test:compat
       # The reviewed WebKit and Chromium screenshots were captured on macOS.
       - if: runner.os == 'macOS'
-        run: pnpm build && pnpm test:migration
+        run: pnpm test:migration
