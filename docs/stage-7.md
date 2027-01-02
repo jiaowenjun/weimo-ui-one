@@ -77,7 +77,22 @@
 
 [分项记录](./stage-7-environments.md)区分自动化、真实网络、真机和人工听测。23 个入口在三种引擎验证布局和缩放，Chromium、Firefox 逐页进行浅深色 axe 复审。覆盖键盘、触摸、焦点、动效偏好、强制颜色、真实上传和中止。完成 iPhone Safari 中文输入与软键盘检查，Mac VoiceOver 四项听测，以及桌面中文保存验证。桌面未单独捕获 compositionend。未将单台真机或单个读屏工具的结果外推到所有环境。
 
-修复统计与卡片对比度、预览地标和命名、长路径缩放溢出、嵌套菜单连续退出。23 个安装入口不变，6 个条目包含[源码差异](./migration-baseline.md#阶段-72-的有意差异)。完整本地验收按套件计 223 项。7.2 的提交尚未推送，前一节的远端结果只对应 `fab98f7`。
+修复统计与卡片对比度、预览地标和命名、长路径缩放溢出、嵌套菜单连续退出。23 个安装入口不变，6 个条目包含[源码差异](./migration-baseline.md#阶段-72-的有意差异)。完整本地验收按套件计 223 项。7.2 远端结果如下。
+
+### 7.2 远端复验
+
+2027-01-01 将 `fab98f7..4ed90ce` 的 12 个提交推送至 main。2027-01-02 [Verify delivery](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53159929054) 最终成功。逐项按实际执行任务日志计数，未重复计算重跑时沿用的任务。
+
+| 执行任务 | 通过 |
+| --- | ---: |
+| [Ubuntu 主任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53159929054/job/164617937762) | 132 |
+| [核心预设](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53159929054/job/164617937894) | 8 |
+| [控件预设](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53159929054/job/164617937477) | 18 |
+| [业务预设](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53159929054/job/164617937757) | 20 |
+| [示例实装与兼容性](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53159929054/job/164617937813) | 23 + 16 |
+| [macOS 迁移基准](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53159929054/job/164846858069) | 6 |
+
+合计 223 项通过，测试无失败、取消或跳过。两次 macOS 任务因托管 ARM64 容量不足未分配运行器，未执行测试。仅重跑该任务，第三次成功。期间本机 ARM64 干净克隆另跑 6 项通过，未计入远端总数。经确认在等待重跑期间先做本机候选准备，远端通过后再判定整体结果。
 
 ## 回退基准与下一步
 
