@@ -105,8 +105,13 @@ await trial(
     await button('登录').click()
     await page.getByText('请填写登录名').waitFor()
     await page.getByText('请填写密码').waitFor()
-    record.login = await measure(button('登录'))
+    // 先移开指针，等待登录按钮退出悬停和按压状态。
     await shot('login', page.locator('.login-screen__panel'))
+    const login = button('登录')
+    await login.evaluate(async (el) => {
+      await Promise.all(el.getAnimations().map((animation) => animation.finished))
+    })
+    record.login = await measure(login)
 
     await page.getByLabel('登录名', { exact: true }).fill('trial')
     await page.getByLabel('密码', { exact: true }).fill('test-password')
@@ -136,9 +141,21 @@ await trial(
     await shot('note', note)
     const item = (name: string) => page.getByRole('menuitem', { name })
     const more = button('更多')
+    const sort = item('排序方式')
+    if (process.argv.includes('--release')) {
+      // 第二次 Escape 紧接着回焦，不等子菜单的退场动画结束。
+      await more.press('Enter')
+      await sort.press('ArrowRight')
+      await item('最新的排最前').and(page.locator(':focus')).waitFor()
+      await page.keyboard.press('Escape')
+      await sort.and(page.locator(':focus')).waitFor()
+      await page.keyboard.press('Escape')
+      await more.and(page.locator(':focus')).waitFor()
+      await page.locator('[role=menu]').first().waitFor({ state: 'detached' })
+      record.sortFocusRestored = true
+    }
     if (touch) await more.tap()
     else await more.press('Enter')
-    const sort = item('排序方式')
     if (touch) await sort.tap()
     else await sort.press('ArrowRight')
     const sorted = page.waitForRequest(

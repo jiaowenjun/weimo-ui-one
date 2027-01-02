@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import type { Page, Locator } from 'playwright'
-import { trial, measure } from './host.ts'
+import { checkMetricColors, trial, measure } from './host.ts'
 
 const base = process.argv.includes('--wdf') ? 'biji-wdf' : 'biji'
 const legacy = process.argv.includes('--legacy')
@@ -110,6 +110,9 @@ await trial(
       '.tag-tree__row[data-selected] .tag-tree__row-body, [data-selected]:has(>button[data-tag])',
     )
     await selected.getByText('晨间', { exact: true }).waitFor()
+    await selected.evaluate(async (el) => {
+      await Promise.all(el.getAnimations({ subtree: true }).map((animation) => animation.finished))
+    })
     await shot('selected', sidebar)
     const row = await measure(selected)
     record.row = row
@@ -134,11 +137,13 @@ await trial(
     }
     const stats = sidebar.getByRole('region', { name: '笔记统计' })
     record.stats = await measure(stats)
-    if (full) {
-      for (const n of ['3', '10', '0']) await stats.getByText(n, { exact: true }).first().waitFor()
+    const grid = stats.getByLabel('日期热力图')
+    if (process.argv.includes('--preview7') || process.argv.includes('--release')) {
+      record.metrics = await checkMetricColors(stats.getByText('笔记', { exact: true }), grid, touch)
+      record.grid = await measure(grid)
     }
     if (full) {
-      const grid = stats.getByLabel('日期热力图')
+      for (const n of ['3', '10', '0']) await stats.getByText(n, { exact: true }).first().waitFor()
       assert.equal(await grid.locator('[data-date]').count(), 91)
       const today = grid.locator('[aria-current=date]')
       await activate(today)
