@@ -4,11 +4,13 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const [before = '', after = '', output = ''] = process.argv.slice(2)
+const fromPreview = process.argv.includes('--from-preview7')
 assert(before && after && output, '请传入原版 dist、迁移版 dist 和新建的记录目录')
 mkdirSync(output, { recursive: true })
 
 type Report = {
   requests: string[]
+  toggle?: unknown
   js: { requests: number; gzip: number }
   css: { requests: number; gzip: number }
 } & Partial<
@@ -41,13 +43,24 @@ function api(report: Report) {
 const nav = 'douban.ts'
 const workspace = 'douban-workspace.ts'
 function compare(name: string, script: string, ...flags: string[]) {
-  const oldRun = run(name + '-old', script, before, flags)
-  const newRun = run(name + '-one', script, after, script === nav ? ['--one', ...flags] : flags)
+  // Both sides of a release upgrade have already migrated, including touch targets.
+  const beforeFlags = fromPreview ? [script === nav ? '--one' : '--preview7', ...flags] : flags
+  const oldRun = run(name + '-old', script, before, beforeFlags)
+  const afterFlags = script === nav ? ['--one', ...flags] : fromPreview ? ['--release', ...flags] : flags
+  const newRun = run(name + '-one', script, after, afterFlags)
   for (const id of ['chromium-desktop', 'chromium-touch', 'webkit-desktop', 'webkit-touch']) {
     const a = oldRun(id)
     const b = newRun(id)
     assert(api(a).length > 0)
     assert.deepEqual(api(b), api(a), name + ' ' + id + ' API 请求变化')
+    if (fromPreview) {
+      assert.equal(b.js.requests, a.js.requests)
+      assert.equal(b.css.requests, a.css.requests)
+      if (a.card) {
+        assert(a.toggle && b.toggle)
+        assert.deepEqual(b.toggle, a.toggle, '宿主卡片折叠按钮变化')
+      }
+    }
     for (const key of ['card', 'grid', 'stats', 'link', 'button', 'row'] as const) {
       const oldBox = a[key]
       if (!oldBox) continue
@@ -56,8 +69,11 @@ function compare(name: string, script: string, ...flags: string[]) {
       const largerTarget = id.endsWith('-touch') && ['link', 'button', 'row'].includes(key)
       assert.equal(box.width, oldBox.width, id + ' ' + key)
       assert.equal(box.x, oldBox.x, id + ' ' + key)
-      assert.equal(box.height, largerTarget ? 44 : oldBox.height, id + ' ' + key)
-      if (!largerTarget) assert.equal(box.y, oldBox.y, id + ' ' + key)
+      if (largerTarget) assert.equal(box.height, 44, id + ' ' + key)
+      if (fromPreview || !largerTarget) {
+        assert.equal(box.height, oldBox.height, id + ' ' + key)
+        assert.equal(box.y, oldBox.y, id + ' ' + key)
+      }
     }
     const summary = (r: Report) => [r.requests.length, r.js.gzip, r.css.gzip].join(' / ')
     console.log(id, 'API', api(b).length, '总请求 / JS gzip / CSS gzip', summary(a), '→', summary(b))

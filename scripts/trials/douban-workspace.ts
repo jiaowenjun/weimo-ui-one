@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fixture } from './douban-data.ts'
-import { measure, trial } from './host.ts'
+import { checkMetricColors, measure, trial } from './host.ts'
 
 function mark(id: number) {
   return {
@@ -72,6 +72,10 @@ await trial(
     record.stats = await measure(stats)
     const grid = stats.getByLabel('日期热力图')
     record.grid = await measure(grid)
+    if (process.argv.includes('--preview7') || process.argv.includes('--release')) {
+      record.metrics = await checkMetricColors(stats.getByText('影视', { exact: true }), grid, touch)
+      record.toggle = await measure(card.getByRole('button', { name: '收起元信息' }))
+    }
     if (final || process.argv.includes('--heatmap')) {
       assert.equal(await grid.locator('[data-date]').count(), 91)
       assert.equal(await grid.locator('[data-count="3"]').count(), 1)

@@ -128,3 +128,13 @@ export function measure(node: Locator) {
     }
   })
 }
+
+// Only compare the two known palettes when replaying the preview.7 upgrade.
+export async function checkMetricColors(label: Locator, grid: Locator, dark: boolean) {
+  const month = grid.locator('span[aria-hidden="false"]').first()
+  const colors = [(await measure(label)).color, (await measure(month)).color]
+  const level = process.argv.includes('--release') ? (dark ? 150 : 112) : dark ? 89 : 189
+  const expected = `rgb(${level}, ${level}, ${level})`
+  assert.deepEqual(colors, [expected, expected], '统计标签或热力图月份颜色变化')
+  return colors
+}

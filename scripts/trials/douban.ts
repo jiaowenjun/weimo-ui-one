@@ -123,6 +123,10 @@ await trial('douban', async (page, touch, record, shot) => {
       'true',
     )
   }
+  // Compare the settled background and row geometry, not an intermediate touch frame.
+  await facet.evaluate(async (el) => {
+    await Promise.all(el.getAnimations({ subtree: true }).map((animation) => animation.finished))
+  })
   await shot('facet', page.locator('.site-sidebar'))
   const row = await measure(selected)
   record.row = row
