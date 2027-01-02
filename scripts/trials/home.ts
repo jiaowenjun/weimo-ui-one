@@ -12,13 +12,17 @@ const labels = ['切换到浅色主题', '切换到深色主题', '切换到跟�
 // Composite the foreground over the first opaque background in the page.
 async function contrast(element: Locator) {
   return element.evaluate((el) => {
-    const rgb = (color: string) => color.match(/[\d.]+/g)!.map(Number)
+    const rgb = (color: string) => {
+      if (!/^rgba?\(/.test(color)) throw Error('无法解析颜色 ' + color)
+      return color.match(/[\d.]+/g)!.map(Number)
+    }
     let layer: Element | null = el
     while (layer && getComputedStyle(layer).backgroundColor === 'rgba(0, 0, 0, 0)') {
       layer = layer.parentElement
     }
     if (!layer) throw Error('找不到实际底色')
     const bg = rgb(getComputedStyle(layer).backgroundColor)
+    if (bg[3] !== undefined && bg[3] !== 1) throw Error('底色必须不透明')
     const fg = rgb(getComputedStyle(el).color)
     const alpha = fg[3] ?? 1
     function luminance(values: number[]) {
@@ -54,7 +58,7 @@ await trial('home', async (page, touch, record, shot) => {
     await links.evaluateAll((items) => items.map((el) => (el as HTMLAnchorElement).href)),
     urls,
   )
-  const layout: unknown[] = []
+  const layout: number[][][] = []
   const widths = touch ? [700, 699, 375, 320] : [1200, 761, 760, 1050]
   for (const width of widths) {
     await page.setViewportSize({ width, height: touch ? 640 : 800 })
@@ -138,6 +142,11 @@ await trial('home', async (page, touch, record, shot) => {
   await page.mouse.move(1, 1)
   if (!touch) {
     await repo.hover()
+    await page.waitForFunction(() => {
+      const link = document.querySelector('a[target="_blank"]')!
+      return getComputedStyle(link, '::after').opacity === '1'
+    })
+    assert.equal(await repo.evaluate((el) => getComputedStyle(el).backdropFilter), 'blur(14px)')
     await page.mouse.down()
     await page.waitForTimeout(210)
     assert.equal(
@@ -149,12 +158,19 @@ await trial('home', async (page, touch, record, shot) => {
   }
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.equal(await links.first().evaluate((el) => getComputedStyle(el).transitionDuration), '0s')
+  const durations = await repo.evaluate((el) => getComputedStyle(el).transitionDuration)
+  assert(
+    durations.split(',').every((d) => parseFloat(d) <= 0.001),
+    durations,
+  )
+  let referer: string | undefined
   await page.context().route(github, async (route) => {
-    assert.equal(route.request().headers().referer, undefined)
+    referer = route.request().headers().referer
     await route.fulfill({ contentType: 'text/html', body: '<title>GitHub</title>' })
   })
   const [popup] = await Promise.all([page.waitForEvent('popup', { timeout: 5000 }), repo.press('Enter')])
   await popup.waitForURL(github)
+  assert.equal(referer, undefined)
   assert(await popup.evaluate(() => window.opener === null))
   await popup.close()
   for (const [i, url] of urls.entries()) {
@@ -164,18 +180,20 @@ await trial('home', async (page, touch, record, shot) => {
   }
 })
 
+// Keep real URL paths and repeated requests. Ignore Vite hashes only for JS and CSS.
+function requests(urls: string[]) {
+  return urls.map((url) => url.replace(/-[\w-]+\.(js|css)$/, '·$1')).sort()
+}
+
 if (baseline && output) {
   for (const engine of ['chromium', 'webkit'])
     for (const mode of ['touch', 'desktop']) {
       const read = (dir: string) =>
         JSON.parse(readFileSync(join(dir, engine + '-' + mode + '.json'), 'utf8'))
-      const a = read(baseline),
-        b = read(output)
+      const a = read(baseline)
+      const b = read(output)
       assert.deepEqual(b.layout, a.layout)
-      assert.deepEqual(
-        b.requests.map((url: string) => url.replace(/-[\w-]+\.(js|css)$/, '·$1')).sort(),
-        a.requests.map((url: string) => url.replace(/-[\w-]+\.(js|css)$/, '·$1')).sort(),
-      )
+      assert.deepEqual(requests(b.requests), requests(a.requests))
       assert(b.js.gzip + b.css.gzip <= a.js.gzip + a.css.gzip)
     }
 }
