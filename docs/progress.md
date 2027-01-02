@@ -1,8 +1,10 @@
 # 开发进度与 Mac 换机指南
 
-2027-01-01 · `main` · [阶段 7 发布准备](./stage-7.md) · [阶段 6 整体验收](./stage-6-acceptance.md) · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
+2027-01-02 · `main` · [阶段 7 发布准备](./stage-7.md) · [阶段 6 整体验收](./stage-6-acceptance.md) · [阶段 4 整体验收](./stage-4.md) · [阶段 3 应用试接](./stage-3.md)
 
-**[阶段 7.2 使用环境](./stage-7-environments.md) 已通过本地验收。** [阶段 7.1](./stage-7.md) 的 27 个提交已推送到 `main`，`fab98f7` 通过 [GitHub Actions 六项任务、207 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53154577607)。此后的本轮提交仅在本机。按套件完成 223 项自动验证，另验收浏览器原生缩放、iPhone Safari、系统中文输入和 Mac VoiceOver。相对原归档有[六个条目的内容变化](./migration-baseline.md#阶段-72-的有意差异)。下一步为[阶段 7.3](./implementation-plan.md#阶段-7--正式发布准备)，候选域名、版本和静态路径尚未确定。
+**[阶段 7.3 本机候选](./stage-7-candidate.md) 已通过验收。** 7.2 的 12 个提交已推送至 `main`，`4ed90ce` 通过 [GitHub Actions 六项任务、223 项测试](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53159929054)。从该提交生成本机候选 `0.1.0-preview.8`。本轮新增的验收代码和记录仍在本地。下一步为[阶段 7.4 发布决策](./implementation-plan.md#阶段-7--正式发布准备)。
+
+候选保存在 `test-results/stage-7/7.3/archive/0.1.0-preview.8/`，仅在验收期间提供 `http://127.0.0.1:4178/r/0.1.0-preview.8/`。换机时单独转移本地提交、候选原件和两份回退归档，按[复验方式](./stage-7-candidate.md#复验方式)核验。已有[六个条目的内容变化](./migration-baseline.md#阶段-72-的有意差异)，两款应用未升级到候选。
 
 [Douban](./stage-6.md#douban-升级到-preview7) 和 [Biji 普通版及 WDF 版](./stage-6-biji.md#biji-升级到-preview7) 的本地迁移分支均已升级到 `0.1.0-preview.7`。保留该版本为回退基准。换机时按[交接步骤](#阶段-6-交接)单独转移应用备份。One 可独立构建、安装、升级与回退。两个应用主线未改，版本化 Registry 仅作隔离演练。正式对外发布需单独确认，`example.invalid` 是占位地址。
 

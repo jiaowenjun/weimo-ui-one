@@ -225,7 +225,7 @@ pnpm check
 
 ## 项目文档
 
-- [阶段 7 发布准备](./docs/stage-7.md)记录逐项 API、安装与可运行示例复审。
+- [阶段 7 发布准备](./docs/stage-7.md)记录逐项 API、安装与可运行示例复审、[兼容性和辅助功能](./docs/stage-7-environments.md)及[本机候选验收](./docs/stage-7-candidate.md)。
 - [迁移基准](./docs/migration-baseline.md)记录旧版调用、输入、差异与复采方法。
 - [组件清单](./docs/component-inventory.md)列出 23 个可在本地安装的成品与验收场景。
 - [分步实施计划](./docs/implementation-plan.md)列出首批工作、后续顺序与发布条件。
