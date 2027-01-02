@@ -2,9 +2,9 @@
 
 2027-01-02　[阶段 7.4 应用交付基准](#阶段-74-应用交付基准) · [计划](./implementation-plan.md) · [来源和摘要](../tests/migration/golden/versions.json) · [旧版观察值](../tests/migration/golden/observed.json) · [对照截图](../tests/migration/golden/)
 
-## 应用使用正式 Registry 的本地基准
+## 应用升级到正式 Registry 的基准
 
-2027-01-02。[0.1.0 验收记录](./app-upgrade-0.1.0.md)以两款应用 main 的 preview.7 为基线。Douban `8570ab9` → `dfd2295` 只更新三个组件样式和说明，Biji `46bb978` → `d90a9a2` 另更新 `menu.tsx`。两款应用从固定公网版本安装，分支均为各自仓库的 `upgrade/one-0.1.0`。保留旧截图和请求记录。此次对照的两侧均为 One，触摸行都应为 44px。Biji 两版的游客标签菜单均只提供重命名。
+2027-01-02。[0.1.0 验收记录](./app-upgrade-0.1.0.md)以升级前两款应用的 preview.7 为基线。Douban `8570ab9` → `dfd2295` 只更新三个组件样式和说明，Biji `46bb978` → `d90a9a2` 另更新 `menu.tsx`。两款应用从固定公网版本安装，各自的 `upgrade/one-0.1.0` 已快进合入 main。保留旧截图和请求记录。此次对照的两侧均为 One，触摸行都应为 44px。Biji 两版的游客标签菜单均只提供重命名。
 
 ## 阶段 7.2 的有意差异
 

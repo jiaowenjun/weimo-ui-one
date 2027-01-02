@@ -1,6 +1,27 @@
 # 应用升级到 One 0.1.0
 
-2027-01-02。桌面使用 Node 26.11.1。先对照[正式版归档](./registry-release.md)校验 [Registry 索引](https://weimo.ink/one/r/0.1.0/registry.json)与 23 个条目的 HTTPS 响应，24 份文件均匹配 `v0.1.0`（`ed87c21`）。保留两个应用各自的 [preview.7 归档与旧分支](./stage-6-acceptance.md)。下述升级使用同级的独立工作树和各仓库的本地分支 `upgrade/one-0.1.0`。不改变应用 main、线上站点及数据。
+2027-01-02。桌面使用 Node 26.11.1。先对照[正式版归档](./registry-release.md)校验 [Registry 索引](https://weimo.ink/one/r/0.1.0/registry.json)与 23 个条目的 HTTPS 响应，24 份文件均匹配 `v0.1.0`（`ed87c21`）。保留两个应用各自的 [preview.7 归档与旧分支](./stage-6-acceptance.md)。下述升级使用同级的独立工作树和各仓库的本地分支 `upgrade/one-0.1.0`。两款应用验收后分别合入 main，发布范围见下表。
+
+## 上线与恢复
+
+2027-01-02（北京时间）。One 的 `6671e99`、`07e289b`、`053f221` 已推送至 main。[本次 Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53248948394) 首轮六项全部通过。Ubuntu 主任务 133 项、核心预设 8 项、控件预设 18 项、业务预设 20 项、示例与兼容性 39 项、macOS 迁移 6 项，共 224 项，零失败、跳过或取消。
+
+从两款应用的干净克隆冻结安装并重建，三套生产目录与已验收版本逐文件一致。按下文重跑应用测试和浏览器对照，20 + 16 + 16 组请求与布局对照、32 次抽屉回焦、16 次排序菜单连续 Escape 均通过。远端六项成功后依次快进两个应用 main 并推送，保留本地 `migration/one-stage6` 和 `upgrade/one-0.1.0`。
+
+| 上线目标 | GitHub main | preview.7 回退点 | 公网验收 |
+| --- | --- | --- | --- |
+| [Douban Web](https://weimo.ink/douban/) | [`dfd2295`，4 个提交](https://github.com/jiaowenjun/weimo-douban/compare/8570ab9...dfd2295) | `8570ab9` | 9 份文件，欢迎页、客户端链接与预览图、登录弹窗、Escape 回焦 |
+| [Biji WDF 测试站](https://weimo.ink/biji-wdf/) | [`d90a9a2`，5 个提交](https://github.com/jiaowenjun/weimo-biji/compare/46bb978...d90a9a2) | `46bb978` | 11 份文件，登录、游客筛选与菜单权限、排序子菜单回焦、未登录访问个人页回跳 |
+
+两站文件摘要和缓存策略匹配，15 个公网入口及健康检查符合预期。使用全新 Chromium、WebKit 上下文，只允许同源只读请求。WDF 首次 Chromium 首屏导航超过 14 秒，HTTP 文件检查正常，保持超时值和全部断言连续两轮复测通过。未登录真实账号或写入业务数据。
+
+[旧站](https://weimo.ink/biji/) 首页、游客页、个人页、入口脚本、样式、图标和健康响应的摘要与发布前一致。仅测试接口报告 WDF v1。Nginx 和三个应用服务的进程号与启动时间未变。未操作数据库、服务端配置、Douban 管理端、桌面应用或 Skyline。One 站点和正式索引摘要未变。
+
+### 线上回退
+
+- **Douban**　12:50 发布。服务器快进至 `dfd2295`，冻结安装、18 项测试、零警告检查与生产构建通过，只同步 Web。之前的站点已归档在服务器 `/var/backups/weimo-douban/web-20270102T045025Z.tgz`，SHA-256 为 `aca7c0d18604245b8d9bde47b377d7db42603564f9089f2f1e8a290c453671a9`。已解到独立目录与旧站逐文件核对。恢复时先确认线上仍是本次版本，核验归档并解到空目录，仅同步其中的 `douban/` 到 `/var/www/weimo-douban/douban/`，核对旧首页、资源缓存、健康检查及弹窗。
+- **Biji WDF**　12:51 发布。静态包 SHA-256 为 `5751d76fc049c8846f198f814a8e2a83d0c8b183fcd266a0989f8a4c63f0b5d7`，本机与服务器分别验签。仅将 `/opt/weimo-biji/web-test/current` 原子切换至同目录下的 `releases/web-wdf-d90a9a20307f152a`。恢复时确认链接仍指向此版本，核验旧目录后将链接原子切回 `releases/web-wdf-46bb97801525138e`。复查首页、`guest`、`me`、两套接口健康状态及旧站摘要。保留两套数据库原状。
+- **证据**　One 本机 `test-results/one-0.1.0/deploy-053f221/` 保存 CI 汇总、签名静态包、日志、浏览器报告、上线前后文件清单及校验值，换机需单独转移。源码回退使用下文的独立工作树。首次迁移的发布范围见[阶段 7.4](./stage-7-decision.md#应用发布与恢复)。
 
 ## 安装与比对方法
 
@@ -119,4 +140,4 @@ git worktree add --detach "$review/preview7" "$base"
 git worktree add --detach "$review/release" upgrade/one-0.1.0
 ```
 
-应用源码已包含安装结果，撤回时无需旧私有 Registry 服务。回退不涉及线上数据库、API 版本或站点切换。历史发布与线上恢复步骤仍见[应用发布与恢复](./stage-7-decision.md#应用发布与恢复)。
+应用源码已包含安装结果，撤回时无需旧私有 Registry 服务。回退不涉及线上数据库、API 版本或站点切换。撤回本次线上版本见[线上回退](#线上回退)。

@@ -8,9 +8,9 @@
 
 从 `4ed90ce` 冻结的本机候选保存在 `test-results/stage-7/7.3/archive/0.1.0-preview.8/`，仅在验收期间提供 `http://127.0.0.1:4178/r/0.1.0-preview.8/`。换机时单独转移正式版原件、候选原件和两份回退归档，用 `83c2078` 的代码按[复验方式](./stage-7-candidate.md#复验方式)核验本机候选。已有[六个条目的内容变化](./migration-baseline.md#阶段-72-的有意差异)，两款应用未升级到候选。
 
-[Douban Web](https://weimo.ink/douban/) 和 [Biji WDF 测试站](https://weimo.ink/biji-wdf/) 已发布。应用 main 分别为 `8570ab9` 和 `46bb978`，均沿用 `0.1.0-preview.7`。Biji 普通版已完成构建和本机验收，线上 `/biji/` 仍运行旧协议。保留两份 `preview.7` 原始归档和[应用备份](#阶段-6-交接)。站点恢复和源码回退见[应用发布与恢复](./stage-7-decision.md#应用发布与恢复)。
+[Douban Web](https://weimo.ink/douban/) 和 [Biji WDF 测试站](https://weimo.ink/biji-wdf/) 已升级到 One 0.1.0。[One `053f221` 六项 CI](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53248948394) 首轮 224 项通过。Douban 和 Biji 的 main 已分别快进到 `dfd2295` 和 `d90a9a2`，52 组应用对照通过。Biji 普通版已本机验收，线上 `/biji/` 仍运行旧协议。未切换后端或数据库。
 
-**本地应用升级**　[Douban 与 Biji 使用正式 Registry 0.1.0](./app-upgrade-0.1.0.md)的 52 组浏览器对照及回退恢复已通过。两条 `upgrade/one-0.1.0` 分支分别在 `../weimo-douban-one-010`（`dfd2295`）和 `../weimo-biji-one-010`（`d90a9a2`），未合入应用 main 或部署。换机时另行保留 One 本机 `test-results/one-0.1.0/` 下的两个应用增量 bundle、原始日志和截图，按[换机与回退](./app-upgrade-0.1.0.md#换机与回退)导入。
+**[应用上线与恢复](./app-upgrade-0.1.0.md#上线与恢复)**　保留两份 `preview.7` 原始归档和[应用备份](#阶段-6-交接)，本地 `migration/one-stage6` 仍指向 `8570ab9`、`46bb978`。升级工作树分别为 `../weimo-douban-one-010` 和 `../weimo-biji-one-010`。新克隆可直接检出两款应用对应的主线提交。离线换机另行转移 `test-results/one-0.1.0/` 的增量备份、签名包、日志和截图，见[换机与回退](./app-upgrade-0.1.0.md#换机与回退)。
 
 ## 在另一台 Mac 启动
 
@@ -77,7 +77,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 ## 验收与定位
 
-- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。[阶段 7.2](./stage-7-environments.md#验收汇总与复验路径) 共 223 项，含 46 项预设安装、23 项示例实装和 16 项兼容性检查。单独复验所有复制示例可用 `pnpm build && pnpm test:examples`。安装测试会从 `dist/r` 读取条目，运行期间不要在同一目录重新构建。应用浏览器验收另需导入两份应用备份。
+- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。[阶段 7.2](./stage-7-environments.md#验收汇总与复验路径) 共 223 项，含 46 项预设安装、23 项示例实装和 16 项兼容性检查。单独复验所有复制示例可用 `pnpm build && pnpm test:examples`。安装测试会从 `dist/r` 读取条目，运行期间不要在同一目录重新构建。应用浏览器验收另需两款应用的源码及对应基线。
 - 单独运行兼容性检查用 `pnpm build && pnpm test:compat`。在 macOS 上会为 Firefox 子进程创建独立的临时目录，避免受限终端访问个人配置时出现 `Could not find profile folder`。测试完成后关闭浏览器并清理目录。自动测试不能代替[真机、输入法与听测](./stage-7-environments.md)。
 - 历史验收中，阶段 4 的 110 项在 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53110229689) 通过。阶段 5 首组的[本地 137 项复验](./stage-5.md#首组交付复验)通过。首组四个提交已推送至 `main`，`6b4e4cb` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53114534429)全部通过。图片组完成后，[本机 157 项复验](./stage-5.md#图片组交付复验)通过。图片组三个提交已推送至 `main`，`7bc90d2` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53117165868)全部通过。文档组完成后，[本机 177 项复验](./stage-5.md#阶段-5-整体验收)通过。三个提交推送至 `main` 后，`5c6bac5` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53121814595)全部通过。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查弹层时，构建后运行 `node --test tests/components/overlays.test.ts`，独立安装另跑 `node --test --test-name-pattern="menu|dialog" tests/consumer/controls.test.ts`。展示组使用 `node --test tests/components/display.test.ts`，再用 `node --test --test-name-pattern="card|glass-label|animated-number|notice" tests/consumer/controls.test.ts` 测单装。只复验侧栏时，构建后执行 `node --test tests/components/sidebar.test.ts tests/site.test.ts` 和 `node --test --test-name-pattern=sidebar tests/consumer/controls.test.ts`。嵌套菜单另跑 `pnpm test:release`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
