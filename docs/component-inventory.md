@@ -1,8 +1,8 @@
 # 组件清单
 
-下表按用户任务组织，覆盖 25 个使用场景，归为 **23 个可安装入口**。文字、图标和胶囊按钮合为 `button` 的三种用法。其余功能只有具备独立用途、通过[发布验收](./implementation-plan.md)后才进入正式目录。`button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout`、`document-view`、`document-card`、`composer` 共 23 个入口已通过本地验收并可在本地安装，尚无线上发布项。
+下表按用户任务组织，覆盖 25 个使用场景，归为 **23 个可安装入口**。文字、图标和胶囊按钮合为 `button` 的三种用法。其余功能只有具备独立用途、通过[发布验收](./implementation-plan.md)后才进入正式目录。`button`、`tree`、`breadcrumb`、`slider`、`switch`、`toolbar`、`menu`、`dialog`、`card`、`glass-label`、`animated-number`、`notice`、`sidebar`、`site-shell`、`mini-site`、`heatmap`、`stats`、`image-viewer`、`image-uploader`、`image-cutout`、`document-view`、`document-card`、`composer` 共 23 个入口已通过[正式验收](./registry-release.md)，从 [0.1.0 固定索引](https://weimo.ink/one/r/0.1.0/registry.json)按需安装。
 
-每次只安装需要的组件。组件内部的行、菜单项、进度环、计算函数和样式没有独立安装名。本地文档站逐项给出效果预览、安装命令、可运行示例与 API。见[阶段 7 复审记录](./stage-7.md)。
+每次只安装需要的组件。组件内部的行、菜单项、进度环、计算函数和样式没有独立安装名。[正式文档站](https://weimo.ink/one/)逐项给出效果预览、安装命令、可运行示例与 API。见[阶段 7 复审记录](./stage-7.md)。
 
 **实施顺序**。One 按组件渐进迁移。阶段 0、1 先锁定旧版基准并修复 `button`，`slider` 只在独立测试中试迁。阶段 2 的 `tree` 验证多文件、可选菜单与局部主题，`breadcrumb` 验证两个成品只通过完整标签值联动。[阶段 3](./stage-3.md)验证这三个入口的组合与升级，当时公开项数量不变。[阶段 4 控件、弹层、展示与布局](./stage-4.md)将滑块、开关和浮动工具栏依次加入清单，随后加入独立操作菜单与操作对话框，再逐项验收内容卡片、磨砂标签、滚动数字和顶栏通知，最后将侧边栏同时用于独立安装与文档站目录。[阶段 5](./stage-5.md)按页面与统计、图片、文档读写三组完成十项业务组件。以下按用途分组，各批次和依赖见[分步计划](./implementation-plan.md)。
 

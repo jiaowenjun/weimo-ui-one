@@ -1,6 +1,6 @@
 # One Registry 首次公开发布
 
-**2027-01-02 11:28（北京时间）[文档站](https://weimo.ink/one/)与[固定版本索引](https://weimo.ink/one/r/0.1.0/registry.json)已上线。** 按[阶段 7.4 决策](./stage-7-decision.md)落实正式发布。此次只发布 One 的文档站及 23 个成品，沿用官方 shadcn CLI，组件源码由宿主管理。两款应用仍使用 `preview.7`，不随站点切换。
+**2027-01-02 11:28（北京时间）[文档站](https://weimo.ink/one/)与[固定版本索引](https://weimo.ink/one/r/0.1.0/registry.json)已上线。** 按[阶段 7.4 决策](./stage-7-decision.md)落实正式发布。此次只发布 One 的文档站及 23 个成品，沿用官方 shadcn CLI，组件源码由宿主管理。发布当时两款应用仍使用 `preview.7`。后续[应用升级与回退](./app-upgrade-0.1.0.md#上线与恢复)覆盖 Douban Web 与 Biji WDF 测试站。
 
 ## 地址与缓存
 

@@ -95,7 +95,7 @@ npx shadcn@4.24.1 add @weimo/button --dry-run
 
 ### 发布端条目样例
 
-下面是可放入 `items` 的一项。版本沿用本次试验，正式发布前以通过 CI 的版本为准。实现使用相对导入，安装目标保留目录层级。[条目与目标路径](https://ui.shadcn.com/docs/registry/registry-item-json)
+以下片段保留试验时的结构与版本，完整文件与依赖以 [0.1.0 的 tree 条目](https://weimo.ink/one/r/0.1.0/tree.json)为准。实现使用相对导入，安装目标保留目录层级。[条目与目标路径](https://ui.shadcn.com/docs/registry/registry-item-json)
 
 ```json
 {

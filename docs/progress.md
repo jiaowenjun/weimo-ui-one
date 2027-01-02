@@ -77,7 +77,7 @@ pnpm preview --host 127.0.0.1 --port 4173 --strictPort
 
 ## 验收与定位
 
-- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。[阶段 7.2](./stage-7-environments.md#验收汇总与复验路径) 共 223 项，含 46 项预设安装、23 项示例实装和 16 项兼容性检查。单独复验所有复制示例可用 `pnpm build && pnpm test:examples`。安装测试会从 `dist/r` 读取条目，运行期间不要在同一目录重新构建。应用浏览器验收另需两款应用的源码及对应基线。
+- 完整复验运行 `pnpm check`，需访问 npm 和 shadcn 预设服务。[0.1.0 发布后主线](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53250958898)共 224 项，含 46 项预设安装、23 项示例实装和 16 项兼容性检查。单独复验所有复制示例可用 `pnpm build && pnpm test:examples`。安装测试会从 `dist/r` 读取条目，运行期间不要在同一目录重新构建。应用浏览器验收另需两款应用的源码及对应基线。
 - 单独运行兼容性检查用 `pnpm build && pnpm test:compat`。在 macOS 上会为 Firefox 子进程创建独立的临时目录，避免受限终端访问个人配置时出现 `Could not find profile folder`。测试完成后关闭浏览器并清理目录。自动测试不能代替[真机、输入法与听测](./stage-7-environments.md)。
 - 历史验收中，阶段 4 的 110 项在 [GitHub Actions](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53110229689) 通过。阶段 5 首组的[本地 137 项复验](./stage-5.md#首组交付复验)通过。首组四个提交已推送至 `main`，`6b4e4cb` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53114534429)全部通过。图片组完成后，[本机 157 项复验](./stage-5.md#图片组交付复验)通过。图片组三个提交已推送至 `main`，`7bc90d2` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53117165868)全部通过。文档组完成后，[本机 177 项复验](./stage-5.md#阶段-5-整体验收)通过。三个提交推送至 `main` 后，`5c6bac5` 的 [GitHub Actions 五项任务](https://github.com/jiaowenjun/weimo-ui-one/actions/runs/53121814595)全部通过。
 - 快速复验运行 `pnpm build && pnpm check:registry && pnpm test:site`。只排查弹层时，构建后运行 `node --test tests/components/overlays.test.ts`，独立安装另跑 `node --test --test-name-pattern="menu|dialog" tests/consumer/controls.test.ts`。展示组使用 `node --test tests/components/display.test.ts`，再用 `node --test --test-name-pattern="card|glass-label|animated-number|notice" tests/consumer/controls.test.ts` 测单装。只复验侧栏时，构建后执行 `node --test tests/components/sidebar.test.ts tests/site.test.ts` 和 `node --test --test-name-pattern=sidebar tests/consumer/controls.test.ts`。嵌套菜单另跑 `pnpm test:release`。只排查选中行和路径时，构建后运行 `node --test tests/components/tags.test.ts`。
@@ -142,7 +142,7 @@ node scripts/trials/baseline.ts "$trials"
 
 1. Douban 在 frontend/web 使用 pnpm 12.5.1，冻结锁文件安装后运行 `pnpm build && pnpm test`。Biji 在仓库根使用 pnpm 11.9.0，冻结锁文件安装后运行 `pnpm --filter biji-react build && pnpm --filter biji-react test`。分开保存原版和试接版的生产目录。
 2. 新试接在独立分支进行。按[应用记录](./stage-3.md)设置别名和 components.json，用文档站复制的官方 CLI 命令先预演，再实装。两端都装树，Douban 再装按钮。保持现有控制器与布局，按各自新锁文件重装复测。要恢复原版可从上面两个基准提交另建工作树。
-3. 运行[生产页面对照脚本](./stage-3.md#同一操作的前后对照)，复核触摸、键盘、权限、请求、体积和焦点。接口由本地固定数据提供。正式发布前另验真实站点缓存与读屏体验。
+3. 运行[生产页面对照脚本](./stage-3.md#同一操作的前后对照)，复核触摸、键盘、权限、请求、体积和焦点。接口由本地固定数据提供。后续实测见[正式站点缓存](./registry-release.md)与[读屏记录](./stage-7-environments.md)。
 
 ## 阶段 6 交接
 
